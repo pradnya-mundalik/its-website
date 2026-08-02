@@ -1,7 +1,13 @@
+import Button from "@/components/ui/Button/Button";
+
 export default function Home() {
   return (
-    <main>
-      <h1>ITS Website</h1>
+    <main
+      style={{
+        padding: "100px",
+      }}
+    >
+      <Button text="Request Demo" />
     </main>
   );
 }
