@@ -1,0 +1,22 @@
+.section{
+    background:#0F4C81;
+    color:white;
+    padding:90px 24px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+}
+
+.container h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.container p{
+    font-size:18px;
+    opacity:.9;
+    margin-bottom:35px;
+}
