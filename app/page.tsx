@@ -1,13 +1,22 @@
-import Button from "@/components/ui/Button/Button";
+import Navbar from "@/components/Navbar/Navbar";
+import Hero from "@/components/Hero/Hero";
+import PartnerStrip from "@/components/PartnerStrip/PartnerStrip";
+
 
 export default function Home() {
   return (
-    <main
-      style={{
-        padding: "100px",
-      }}
-    >
-      <Button text="Request Demo" />
-    </main>
+    <>
+      <Navbar />
+      <Hero />
+      <PartnerStrip />
+
+      <main
+        style={{
+          height: "2000px",
+          background: "#f8fafc"
+        }}
+      >
+      </main>
+    </>
   );
 }

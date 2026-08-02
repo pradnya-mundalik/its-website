@@ -1,0 +1,30 @@
+.strip{
+    background:#0F4C81;
+    color:#fff;
+    padding:20px 0;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+.item{
+    font-size:15px;
+    font-weight:600;
+}
+
+@media(max-width:900px){
+
+.container{
+    justify-content:center;
+}
+
+}
