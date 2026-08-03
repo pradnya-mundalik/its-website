@@ -1,11 +1,13 @@
 .section{
     padding:100px 24px;
-    background:#F8FAFC;
+    background:#EEF6FF;
 }
 
 .container{
+    width:100%;
     max-width:1200px;
-    margin:auto;
+    margin:0 auto;
+    padding:0 20px;
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:60px;

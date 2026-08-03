@@ -1,11 +1,13 @@
 .section{
     padding:90px 24px;
-    background:white;
+    background:#FFFFFF;
 }
 
 .container{
+    width:100%;
     max-width:1200px;
-    margin:auto;
+    margin:0 auto;
+    padding:0 20px;
 }
 
 .container h2{
@@ -27,6 +29,20 @@
     scroll-behavior:smooth;
     padding-bottom:10px;
 }
+ /* .card{
+    background:#fff;
+    border:1px solid #E2E8F0;
+    border-radius:18px;
+    padding:30px;
+    transition:all .3s ease;
+    flex-shrink:0;
+    min-width:280px;
+} */
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 16px 35px rgba(15,23,42,.08);
+}
 
 .cards::-webkit-scrollbar{
     height:8px;
@@ -38,18 +54,18 @@
 }
 
 .card{
-    min-width:280px;
-    background:white;
-    border:1px solid #e2e8f0;
-    border-radius:16px;
+    background:#fff;
+    border:1px solid #E2E8F0;
+    border-radius:18px;
     padding:30px;
-    transition:.3s;
+    transition:all .3s ease;
     flex-shrink:0;
+    min-width:280px;
 }
 
 .card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 12px 25px rgba(0,0,0,.08);
+    transform:translateY(-8px);
+    box-shadow:0 16px 35px rgba(15,23,42,.08);
 }
 
 .icon{

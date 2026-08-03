@@ -1,12 +1,14 @@
 .section{
     background:#0F4C81;
-    color:white;
+    color:#0F4C81;
     padding:90px 24px;
 }
 
 .container{
-    max-width:900px;
-    margin:auto;
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 20px;
     text-align:center;
 }
 

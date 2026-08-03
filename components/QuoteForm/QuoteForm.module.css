@@ -1,11 +1,13 @@
 .section {
     padding: 100px 20px;
-    background: #f8fafc;
+    background: #FFFFFF;
 }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
+.container{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 20px;
 }
 
 .container h2 {

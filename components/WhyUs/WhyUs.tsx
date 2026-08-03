@@ -1,4 +1,5 @@
 import styles from "./WhyUs.module.css";
+import Section from "../ui/Section/Section";
 
 const features = [
   {
@@ -25,7 +26,7 @@ const features = [
 
 export default function WhyUs() {
   return (
-    <section className={styles.section}>
+    <Section className={styles.section}>
       <div className={styles.container}>
 
         <h2>Why Choose ITS?</h2>
@@ -48,6 +49,6 @@ export default function WhyUs() {
         </div>
 
       </div>
-    </section>
+    </Section>
   );
 }

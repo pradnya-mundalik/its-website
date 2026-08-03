@@ -1,5 +1,6 @@
 import Button from "../ui/Button/Button";
 import styles from "./Hero.module.css";
+import DashboardPreview from "../DashboardPreview/DashboardPreview";
 
 export default function Hero() {
   return (
@@ -29,9 +30,7 @@ export default function Hero() {
 
           <div className={styles.buttons}>
             <Button text="Request Demo" />
-            <button className={styles.secondary}>
-              Get Quote
-            </button>
+          <Button text="Request Quote" />
           </div>
 
         </div>
@@ -39,11 +38,7 @@ export default function Hero() {
         {/* Right Side */}
 
         <div className={styles.imageBox}>
-
-          <div className={styles.dashboard}>
-            Dashboard Preview
-          </div>
-
+            <DashboardPreview />
         </div>
 
       </div>
