@@ -22,10 +22,11 @@ export default function Home() {
       <Solutions />
       <Services />
       <WhyUs />
-      <AIAssistant />
+      {/* <AIAssistant /> */}
       <DemoCTA />
       <QuoteForm />
       <Footer />
+      <AIAssistant />
       {/* <main
         style={{
           height: "2000px",
