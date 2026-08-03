@@ -7,6 +7,7 @@ import WhyUs from "@/components/WhyUs/WhyUs";
 import AIAssistant from "@/components/AIAssistant/AIAssistant";
 import DemoCTA from "@/components/DemoCTA/DemoCTA";
 import QuoteForm from "@/components/QuoteForm/QuoteForm";
+import Footer from "@/components/Footer/Footer";
 
 
 
@@ -24,14 +25,14 @@ export default function Home() {
       <AIAssistant />
       <DemoCTA />
       <QuoteForm />
-
-      <main
+      <Footer />
+      {/* <main
         style={{
           height: "2000px",
           background: "#f8fafc"
         }}
       >
-      </main>
+      </main> */}
     </>
   );
 }

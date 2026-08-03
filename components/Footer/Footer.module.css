@@ -1,0 +1,40 @@
+.footer{
+    background:#0F172A;
+    color:white;
+    padding:70px 24px 30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:40px;
+}
+
+.container a{
+    display:block;
+    color:#CBD5E1;
+    text-decoration:none;
+    margin:10px 0;
+}
+
+.container p{
+    color:#CBD5E1;
+    line-height:1.7;
+}
+
+.bottom{
+    text-align:center;
+    margin-top:50px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#94A3B8;
+}
+
+@media(max-width:768px){
+.container{
+grid-template-columns:1fr;
+}
+}

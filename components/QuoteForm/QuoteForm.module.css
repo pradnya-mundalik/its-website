@@ -1,73 +1,111 @@
-.section{
-    padding:100px 24px;
-    background:#F8FAFC;
+.section {
+    padding: 100px 20px;
+    background: #f8fafc;
 }
 
-.container{
-    max-width:700px;
-    margin:auto;
+.container {
+    max-width: 1100px;
+    margin: auto;
 }
 
-.container h2{
-    text-align:center;
-    font-size:42px;
-    margin-bottom:15px;
+.container h2 {
+    text-align: center;
+    font-size: 42px;
+    color: #0f172a;
+    margin-bottom: 15px;
 }
 
-.container>p{
-    text-align:center;
-    color:#64748B;
-    margin-bottom:40px;
+.container p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 50px;
 }
 
-.form{
-    display:flex;
-    flex-direction:column;
-    gap:20px;
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
 }
 
 .form input,
 .form select,
-.form textarea{
-
-    padding:16px;
-
-    border:1px solid #CBD5E1;
-
-    border-radius:12px;
-
-    font-size:16px;
-
-    outline:none;
+.form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: .25s;
+    box-sizing: border-box;
+    background: white;
 }
 
-.form textarea{
-
-    resize:vertical;
-
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: #0F4C81;
+    box-shadow: 0 0 0 4px rgba(15,76,129,.15);
 }
 
-.form button{
-
-    background:#0F4C81;
-
-    color:white;
-
-    padding:18px;
-
-    border:none;
-
-    border-radius:12px;
-
-    font-size:17px;
-
-    cursor:pointer;
-
-    transition:.3s;
+.form textarea {
+    resize: vertical;
+    min-height: 140px;
 }
 
-.form button:hover{
+.radioGroup {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
-    opacity:.9;
+.radioGroup label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
 
+.form button {
+    background: #0F4C81;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.form button:hover {
+    background: #0b3b63;
+}
+
+.form button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.status {
+    text-align: center;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+@media (max-width:768px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .container h2 {
+        font-size: 32px;
+    }
 }
