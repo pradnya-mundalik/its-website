@@ -8,6 +8,8 @@ import AIAssistant from "@/components/AIAssistant/AIAssistant";
 import DemoCTA from "@/components/DemoCTA/DemoCTA";
 import QuoteForm from "@/components/QuoteForm/QuoteForm";
 import Footer from "@/components/Footer/Footer";
+import FadeIn from "@/components/FadeIn/FadeIn";
+
 
 
 
@@ -19,12 +21,24 @@ export default function Home() {
       <Navbar />
       <Hero />
       <PartnerStrip />
-      <Solutions />
-      <Services />
-      <WhyUs />
-      {/* <AIAssistant /> */}
-      <DemoCTA />
-      <QuoteForm />
+     <FadeIn>
+        <Solutions />
+      </FadeIn>
+
+      <FadeIn>
+        <Services />
+      </FadeIn>
+      <FadeIn>
+        <WhyUs />
+      </FadeIn>
+
+      <FadeIn>
+        <DemoCTA />
+      </FadeIn>
+
+      <FadeIn>
+        <QuoteForm />
+      </FadeIn>
       <Footer />
       <AIAssistant />
       {/* <main

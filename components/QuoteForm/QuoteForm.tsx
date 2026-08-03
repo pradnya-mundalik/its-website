@@ -75,7 +75,7 @@ export default function QuoteForm() {
   };
 
   return (
-    <section id="contact" className={styles.section}>
+    <section id="quote" className={styles.section}>
       <div className={styles.container}>
         <h2>Request a Quote</h2>
 

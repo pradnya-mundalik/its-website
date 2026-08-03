@@ -8,16 +8,19 @@ export default function Navbar() {
     <header className={styles.header}>
       <div className={styles.container}>
         {/* Logo */}
-        <div className={styles.logo}>
-          ITS
-        </div>
+       <a href="#home" className={styles.logo}>
+  ITS
+</a>
 
         {/* Navigation */}
         <nav className={styles.nav}>
-          <a href="#solutions">Solutions</a>
-          <a href="#services">Services</a>
-          <a href="#ai">AI Assistant</a>
-          <a href="#contact">Contact</a>
+         <a href="#solutions">Solutions</a>
+
+<a href="#services">Services</a>
+
+{/* <a href="#ai">AI Assistant</a> */}
+
+<a href="#contact">Contact</a>
         </nav>
 
         {/* CTA */}

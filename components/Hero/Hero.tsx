@@ -4,7 +4,7 @@ import DashboardPreview from "../DashboardPreview/DashboardPreview";
 
 export default function Hero() {
   return (
-    <section className={styles.hero}>
+    <section id="home" className={styles.hero}>
       <div className={styles.container}>
 
         {/* Left Side */}

@@ -16,8 +16,13 @@
 
 }
 
-.fade-up{
+.fadeUp {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all .8s ease;
+}
 
-    animation:fadeUp .7s ease forwards;
-
+.fadeUp.show {
+  opacity: 1;
+  transform: translateY(0);
 }
