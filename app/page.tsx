@@ -27,8 +27,9 @@ export default function Home() {
   return (
     <>
      <ScrollToTop />
-      <Navbar
+   <Navbar
   onBookDemo={() => setDemoOpen(true)}
+  onQuote={() => setQuoteOpen(true)}
 />
 
 <Hero

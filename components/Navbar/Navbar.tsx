@@ -4,15 +4,19 @@ import styles from "./Navbar.module.css";
 import Button from "../ui/Button/Button";
 import { scrollToSection } from "@/utils/scrollToSection";
 
-
 type NavbarProps = {
   onBookDemo: () => void;
+  onQuote: () => void;
 };
 
-export default function Navbar({ onBookDemo }: NavbarProps) {
+export default function Navbar({
+  onBookDemo,
+  onQuote,
+}: NavbarProps) {
   return (
     <header className={styles.navbar}>
       <div className={styles.container}>
+
         {/* Logo */}
         <button
           type="button"
@@ -26,7 +30,6 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
         >
           ITS
         </button>
-        
 
         {/* Navigation */}
         <nav className={styles.navlinks}>
@@ -44,26 +47,20 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
             Services
           </button>
 
-          {/* <button
-            type="button"
-            onClick={() => scrollToSection("assistant")}
-          >
-            AI Assistant
-          </button> */}
 
           <button
             type="button"
-            onClick={() => scrollToSection("contact")}
+            onClick={onQuote}
           >
-            Contact
+            Request Quote
           </button>
         </nav>
 
-        {/* CTA */}
-    <Button
-  text="Book Demo"
-  onClick={onBookDemo}
-/>
+        <Button
+          text="Book Demo"
+          onClick={onBookDemo}
+        />
+
       </div>
     </header>
   );
