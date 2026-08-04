@@ -29,7 +29,7 @@ export default function Home() {
      <ScrollToTop />
    <Navbar
   onBookDemo={() => setDemoOpen(true)}
-  onQuote={() => setQuoteOpen(true)}
+  //onQuote={() => setQuoteOpen(true)}
 />
 
 <Hero

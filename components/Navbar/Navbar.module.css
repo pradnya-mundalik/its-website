@@ -17,17 +17,31 @@
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
     background: transparent;
     border: none;
-    padding: 0;
-
-    font-size: 26px;
-    font-weight: 700;
-    color: #0F4C81;
-    letter-spacing: 1px;
-    font-family: inherit;
-
     cursor: pointer;
+
+    font-size: 30px;
+    font-weight: 800;
+    color: #0F4C81;
+
+    transition: all 0.25s ease;
+}
+
+.logo:hover {
+    transform: translateY(-1px);
+}
+
+.logo span {
+    letter-spacing: 1px;
+}
+
+.logo img {
+    display: block;
 }
 
 .navlinks {
