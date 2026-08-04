@@ -1,27 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import { useModal } from "@/context/ModalContext";
 
 import Button from "../ui/Button/Button";
 import styles from "./Hero.module.css";
-import DashboardPreview from "../DashboardPreview/DashboardPreview";
 
-type HeroProps = {
-  onBookDemo: () => void;
-  onQuote: () => void;
-};
+export default function Hero() {
+  const { openBookDemo, openQuote } = useModal();
 
-export default function Hero({
-  onBookDemo,
-  onQuote,
-}: HeroProps) {
   return (
     <section id="hero" className={styles.hero}>
       <div className={styles.container}>
-
         {/* Left Side */}
         <div className={styles.content}>
-
           <span className={styles.partner}>
             Authorized ManageEngine Partner
           </span>
@@ -35,37 +27,34 @@ export default function Hero({
           </h1>
 
           <p>
-            Helping organizations automate, secure,
-            monitor and optimize their IT infrastructure
-            using ManageEngine solutions.
+            Helping organizations automate, secure, monitor and optimize
+            their IT infrastructure using ManageEngine solutions.
           </p>
 
           <div className={styles.buttons}>
             <Button
               text="Book Demo"
-              onClick={onBookDemo}
+              onClick={openBookDemo}
             />
 
             <Button
               text="Request Quote"
-              onClick={onQuote}
+              onClick={openQuote}
             />
           </div>
-
         </div>
 
         {/* Right Side */}
         <div className={styles.imageBox}>
-  <Image
-  src="/images/hero/hero-dashboard-v1.png"
-  alt="Enterprise IT Dashboard"
-  width={900}
-  height={600}
-  priority
-  className={styles.heroImage}
-/>
+          <Image
+            src="/images/hero/hero-dashboard-v1.png"
+            alt="Enterprise IT Dashboard"
+            width={900}
+            height={600}
+            priority
+            className={styles.heroImage}
+          />
         </div>
-
       </div>
     </section>
   );

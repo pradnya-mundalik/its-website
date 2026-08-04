@@ -27,15 +27,9 @@ export default function Home() {
   return (
     <>
      <ScrollToTop />
-   <Navbar
-  onBookDemo={() => setDemoOpen(true)}
-  //onQuote={() => setQuoteOpen(true)}
-/>
+      <Navbar/>
 
-<Hero
-  onBookDemo={() => setDemoOpen(true)}
-  onQuote={() => setQuoteOpen(true)}
-/>
+      <Hero />
       <PartnerStrip />
      <FadeIn>
         <Solutions />

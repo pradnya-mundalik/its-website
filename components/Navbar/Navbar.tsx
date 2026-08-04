@@ -1,60 +1,81 @@
 "use client";
 
-import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+
 import styles from "./Navbar.module.css";
 import Button from "../ui/Button/Button";
 import { scrollToSection } from "@/utils/scrollToSection";
+import { useModal } from "@/context/ModalContext";
 
-type NavbarProps = {
-  onBookDemo: () => void;
-};
 
-export default function Navbar({ onBookDemo }: NavbarProps) {
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { openBookDemo } = useModal();
+
+  const navigateOrScroll = (section: string) => {
+    if (pathname === "/") {
+      scrollToSection(section);
+    } else {
+      router.push(`/#${section}`);
+    }
+  };
+
+  const handleLogoClick = () => {
+    if (pathname === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    } else {
+      router.push("/");
+    }
+  };
+
   return (
     <header className={styles.navbar}>
       <div className={styles.container}>
-
         {/* Logo */}
+
         <button
           type="button"
           className={styles.logo}
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth",
-            })
-          }
+          onClick={handleLogoClick}
         >
-          <Image
-            src="/logo/LogoPlaceholder.jpg"
-            alt="ITS Logo"
-            width={46}
-            height={46}
-            priority
-          />
-
-          <span>ITS</span>
+          ITS
         </button>
 
         {/* Navigation */}
+
         <nav className={styles.navlinks}>
-          <button onClick={() => scrollToSection("solutions")}>
+          <button
+            type="button"
+            onClick={() => navigateOrScroll("solutions")}
+          >
             Solutions
           </button>
 
-          <button onClick={() => scrollToSection("services")}>
+          <button
+            type="button"
+            onClick={() => navigateOrScroll("services")}
+          >
             Services
           </button>
 
-          <button onClick={() => scrollToSection("quote")}>
+          <button
+            type="button"
+            onClick={() => navigateOrScroll("quote")}
+          >
             Request Quote
           </button>
         </nav>
 
         {/* CTA */}
+
         <Button
           text="Book Demo"
-          onClick={onBookDemo}
+          onClick={openBookDemo}
         />
       </div>
     </header>

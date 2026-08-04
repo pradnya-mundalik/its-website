@@ -1,4 +1,5 @@
 import styles from "./Solutions.module.css";
+import Link from "next/link";
 
 const products = [
   {
@@ -48,8 +49,17 @@ export default function Solutions() {
 
               <p>{product.description}</p>
 
+             {product.title === "Endpoint Central" ? (
+              <Link
+                href="/products/endpoint-central"
+                className={styles.learnMore}
+              >
+                Learn More →
+              </Link>
+            ) : (
               <button>Learn More →</button>
-            </div>
+            )}
+                        </div>
           ))}
         </div>
 
