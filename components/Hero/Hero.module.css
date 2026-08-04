@@ -1,130 +1,96 @@
-.hero{
-    padding:80px 24px;
-    background:#F8FAFC;
+.hero {
+    padding: 60px 24px;
+    background: #F8FAFC;
 }
 
-.container{
-    width:100%;
-    max-width:1200px;
-    margin:0 auto;
-    padding:0 20px;
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:60px;
-    align-items:center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
 }
 
-.partner{
-
-    display:inline-block;
-
-    background:#E8F2FC;
-
-    color:#0F4C81;
-
-    padding:8px 16px;
-
-    border-radius:999px;
-
-    font-size:14px;
-
-    font-weight:600;
-
-    margin-bottom:20px;
+.partner {
+    display: inline-block;
+    background: #E8F2FC;
+    color: #0F4C81;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
 }
 
-.content h1{
-
-    font-size:58px;
-
-    line-height:1.1;
-
-    color:#0F172A;
-
-    margin-bottom:24px;
+.content h1 {
+    font-size: 58px;
+    line-height: 1.1;
+    color: #0F172A;
+    margin-bottom: 24px;
 }
 
-.content p{
-
-    font-size:18px;
-
-    color:#475569;
-
-    line-height:1.8;
-
-    margin-bottom:36px;
-
-    max-width:520px;
+.content p {
+    font-size: 18px;
+    color: #475569;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    max-width: 520px;
 }
 
-.buttons{
-
-    display:flex;
-
-    gap:20px;
+.buttons {
+    display: flex;
+    gap: 20px;
 }
 
-.secondary{
+/* ---------- Hero Image ---------- */
 
-    background:white;
-
-    border:2px solid #0F4C81;
-
-    color:#0F4C81;
-
-    padding:16px 32px;
-
-    border-radius:12px;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    cursor:pointer;
+.imageBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.dashboard{
-
-    height:420px;
-
-    border-radius:20px;
-
-    background:white;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    color:#64748B;
-
-    font-size:22px;
-
-    font-weight:600;
+.heroImage {
+    width: auto;
+    height: 500px;      /* Same visual size as old DashboardPreview */
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
 }
 
-@media(max-width:900px){
+/* ---------- Mobile ---------- */
 
-.container{
+@media (max-width: 900px) {
 
-grid-template-columns:1fr;
+    .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
 
-}
+    .content h1 {
+        font-size: 42px;
+    }
 
-.content h1{
+    .content p {
+        max-width: 100%;
+    }
 
-font-size:42px;
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
 
-}
+    .imageBox {
+        justify-content: center;
+    }
 
-.buttons{
-
-flex-direction:column;
-
-}
-
+    .heroImage {
+        height: 340px;
+        width: auto;
+    }
 }

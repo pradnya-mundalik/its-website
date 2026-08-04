@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Button from "../ui/Button/Button";
 import styles from "./Hero.module.css";
 import DashboardPreview from "../DashboardPreview/DashboardPreview";
@@ -54,7 +56,14 @@ export default function Hero({
 
         {/* Right Side */}
         <div className={styles.imageBox}>
-          <DashboardPreview />
+  <Image
+  src="/images/hero/hero-dashboard-v1.png"
+  alt="Enterprise IT Dashboard"
+  width={900}
+  height={600}
+  priority
+  className={styles.heroImage}
+/>
         </div>
 
       </div>
