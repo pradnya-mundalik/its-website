@@ -1,10 +1,20 @@
+"use client";
+
 import Button from "../ui/Button/Button";
 import styles from "./Hero.module.css";
 import DashboardPreview from "../DashboardPreview/DashboardPreview";
 
-export default function Hero() {
+type HeroProps = {
+  onBookDemo: () => void;
+  onQuote: () => void;
+};
+
+export default function Hero({
+  onBookDemo,
+  onQuote,
+}: HeroProps) {
   return (
-    <section id="home" className={styles.hero}>
+    <section id="hero" className={styles.hero}>
       <div className={styles.container}>
 
         {/* Left Side */}
@@ -29,16 +39,22 @@ export default function Hero() {
           </p>
 
           <div className={styles.buttons}>
-            <Button text="Request Demo" />
-          <Button text="Request Quote" />
+            <Button
+              text="Book Demo"
+              onClick={onBookDemo}
+            />
+
+            <Button
+              text="Request Quote"
+              onClick={onQuote}
+            />
           </div>
 
         </div>
 
         {/* Right Side */}
-
         <div className={styles.imageBox}>
-            <DashboardPreview />
+          <DashboardPreview />
         </div>
 
       </div>

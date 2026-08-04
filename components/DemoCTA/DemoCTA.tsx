@@ -4,7 +4,7 @@ import Section from "../ui/Section/Section"
 
 export default function DemoCTA() {
   return (
-   <Section className={styles.section}>
+   <Section id="demo" className={styles.section}>
       <div className={styles.container}>
         <h2>See ManageEngine in Action</h2>
 
@@ -13,7 +13,7 @@ export default function DemoCTA() {
           certified consultants.
         </p>
 
-        <Button text="Book a Free Demo" />
+       <Button text="Book a Free Demo" href="#quote" />
       </div>
     </Section>
   );

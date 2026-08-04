@@ -6,11 +6,17 @@ import styles from "./Section.module.css";
 type Props = {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 };
 
-export default function Section({ children, className }: Props) {
+export default function Section({
+  children,
+  className,
+  id,
+}: Props) {
   return (
     <motion.section
+      id={id}
       className={`${styles.section} ${className || ""}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}

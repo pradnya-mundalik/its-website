@@ -1,8 +1,8 @@
-.header {
+.navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: #ffffff;
+    background: #fff;
     border-bottom: 1px solid #e5e7eb;
 }
 
@@ -17,25 +17,57 @@
 }
 
 .logo {
+    background: transparent;
+    border: none;
+    padding: 0;
+
     font-size: 26px;
     font-weight: 700;
     color: #0F4C81;
     letter-spacing: 1px;
+    font-family: inherit;
+
+    cursor: pointer;
 }
 
-.nav {
+.navlinks {
     display: flex;
-    gap: 36px;
     align-items: center;
+    gap: 36px;
 }
 
-.nav a {
+.navlinks button {
+    background: transparent;
+    border: none;
+    padding: 0;
+
     color: #334155;
     font-size: 15px;
     font-weight: 500;
-    transition: 0.3s;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: color .3s ease;
 }
 
-.nav a:hover {
+.navlinks button:hover {
     color: #0F4C81;
+}
+
+.navlinks button:focus {
+    outline: none;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .navlinks {
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
 }

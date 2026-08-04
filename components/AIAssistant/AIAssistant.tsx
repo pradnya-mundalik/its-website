@@ -218,17 +218,25 @@ export default function AIAssistant() {
 
                     <div className={styles.cardButtons}>
 
-                      <a href="#demo">
-                        <button>
-                          Request Demo
-                        </button>
-                      </a>
+                      <button
+  onClick={() =>
+    document.getElementById("demo")?.scrollIntoView({
+      behavior: "smooth",
+    })
+  }
+>
+  Request Demo
+</button>
 
-                      <a href="#quote">
-                        <button>
-                          Get Quote
-                        </button>
-                      </a>
+<button
+  onClick={() =>
+    document.getElementById("quote")?.scrollIntoView({
+      behavior: "smooth",
+    })
+  }
+>
+  Get Quote
+</button>
 
                     </div>
 

@@ -1,17 +1,20 @@
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
   background: #0b5cab;
-  color: white;
+  color: #fff;
   border: none;
-  border-radius: 8px;
-  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .button:hover {
   background: #084b8a;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(11, 92, 171, 0.25);
 }
 
 .button:active{

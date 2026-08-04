@@ -1,30 +1,69 @@
 "use client";
 
-import Button from "../ui/Button/Button";
 import styles from "./Navbar.module.css";
+import Button from "../ui/Button/Button";
+import { scrollToSection } from "@/utils/scrollToSection";
 
-export default function Navbar() {
+
+type NavbarProps = {
+  onBookDemo: () => void;
+};
+
+export default function Navbar({ onBookDemo }: NavbarProps) {
   return (
-    <header className={styles.header}>
+    <header className={styles.navbar}>
       <div className={styles.container}>
         {/* Logo */}
-       <a href="#home" className={styles.logo}>
-  ITS
-</a>
+        <button
+          type="button"
+          className={styles.logo}
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            })
+          }
+        >
+          ITS
+        </button>
+        
 
         {/* Navigation */}
-        <nav className={styles.nav}>
-         <a href="#solutions">Solutions</a>
+        <nav className={styles.navlinks}>
+          <button
+            type="button"
+            onClick={() => scrollToSection("solutions")}
+          >
+            Solutions
+          </button>
 
-<a href="#services">Services</a>
+          <button
+            type="button"
+            onClick={() => scrollToSection("services")}
+          >
+            Services
+          </button>
 
-{/* <a href="#ai">AI Assistant</a> */}
+          {/* <button
+            type="button"
+            onClick={() => scrollToSection("assistant")}
+          >
+            AI Assistant
+          </button> */}
 
-<a href="#contact">Contact</a>
+          <button
+            type="button"
+            onClick={() => scrollToSection("contact")}
+          >
+            Contact
+          </button>
         </nav>
 
         {/* CTA */}
-        <Button text="Book Demo" />
+    <Button
+  text="Book Demo"
+  onClick={onBookDemo}
+/>
       </div>
     </header>
   );
