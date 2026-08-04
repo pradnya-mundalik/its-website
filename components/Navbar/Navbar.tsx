@@ -26,7 +26,7 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
           }
         >
           <Image
-            src="/logo/logo.png"
+            src="/logo/LogoPlaceholder.jpg"
             alt="ITS Logo"
             width={46}
             height={46}

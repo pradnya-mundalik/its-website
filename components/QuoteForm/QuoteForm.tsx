@@ -44,18 +44,19 @@ export default function QuoteForm() {
     setStatus("");
 
     try {
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        {
-          name: formData.name,
-          email: formData.email,
-          company: formData.company,
-          product: formData.product,
-          message: formData.message,
-        },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-      );
+      
+   await emailjs.send(
+  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+  process.env.NEXT_PUBLIC_EMAILJS_QUOTE_TEMPLATE_ID!,
+  {
+    name: formData.name,
+    email: formData.email,
+    company: formData.company,
+    product: formData.product,
+    requirement: formData.message,
+  },
+  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+);
 
       setStatus("✅ Thank you! Your request has been sent.");
 

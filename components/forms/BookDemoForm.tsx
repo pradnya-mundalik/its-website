@@ -12,13 +12,12 @@ export default function BookDemoForm() {
 
     if (!form.current) return;
 
-    emailjs
-      .sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_DEMO_TEMPLATE_ID!,
-        form.current,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-      )
+    emailjs.sendForm(
+    process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+    process.env.NEXT_PUBLIC_EMAILJS_BOOK_TEMPLATE_ID!,
+    form.current!,
+    process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+)
       .then(() => {
         alert("Demo request sent successfully!");
         form.current?.reset();
