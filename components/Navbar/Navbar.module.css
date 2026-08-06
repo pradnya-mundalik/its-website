@@ -1,8 +1,10 @@
-.navbar {
+.header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: #fff;
+
+    width: 100%;
+    background: #ffffff;
     border-bottom: 1px solid #e5e7eb;
 }
 
@@ -28,12 +30,14 @@
     font-size: 30px;
     font-weight: 800;
     color: #0F4C81;
+    text-decoration: none;
 
     transition: all 0.25s ease;
 }
 
 .logo:hover {
     transform: translateY(-1px);
+    color: #0B3B63;
 }
 
 .logo span {
@@ -61,7 +65,7 @@
     font-family: inherit;
 
     cursor: pointer;
-    transition: color .3s ease;
+    transition: color 0.3s ease;
 }
 
 .navlinks button:hover {

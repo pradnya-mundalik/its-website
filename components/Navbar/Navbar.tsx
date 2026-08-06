@@ -7,8 +7,6 @@ import Button from "../ui/Button/Button";
 import { scrollToSection } from "@/utils/scrollToSection";
 import { useModal } from "@/context/ModalContext";
 
-
-
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -18,7 +16,8 @@ export default function Navbar() {
     if (pathname === "/") {
       scrollToSection(section);
     } else {
-      router.push(`/#${section}`);
+      sessionStorage.setItem("scrollTo", section);
+      router.push("/");
     }
   };
 
@@ -29,15 +28,15 @@ export default function Navbar() {
         behavior: "smooth",
       });
     } else {
+      sessionStorage.removeItem("scrollTo");
       router.push("/");
     }
   };
 
   return (
-    <header className={styles.navbar}>
+    <header className={styles.header}>
       <div className={styles.container}>
         {/* Logo */}
-
         <button
           type="button"
           className={styles.logo}
@@ -47,7 +46,6 @@ export default function Navbar() {
         </button>
 
         {/* Navigation */}
-
         <nav className={styles.navlinks}>
           <button
             type="button"
@@ -72,7 +70,6 @@ export default function Navbar() {
         </nav>
 
         {/* CTA */}
-
         <Button
           text="Book Demo"
           onClick={openBookDemo}
