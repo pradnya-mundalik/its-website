@@ -48,7 +48,7 @@ export const products: Record<string, Product> = {
     description:
       "Manage, secure and monitor Windows, macOS, Linux and mobile devices from a single console with automated patching, software deployment and remote troubleshooting.",
 
-    heroImage: "/images/products/endpoint-central.png",
+    heroImage: "/images/products/endpoint-central-icon.png",
 
     features: [
   {
@@ -130,7 +130,7 @@ export const products: Record<string, Product> = {
   description:
     "A complete ITSM solution that helps IT teams manage incidents, service requests, assets, problems, changes and CMDB from a single platform.",
 
-  heroImage: "/images/products/servicedesk-plus.png",
+  heroImage: "/images/products/endpoint-central-icon.png",
 
   features: [
     {
@@ -210,7 +210,7 @@ export const products: Record<string, Product> = {
   description:
     "Comprehensive network monitoring software that provides real-time visibility into network devices, servers, virtual machines and applications to ensure high availability and performance.",
 
-  heroImage: "/images/products/opmanager.png",
+  heroImage: "/images/products/endpoint-central-icon.png",
 
   features: [
     {
@@ -293,7 +293,7 @@ export const products: Record<string, Product> = {
   description:
     "Simplify Active Directory administration with user provisioning, automation, delegation, reporting and Office 365 management from a single console.",
 
-  heroImage: "/images/products/admanager-plus.png",
+  heroImage: "/images/products/endpoint-central-icon.png",
 
   features: [
     {
@@ -373,7 +373,7 @@ export const products: Record<string, Product> = {
   description:
     "An integrated SIEM solution that provides log management, threat detection, security analytics, compliance reporting and real-time incident response.",
 
-  heroImage: "/images/products/log360.png",
+  heroImage: "/images/products/endpoint-central-icon.png",
 
   features: [
     {
@@ -455,7 +455,7 @@ export const products: Record<string, Product> = {
   description:
     "Secure privileged accounts, credentials and remote sessions with enterprise-grade privileged access management and auditing.",
 
-  heroImage: "/images/products/pam360.png",
+  heroImage: "/images/products/endpoint-central-icon.png",
 
   features: [
     {
