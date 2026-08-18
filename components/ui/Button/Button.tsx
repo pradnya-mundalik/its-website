@@ -1,22 +1,22 @@
 import styles from "./Button.module.css";
 
-type ButtonProps = {
+interface ButtonProps {
   text: string;
+  href?: string;
   onClick?: () => void;
-  type?: "button" | "submit" | "reset";
-};
+}
 
-export default function Button({
-  text,
-  onClick,
-  type = "button",
-}: ButtonProps) {
+export default function Button({ text, href, onClick }: ButtonProps) {
+  if (href) {
+    return (
+      <a href={href} className={styles.button}>
+        {text}
+      </a>
+    );
+  }
+
   return (
-    <button
-      type={type}
-      className={styles.button}
-      onClick={onClick}
-    >
+    <button onClick={onClick} className={styles.button}>
       {text}
     </button>
   );
