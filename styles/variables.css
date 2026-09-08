@@ -1,40 +1,81 @@
-:root{
+:root {
+  /* =========================
+     Colors
+  ========================== */
 
-    /* Brand */
+  --color-primary: #123b5d;
+  --color-primary-dark: #0b2d46;
+  --color-primary-light: #eaf3f8;
 
-    --primary:#0F4C81;
-    --primary-light:#2563EB;
+  --color-accent: #2f8fbd;
+  --color-accent-light: #eaf7fc;
 
-    /* Background */
+  --color-text: #17232d;
+  --color-text-secondary: #465864;
+  --color-text-muted: #687985;
 
-    --background:#FFFFFF;
-    --surface:#F8FAFC;
+  --color-background: #ffffff;
+  --color-background-soft: #f5f8fa;
+  --color-background-blue: #edf4f8;
 
-    /* Text */
+  --color-surface: #ffffff;
 
-    --text:#0F172A;
-    --text-light:#475569;
+  --color-border: #dce5ea;
+  --color-border-light: #e9eef1;
 
-    /* Border */
+  /* =========================
+     Typography
+  ========================== */
 
-    --border:#E2E8F0;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-base: 15px;
+  --font-size-md: 17px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+  --font-size-2xl: 40px;
+  --font-size-3xl: 56px;
 
-    /* Success */
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
 
-    --success:#10B981;
+  /* =========================
+     Layout
+  ========================== */
 
-    /* Radius */
+  --container-width: 1240px;
 
-    --radius-small:8px;
-    --radius-medium:12px;
-    --radius-large:20px;
+  --page-padding-desktop: 32px;
+  --page-padding-mobile: 20px;
 
-    /* Shadow */
+  --section-padding-desktop: 96px;
+  --section-padding-tablet: 76px;
+  --section-padding-mobile: 60px;
 
-    --shadow:0 10px 30px rgba(0,0,0,.08);
+  /* =========================
+     Radius
+  ========================== */
 
-    /* Container */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
 
-    --container:1200px;
+  /* =========================
+     Shadows
+  ========================== */
 
+  --shadow-sm: 0 4px 15px rgba(18, 59, 93, 0.05);
+  --shadow-md: 0 12px 30px rgba(18, 59, 93, 0.08);
+  --shadow-lg: 0 20px 50px rgba(18, 59, 93, 0.11);
+
+  /* =========================
+     Transitions
+  ========================== */
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
 }

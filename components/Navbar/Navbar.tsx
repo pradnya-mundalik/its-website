@@ -55,19 +55,22 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         <nav className={styles.navlinks} aria-label="Main navigation">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href;
+       {navigation.map((item) => {
+        const isActive =
+          pathname === item.href ||
+          pathname.startsWith(`${item.href}/`);
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={isActive ? styles.active : ""}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={isActive ? styles.active : ""}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
 
           <a
             href={eventsUrl}
@@ -109,20 +112,23 @@ export default function Navbar() {
         }`}
       >
         <nav aria-label="Mobile navigation">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href;
+       {navigation.map((item) => {
+          const isActive =
+            pathname === item.href ||
+            pathname.startsWith(`${item.href}/`);
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={isActive ? styles.mobileActive : ""}
-                onClick={closeMobileMenu}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={isActive ? styles.mobileActive : ""}
+              aria-current={isActive ? "page" : undefined}
+              onClick={closeMobileMenu}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
 
           <a
             href={eventsUrl}

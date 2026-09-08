@@ -1,8 +1,8 @@
 .footer {
-  background: #102d43;
+  background: var(--color-primary-dark);
   color: #ffffff;
 
-  padding: 72px 24px 28px;
+  padding: 70px 24px 28px;
 }
 
 .container {
@@ -18,41 +18,10 @@
   max-width: 390px;
 }
 
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-
-  margin-bottom: 20px;
-
-  color: #ffffff;
-
-  text-decoration: none;
-
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-}
-
-.logoMark {
-  width: 28px;
-  height: 28px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 7px;
-
-  background: #ffffff;
-  color: #102d43;
-
-  font-size: 12px;
-}
-
 .brand p {
   margin: 0;
 
-  color: #b9c8d2;
+  color: #b8c7d1;
 
   font-size: 14px;
   line-height: 1.8;
@@ -76,13 +45,11 @@
 .column a {
   margin-bottom: 12px;
 
-  color: #b9c8d2;
+  color: #b8c7d1;
 
   font-size: 13px;
 
-  text-decoration: none;
-
-  transition: color 0.2s ease;
+  transition: color var(--transition-fast);
 }
 
 .column a:hover {
@@ -96,12 +63,11 @@
   padding-top: 22px;
 
   display: flex;
-  align-items: center;
   justify-content: space-between;
 
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 
-  color: #8fa3b1;
+  color: #91a4b0;
 
   font-size: 11px;
 }
