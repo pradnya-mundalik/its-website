@@ -1,79 +1,149 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 import styles from "./Navbar.module.css";
 import Button from "../ui/Button/Button";
-import { scrollToSection } from "@/utils/scrollToSection";
 import { useModal } from "@/context/ModalContext";
+
+const eventsUrl = "https://www.manageengine.com/events.html";
+
+const navigation = [
+  {
+    label: "Solutions",
+    href: "/solutions",
+  },
+  {
+    label: "Services",
+    href: "/services",
+  },
+  {
+    label: "About Us",
+    href: "/about-us",
+  },
+  {
+    label: "Contact Us",
+    href: "/contact-us",
+  },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { openBookDemo } = useModal();
 
-  const navigateOrScroll = (section: string) => {
-    if (pathname === "/") {
-      scrollToSection(section);
-    } else {
-      sessionStorage.setItem("scrollTo", section);
-      router.push("/");
-    }
-  };
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLogoClick = () => {
-    if (pathname === "/") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    } else {
-      sessionStorage.removeItem("scrollTo");
-      router.push("/");
-    }
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
   };
 
   return (
     <header className={styles.header}>
       <div className={styles.container}>
         {/* Logo */}
-        <button
-          type="button"
+        <Link
+          href="/"
           className={styles.logo}
-          onClick={handleLogoClick}
+          onClick={closeMobileMenu}
+          aria-label="ITS Home"
         >
-          ITS
-        </button>
+          <span className={styles.logoMark}>I</span>
+          <span className={styles.logoText}>TS</span>
+        </Link>
 
-        {/* Navigation */}
-        <nav className={styles.navlinks}>
-          <button
-            type="button"
-            onClick={() => navigateOrScroll("solutions")}
-          >
-            Solutions
-          </button>
+        {/* Desktop Navigation */}
+        <nav className={styles.navlinks} aria-label="Main navigation">
+          {navigation.map((item) => {
+            const isActive = pathname === item.href;
 
-          <button
-            type="button"
-            onClick={() => navigateOrScroll("services")}
-          >
-            Services
-          </button>
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={isActive ? styles.active : ""}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
 
-          <button
-            type="button"
-            onClick={() => navigateOrScroll("quote")}
+          <a
+            href={eventsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.externalLink}
           >
-            Request Quote
-          </button>
+            Upcoming Events
+            <span>↗</span>
+          </a>
         </nav>
 
-        {/* CTA */}
-        <Button
-          text="Book Demo"
-          onClick={openBookDemo}
-        />
+        {/* Desktop CTA */}
+        <div className={styles.desktopCta}>
+          <Button
+            text="Talk to us"
+            onClick={openBookDemo}
+          />
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          className={styles.menuButton}
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+
+      {/* Mobile Navigation */}
+      <div
+        className={`${styles.mobileMenu} ${
+          mobileOpen ? styles.mobileMenuOpen : ""
+        }`}
+      >
+        <nav aria-label="Mobile navigation">
+          {navigation.map((item) => {
+            const isActive = pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={isActive ? styles.mobileActive : ""}
+                onClick={closeMobileMenu}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+
+          <a
+            href={eventsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMobileMenu}
+          >
+            Upcoming Events
+            <span>↗</span>
+          </a>
+
+          <div className={styles.mobileCta}>
+            <Button
+              text="Talk to us"
+              onClick={() => {
+                closeMobileMenu();
+                openBookDemo();
+              }}
+            />
+          </div>
+        </nav>
       </div>
     </header>
   );

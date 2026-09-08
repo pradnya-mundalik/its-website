@@ -1,37 +1,52 @@
+import Link from "next/link";
+
 import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
-    <footer id="contact" className={styles.footer}>
+    <footer className={styles.footer}>
       <div className={styles.container}>
+        <div className={styles.brand}>
+          <Link href="/" className={styles.logo}>
+            <span className={styles.logoMark}>I</span>
+            <span>TS</span>
+          </Link>
 
-        <div>
-          <h3>ITS</h3>
           <p>
-            Authorized ManageEngine Partner providing enterprise IT
-            solutions, implementation and support.
+            Enterprise IT management solutions designed to help
+            organizations manage, secure, monitor and optimize their
+            technology environment.
           </p>
         </div>
 
-        <div>
-          <h4>Quick Links</h4>
+        <div className={styles.column}>
+          <h3>Explore</h3>
 
-          <a href="#solutions">Solutions</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
+          <Link href="/solutions">Solutions</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/products">Products</Link>
+          <Link href="/about-us">About Us</Link>
         </div>
 
-        <div>
-          <h4>Contact</h4>
+        <div className={styles.column}>
+          <h3>Get in touch</h3>
 
-          <p>Email: info@example.com</p>
-          <p>Phone: +91 XXXXX XXXXX</p>
+          <Link href="/contact-us">Contact Us</Link>
+
+          <a
+            href="https://www.manageengine.com/events.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Upcoming Events ↗
+          </a>
         </div>
-
       </div>
 
       <div className={styles.bottom}>
-        © 2026 ITS. All Rights Reserved.
+        <span>© 2026 ITS. All Rights Reserved.</span>
+
+        <span>Enterprise IT Management</span>
       </div>
     </footer>
   );

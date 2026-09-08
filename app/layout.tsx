@@ -1,7 +1,7 @@
 import "./globals.css";
+
 import { Inter } from "next/font/google";
 import type { Metadata } from "next";
-import "@/styles/animations.css";
 
 import { ModalProvider } from "@/context/ModalContext";
 
@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ITS | ManageEngine Partner",
+  title: "ITS | Enterprise IT Management",
   description:
-    "Authorized ManageEngine Partner providing IT management, security and enterprise IT services.",
+    "Enterprise IT management solutions, implementation and support for modern organizations.",
 };
 
 export default function RootLayout({
