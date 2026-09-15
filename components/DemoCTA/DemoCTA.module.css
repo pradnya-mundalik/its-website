@@ -1,24 +1,124 @@
-.section{
-    background:#0F4C81;
-    color:#0F4C81;
-    padding:90px 24px;
+.section {
+  padding: 75px 0;
+
+  background: var(--color-primary);
 }
 
-.container{
-    width:100%;
-    max-width:1200px;
-    margin:0 auto;
-    padding:0 20px;
-    text-align:center;
+.container {
+  width: min(
+    calc(100% - 64px),
+    var(--container-width)
+  );
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 50px;
 }
 
-.container h2{
-    font-size:42px;
-    margin-bottom:20px;
+.eyebrow {
+  display: block;
+
+  margin-bottom: 13px;
+
+  color: #9ed3e8;
+
+  font-size: 10px;
+  font-weight: 750;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.container p{
-    font-size:18px;
-    opacity:.9;
-    margin-bottom:35px;
+.container h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 750;
+  line-height: 1.08;
+
+  letter-spacing: -0.045em;
+}
+
+.container h2 span {
+  color: #a9d7e8;
+}
+
+.container p {
+  max-width: 570px;
+
+  margin-top: 16px;
+
+  color: #c3d3dd;
+
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.button {
+  flex-shrink: 0;
+
+  min-height: 48px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 0 22px;
+
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-pill);
+
+  background: #ffffff;
+
+  color: var(--color-primary);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.button:hover {
+  background: #edf7fb;
+
+  transform: translateY(-1px);
+}
+
+.button span {
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .container {
+    width: min(
+      calc(100% - 48px),
+      var(--container-width)
+    );
+
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .button {
+    width: 100%;
+  }
 }

@@ -1,0 +1,283 @@
+<svg
+  width="720"
+  height="620"
+  viewBox="0 0 720 620"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id="panelGradient" x1="120" y1="80" x2="590" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4FAFD"/>
+      <stop offset="1" stop-color="#E3F1F7"/>
+    </linearGradient>
+
+    <linearGradient id="blueGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2F8FBD"/>
+      <stop offset="1" stop-color="#123B5D"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#123B5D" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <circle
+    cx="360"
+    cy="310"
+    r="245"
+    stroke="#D6EAF2"
+    stroke-width="1.5"
+    stroke-dasharray="5 9"
+  />
+
+  <circle
+    cx="360"
+    cy="310"
+    r="190"
+    stroke="#DCEEF5"
+    stroke-width="1.5"
+  />
+
+  <path
+    d="M115 310H605"
+    stroke="#D5E8F0"
+    stroke-width="1.5"
+    stroke-dasharray="5 8"
+  />
+
+  <path
+    d="M360 70V550"
+    stroke="#D5E8F0"
+    stroke-width="1.5"
+    stroke-dasharray="5 8"
+  />
+
+  <path
+    d="M170 135L550 485"
+    stroke="#E0EEF4"
+    stroke-width="1.5"
+    stroke-dasharray="5 8"
+  />
+
+  <path
+    d="M550 135L170 485"
+    stroke="#E0EEF4"
+    stroke-width="1.5"
+    stroke-dasharray="5 8"
+  />
+
+  <g filter="url(#shadow)">
+    <rect
+      x="185"
+      y="145"
+      width="350"
+      height="330"
+      rx="28"
+      fill="url(#panelGradient)"
+      stroke="#C9E1EC"
+      stroke-width="2"
+    />
+
+    <rect
+      x="218"
+      y="180"
+      width="284"
+      height="260"
+      rx="20"
+      fill="#FFFFFF"
+      stroke="#DCEAF1"
+      stroke-width="2"
+    />
+
+    <rect
+      x="245"
+      y="211"
+      width="230"
+      height="70"
+      rx="12"
+      fill="#F1F8FB"
+      stroke="#DCEAF1"
+    />
+
+    <rect
+      x="263"
+      y="229"
+      width="48"
+      height="34"
+      rx="8"
+      fill="#D8EDF5"
+    />
+
+    <path
+      d="M278 239L288 247L278 255"
+      stroke="#2F8FBD"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M292 255H301"
+      stroke="#2F8FBD"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+
+    <rect
+      x="326"
+      y="226"
+      width="125"
+      height="8"
+      rx="4"
+      fill="#123B5D"
+      opacity="0.85"
+    />
+
+    <rect
+      x="326"
+      y="243"
+      width="95"
+      height="7"
+      rx="3.5"
+      fill="#9BBAC9"
+    />
+
+    <rect
+      x="326"
+      y="258"
+      width="110"
+      height="7"
+      rx="3.5"
+      fill="#D1E4EC"
+    />
+
+    <rect
+      x="245"
+      y="304"
+      width="104"
+      height="106"
+      rx="12"
+      fill="#F7FBFD"
+      stroke="#DCEAF1"
+    />
+
+    <rect
+      x="367"
+      y="304"
+      width="108"
+      height="106"
+      rx="12"
+      fill="#F7FBFD"
+      stroke="#DCEAF1"
+    />
+
+    <rect
+      x="263"
+      y="322"
+      width="68"
+      height="8"
+      rx="4"
+      fill="#123B5D"
+      opacity="0.8"
+    />
+
+    <rect
+      x="385"
+      y="322"
+      width="72"
+      height="8"
+      rx="4"
+      fill="#123B5D"
+      opacity="0.8"
+    />
+
+    <path
+      d="M264 379L279 362L292 370L309 345L330 357"
+      stroke="#2F8FBD"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M385 377L400 365L414 372L431 347L454 358"
+      stroke="#123B5D"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <circle cx="360" cy="310" r="58" fill="#FFFFFF" stroke="#BBDCEB" stroke-width="2"/>
+    <circle cx="360" cy="310" r="43" fill="#EAF7FC"/>
+    <circle cx="360" cy="310" r="27" fill="url(#blueGradient)"/>
+
+    <path
+      d="M350 310L357 317L371 303"
+      stroke="#FFFFFF"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <g>
+    <path
+      d="M360 252V180"
+      stroke="#2F8FBD"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M360 368V440"
+      stroke="#2F8FBD"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M302 310H230"
+      stroke="#2F8FBD"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M418 310H490"
+      stroke="#2F8FBD"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="318" y="82" width="84" height="62" rx="16" fill="#FFFFFF" stroke="#C9E1EC" stroke-width="2"/>
+    <rect x="341" y="99" width="38" height="25" rx="5" fill="#EAF7FC" stroke="#2F8FBD" stroke-width="2"/>
+    <path d="M349 112H371" stroke="#2F8FBD" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M349 118H365" stroke="#2F8FBD" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="318" y="476" width="84" height="62" rx="16" fill="#FFFFFF" stroke="#C9E1EC" stroke-width="2"/>
+    <rect x="341" y="493" width="38" height="25" rx="5" fill="#EAF7FC" stroke="#2F8FBD" stroke-width="2"/>
+    <path d="M349 506H371" stroke="#2F8FBD" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M349 512H365" stroke="#2F8FBD" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="105" y="278" width="84" height="62" rx="16" fill="#FFFFFF" stroke="#C9E1EC" stroke-width="2"/>
+    <circle cx="147" cy="309" r="16" fill="#EAF7FC" stroke="#2F8FBD" stroke-width="2"/>
+    <path d="M139 309L145 315L155 303" stroke="#2F8FBD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="531" y="278" width="84" height="62" rx="16" fill="#FFFFFF" stroke="#C9E1EC" stroke-width="2"/>
+    <circle cx="573" cy="309" r="16" fill="#EAF7FC" stroke="#2F8FBD" stroke-width="2"/>
+    <path d="M565 309L571 315L581 303" stroke="#2F8FBD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <circle cx="360" cy="70" r="6" fill="#2F8FBD"/>
+  <circle cx="360" cy="550" r="6" fill="#2F8FBD"/>
+  <circle cx="115" cy="310" r="6" fill="#2F8FBD"/>
+  <circle cx="605" cy="310" r="6" fill="#2F8FBD"/>
+</svg>

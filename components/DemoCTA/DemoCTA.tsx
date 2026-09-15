@@ -1,20 +1,39 @@
-import Button from "../ui/Button/Button";
+"use client";
+
+import { useModal } from "@/context/ModalContext";
+
 import styles from "./DemoCTA.module.css";
-import Section from "../ui/Section/Section"
 
 export default function DemoCTA() {
+  const { openBookDemo } = useModal();
+
   return (
-   <Section id="demo" className={styles.section}>
+    <section className={styles.section}>
       <div className={styles.container}>
-        <h2>See ManageEngine in Action</h2>
+        <div>
+          <span className={styles.eyebrow}>Let's talk</span>
 
-        <p>
-          Schedule a personalized product demonstration with our
-          certified consultants.
-        </p>
+          <h2>
+            Have an IT challenge
+            <br />
+            <span>you want to solve?</span>
+          </h2>
 
-       <Button text="Book a Free Demo" href="#quote" />
+          <p>
+            Tell us what you are looking to improve. We will help you identify
+            the right approach for your environment.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className={styles.button}
+          onClick={openBookDemo}
+        >
+          Talk to us
+          <span>→</span>
+        </button>
       </div>
-    </Section>
+    </section>
   );
 }
