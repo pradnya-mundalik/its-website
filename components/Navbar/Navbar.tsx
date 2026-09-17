@@ -54,23 +54,26 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className={styles.navlinks} aria-label="Main navigation">
-       {navigation.map((item) => {
-        const isActive =
-          pathname === item.href ||
-          pathname.startsWith(`${item.href}/`);
+        <nav
+          className={styles.navlinks}
+          aria-label="Main navigation"
+        >
+          {navigation.map((item) => {
+            const isActive =
+              pathname === item.href ||
+              pathname.startsWith(`${item.href}/`);
 
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={isActive ? styles.active : ""}
-            aria-current={isActive ? "page" : undefined}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={isActive ? styles.active : ""}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
 
           <a
             href={eventsUrl}
@@ -96,7 +99,9 @@ export default function Navbar() {
           type="button"
           className={styles.menuButton}
           onClick={() => setMobileOpen((open) => !open)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-label={
+            mobileOpen ? "Close menu" : "Open menu"
+          }
           aria-expanded={mobileOpen}
         >
           <span />
@@ -112,23 +117,27 @@ export default function Navbar() {
         }`}
       >
         <nav aria-label="Mobile navigation">
-       {navigation.map((item) => {
-          const isActive =
-            pathname === item.href ||
-            pathname.startsWith(`${item.href}/`);
+          {navigation.map((item) => {
+            const isActive =
+              pathname === item.href ||
+              pathname.startsWith(`${item.href}/`);
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={isActive ? styles.mobileActive : ""}
-              aria-current={isActive ? "page" : undefined}
-              onClick={closeMobileMenu}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={
+                  isActive ? styles.mobileActive : ""
+                }
+                aria-current={
+                  isActive ? "page" : undefined
+                }
+                onClick={closeMobileMenu}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
 
           <a
             href={eventsUrl}
@@ -136,8 +145,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             onClick={closeMobileMenu}
           >
-            Upcoming Events
-            <span>↗</span>
+            Upcoming Events <span>↗</span>
           </a>
 
           <div className={styles.mobileCta}>
