@@ -1,71 +1,123 @@
-<svg width="900" height="520" viewBox="0 0 900 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#65D7FF" stop-opacity=".25"/>
-      <stop offset="100%" stop-color="#65D7FF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="shadow">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#167FAF" flood-opacity=".18"/>
+    <linearGradient id="ocean" x1="150" y1="80" x2="1050" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FCFF"/>
+      <stop offset="1" stop-color="#EAF5FC"/>
+    </linearGradient>
+    <linearGradient id="land" x1="260" y1="180" x2="900" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCEEF9"/>
+      <stop offset="1" stop-color="#C5E3F3"/>
+    </linearGradient>
+    <linearGradient id="landAccent" x1="300" y1="180" x2="900" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9DDF0"/>
+      <stop offset="1" stop-color="#A7D3EA"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#237EBA" flood-opacity="0.12"/>
     </filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" stroke="#B7D8EA" stroke-opacity="0.25" stroke-width="1"/>
+    </pattern>
+    <clipPath id="mapClip">
+      <rect x="55" y="70" width="1090" height="560" rx="28"/>
+    </clipPath>
   </defs>
 
-  <rect width="900" height="520" fill="url(#bg)"/>
-  <circle cx="470" cy="250" r="230" fill="url(#glow)"/>
+  <rect x="55" y="70" width="1090" height="560" rx="28" fill="url(#ocean)"/>
+  <rect x="55" y="70" width="1090" height="560" rx="28" fill="url(#grid)"/>
 
-  <!-- subtle grid -->
-  <g stroke="#397E96" stroke-opacity=".10" stroke-width="1">
-    <path d="M0 80H900M0 160H900M0 240H900M0 320H900M0 400H900"/>
-    <path d="M120 0V520M240 0V520M360 0V520M480 0V520M600 0V520M720 0V520M840 0V520"/>
+  <g clip-path="url(#mapClip)">
+    <!-- North America -->
+    <path d="M126 193C150 160 184 143 221 139L268 146L295 166L331 177L350 204L334 226L307 232L292 251L263 257L244 279L214 273L190 253L166 247L151 225L130 216L119 201L126 193Z" fill="url(#land)"/>
+    <path d="M247 273L274 281L294 300L309 325L299 350L280 368L265 391L247 374L240 347L228 325L234 301L247 273Z" fill="url(#landAccent)"/>
+    <!-- Central America -->
+    <path d="M309 337L327 347L339 365L332 381L315 376L302 360L309 337Z" fill="url(#land)"/>
+    <!-- South America -->
+    <path d="M335 389L361 383L388 397L409 422L415 456L405 490L389 516L376 551L357 577L337 558L330 527L318 498L321 468L311 438L318 411L335 389Z" fill="url(#land)"/>
+
+    <!-- Europe -->
+    <path d="M527 183L553 168L581 171L602 185L626 180L649 191L660 207L648 221L623 219L605 230L580 220L560 225L539 213L527 198L527 183Z" fill="url(#landAccent)"/>
+    <!-- Scandinavia -->
+    <path d="M552 151L568 126L586 116L596 129L588 149L578 169L560 168L552 151Z" fill="url(#land)"/>
+    <!-- UK/Ireland -->
+    <path d="M509 184L517 174L525 180L521 194L511 198L505 191L509 184Z" fill="url(#land)"/>
+
+    <!-- Asia -->
+    <path d="M626 184L661 169L704 170L740 181L773 178L808 194L848 196L878 214L905 239L900 260L875 268L851 262L829 276L797 273L778 291L747 288L727 303L697 295L678 276L650 270L636 248L614 239L608 219L626 184Z" fill="url(#land)"/>
+    <!-- India -->
+    <path d="M691 282L712 293L722 316L713 342L699 361L686 346L679 323L670 305L679 290L691 282Z" fill="url(#landAccent)"/>
+    <!-- Southeast Asia -->
+    <path d="M773 293L796 300L809 317L804 336L789 346L779 330L768 314L773 293Z" fill="url(#landAccent)"/>
+    <!-- Japan -->
+    <path d="M902 241L913 232L919 242L914 257L905 265L899 255L902 241Z" fill="url(#landAccent)"/>
+    <!-- Indonesia -->
+    <path d="M781 361L805 358L827 367L842 378L825 386L801 383L782 375L781 361Z" fill="url(#landAccent)"/>
+
+    <!-- Africa -->
+    <path d="M548 268L578 258L608 268L628 289L632 323L621 354L606 380L598 414L579 447L559 433L549 405L532 383L526 352L532 322L520 299L530 279L548 268Z" fill="url(#land)"/>
+    <!-- Madagascar -->
+    <path d="M639 408L649 414L652 433L645 454L636 447L634 428L639 408Z" fill="url(#landAccent)"/>
+
+    <!-- Australia -->
+    <path d="M824 439L853 422L888 424L919 441L938 465L932 492L910 510L875 516L846 505L824 486L814 461L824 439Z" fill="url(#land)"/>
+    <!-- New Zealand -->
+    <path d="M968 500L980 492L987 501L980 516L968 528L962 520L968 500Z" fill="url(#landAccent)"/>
+
+    <!-- Subtle coast highlight -->
+    <g opacity="0.55" stroke="#9BCBE4" stroke-width="2">
+      <path d="M145 194C182 152 235 149 282 172"/>
+      <path d="M534 190C567 163 614 170 647 196"/>
+      <path d="M633 202C706 166 802 187 874 230"/>
+      <path d="M541 285C571 263 606 279 619 309"/>
+      <path d="M829 445C866 425 913 442 930 470"/>
+    </g>
+
+    <!-- Connection network -->
+    <g stroke="#3A9ED0" stroke-width="2" stroke-linecap="round" opacity="0.72">
+      <path d="M238 220L574 202L704 232L869 239"/>
+      <path d="M574 202L584 335L704 232"/>
+      <path d="M584 335L365 443L704 232"/>
+      <path d="M584 335L603 351L704 232"/>
+      <path d="M704 232L813 365L875 467"/>
+      <path d="M704 232L903 250"/>
+      <path d="M704 232L842 464"/>
+      <path d="M584 335L875 467"/>
+    </g>
+
+    <!-- Main ITS hub -->
+    <g filter="url(#softShadow)">
+      <circle cx="584" cy="335" r="62" fill="#FFFFFF" fill-opacity="0.92" stroke="#8ED2F2" stroke-width="2"/>
+      <circle cx="584" cy="335" r="45" fill="#E7F7FF" stroke="#54B5E6" stroke-width="2"/>
+      <circle cx="584" cy="335" r="28" fill="#2C91C9" fill-opacity="0.9"/>
+      <text x="584" y="341" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="2">ITS</text>
+    </g>
+
+    <!-- Network nodes -->
+    <g filter="url(#glow)">
+      <circle cx="238" cy="220" r="7" fill="#2A9BD2"/>
+      <circle cx="574" cy="202" r="7" fill="#2A9BD2"/>
+      <circle cx="704" cy="232" r="8" fill="#1F8BC3"/>
+      <circle cx="869" cy="239" r="7" fill="#2A9BD2"/>
+      <circle cx="365" cy="443" r="7" fill="#2A9BD2"/>
+      <circle cx="875" cy="467" r="8" fill="#1F8BC3"/>
+      <circle cx="903" cy="250" r="6" fill="#2A9BD2"/>
+      <circle cx="842" cy="464" r="7" fill="#2A9BD2"/>
+    </g>
+
+    <!-- Minimal location markers -->
+    <g fill="#2A9BD2" opacity="0.85">
+      <circle cx="238" cy="220" r="3"/>
+      <circle cx="704" cy="232" r="3"/>
+      <circle cx="875" cy="467" r="3"/>
+    </g>
   </g>
 
-  <!-- stylized continents -->
-  <g fill="#FFFFFF" fill-opacity=".46" stroke="#3285A5" stroke-opacity=".28" stroke-width="1.5">
-    <path d="M110 145C125 120 150 104 178 106C196 108 211 119 226 127L250 143L238 162L214 169L205 190L184 195L169 184L145 190L126 174L105 168L96 153L110 145Z"/>
-    <path d="M207 188L225 194L236 210L247 220L238 230L225 220L214 207L207 188Z"/>
-    <path d="M260 236C278 229 296 238 305 254L311 278L302 302L293 326L278 350L267 380L251 395L240 374L244 349L236 329L244 304L239 280L248 260L260 236Z"/>
-    <path d="M405 125L427 114L449 119L462 132L449 143L431 140L419 149L402 143L405 125Z"/>
-    <path d="M454 119C482 103 519 101 551 110L584 120L619 118L651 130L679 145L696 164L677 180L648 181L622 172L594 179L567 168L542 174L518 162L490 158L469 145L454 119Z"/>
-    <path d="M422 191C445 182 469 186 486 202L496 228L491 255L478 282L464 306L447 326L429 310L420 284L412 260L418 236L407 215L422 191Z"/>
-    <path d="M540 185L556 194L565 210L554 222L541 214L530 198L540 185Z"/>
-    <path d="M655 315C677 302 706 306 725 320L747 338L741 359L716 374L685 372L661 358L648 339L655 315Z"/>
-  </g>
-
-  <!-- network connections -->
-  <g stroke="#1B93C8" stroke-opacity=".52" stroke-width="1.5" stroke-dasharray="5 7" fill="none">
-    <path d="M175 150Q320 50 430 130"/>
-    <path d="M175 150Q360 210 455 220"/>
-    <path d="M455 220Q545 155 635 155"/>
-    <path d="M455 220Q565 285 680 340"/>
-    <path d="M290 270Q365 215 455 220"/>
-    <path d="M635 155Q690 230 680 340"/>
-  </g>
-
-  <!-- nodes -->
-  <g fill="white" stroke="#2BA6DC" stroke-width="2" filter="url(#shadow)">
-    <circle cx="175" cy="150" r="8"/>
-    <circle cx="430" cy="130" r="8"/>
-    <circle cx="455" cy="220" r="11"/>
-    <circle cx="635" cy="155" r="8"/>
-    <circle cx="680" cy="340" r="8"/>
-    <circle cx="290" cy="270" r="7"/>
-  </g>
-
-  <g fill="#148DCC">
-    <circle cx="175" cy="150" r="3"/>
-    <circle cx="430" cy="130" r="3"/>
-    <circle cx="455" cy="220" r="4"/>
-    <circle cx="635" cy="155" r="3"/>
-    <circle cx="680" cy="340" r="3"/>
-    <circle cx="290" cy="270" r="3"/>
-  </g>
-
-  <!-- central technology core -->
-  <circle cx="455" cy="220" r="28" stroke="#1EA5DC" stroke-opacity=".25" stroke-width="2"/>
-  <circle cx="455" cy="220" r="20" fill="white" stroke="#1497D0" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="445" y="208" width="20" height="24" rx="4" fill="#E5F5FB" stroke="#168DCA" stroke-width="1.5"/>
-  <g stroke="#168DCA" stroke-width="1.5" stroke-linecap="round">
-    <path d="M450 214H460"/>
-    <path d="M450 220H460"/>
-    <path d="M450 226H456"/>
-  </g>
+  <rect x="55" y="70" width="1090" height="560" rx="28" stroke="#D7EAF5" stroke-width="2"/>
 </svg>

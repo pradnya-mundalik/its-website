@@ -22,7 +22,6 @@ type FormData = {
   message: string;
 };
 
-
 type FormErrors = Partial<Record<keyof FormData, string>>;
 
 type CountryOption = {
@@ -30,6 +29,15 @@ type CountryOption = {
   name: string;
   flag: string;
   callingCode: string;
+};
+
+const initialForm: FormData = {
+  name: "",
+  email: "",
+  company: "",
+  phone: "",
+  interest: "",
+  message: "",
 };
 
 const getFlagEmoji = (countryCode: string) =>
@@ -52,40 +60,46 @@ const countries: CountryOption[] = getCountries()
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
-const initialForm: FormData = {
-  name: "",
-  email: "",
-  company: "",
-  phone: "",
-  interest: "",
-  message: "",
-};
-
 export default function ContactUs() {
   const [formData, setFormData] = useState<FormData>(initialForm);
+
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCode>("US");
 
   const [errors, setErrors] = useState<FormErrors>({});
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [successMessage, setSuccessMessage] = useState("");
+
   const [formError, setFormError] = useState("");
+
   const [countrySearch, setCountrySearch] = useState("");
-  const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
+
+  const [countryDropdownOpen, setCountryDropdownOpen] =
+    useState(false);
 
   const countryDropdownRef = useRef<HTMLDivElement>(null);
 
   const selectedCountryData =
-    countries.find((country) => country.code === selectedCountry) ||
+    countries.find(
+      (country) => country.code === selectedCountry
+    ) ||
     countries.find((country) => country.code === "US")!;
 
-  const callingCode = getCountryCallingCode(selectedCountry);
-
+  /*
+   * Filter countries by:
+   * - country name
+   * - ISO country code
+   * - calling code
+   */
   const filteredCountries = countries
     .filter((country) => {
       const search = countrySearch.trim().toLowerCase();
 
-      if (!search) return true;
+      if (!search) {
+        return true;
+      }
 
       return (
         country.name.toLowerCase().includes(search) ||
@@ -96,7 +110,9 @@ export default function ContactUs() {
     .sort((a, b) => {
       const search = countrySearch.trim().toLowerCase();
 
-      if (!search) return a.name.localeCompare(b.name);
+      if (!search) {
+        return a.name.localeCompare(b.name);
+      }
 
       const aStarts =
         a.name.toLowerCase().startsWith(search) ||
@@ -110,32 +126,50 @@ export default function ContactUs() {
         b.callingCode === search ||
         b.callingCode === `+${search}`;
 
-      if (aStarts !== bStarts) return aStarts ? -1 : 1;
+      if (aStarts !== bStarts) {
+        return aStarts ? -1 : 1;
+      }
 
       return a.name.localeCompare(b.name);
     });
 
+  /*
+   * Close country dropdown when clicking outside.
+   */
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         countryDropdownRef.current &&
-        !countryDropdownRef.current.contains(event.target as Node)
+        !countryDropdownRef.current.contains(
+          event.target as Node
+        )
       ) {
         setCountryDropdownOpen(false);
         setCountrySearch("");
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener(
+      "mousedown",
+      handleClickOutside
+    );
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
     };
   }, []);
 
+  /*
+   * Country selection.
+   */
   const selectCountry = (country: CountryOption) => {
     setSelectedCountry(country.code);
+
     setCountryDropdownOpen(false);
+
     setCountrySearch("");
 
     setErrors((previous) => ({
@@ -144,31 +178,44 @@ export default function ContactUs() {
     }));
 
     setFormError("");
+
     setSuccessMessage("");
   };
 
+  /*
+   * Keyboard support for country selector.
+   */
   const handleCountryTriggerKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>
   ) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
+
       setCountryDropdownOpen(true);
+
       setCountrySearch("");
+
       return;
     }
 
     if (event.key === "Escape") {
       setCountryDropdownOpen(false);
+
       setCountrySearch("");
+
       return;
     }
 
     if (/^[a-zA-Z0-9+]$/.test(event.key)) {
       setCountryDropdownOpen(true);
+
       setCountrySearch(event.key);
     }
   };
 
+  /*
+   * Form input changes.
+   */
   const handleChange = (
     event: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -189,9 +236,13 @@ export default function ContactUs() {
     }
 
     setFormError("");
+
     setSuccessMessage("");
   };
 
+  /*
+   * Country-specific phone placeholders.
+   */
   const getPhonePlaceholder = () => {
     switch (selectedCountry) {
       case "US":
@@ -221,57 +272,73 @@ export default function ContactUs() {
     }
   };
 
+  /*
+   * Form validation.
+   */
   const validateForm = (): FormErrors => {
     const newErrors: FormErrors = {};
 
     const name = formData.name.trim();
+
     const email = formData.email.trim();
+
     const company = formData.company.trim();
+
     const phone = formData.phone.trim();
+
     const interest = formData.interest.trim();
+
     const message = formData.message.trim();
 
     if (!name) {
       newErrors.name = "Please enter your name.";
     } else if (name.length < 2) {
-      newErrors.name = "Name must be at least 2 characters.";
+      newErrors.name =
+        "Name must be at least 2 characters.";
     }
 
     if (!email) {
-      newErrors.email = "Please enter your email address.";
+      newErrors.email =
+        "Please enter your email address.";
     } else if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
     ) {
-      newErrors.email = "Please enter a valid email address.";
+      newErrors.email =
+        "Please enter a valid email address.";
     }
 
     if (!company) {
-      newErrors.company = "Please enter your company name.";
+      newErrors.company =
+        "Please enter your company name.";
     }
 
     if (!phone) {
-      newErrors.phone = "Please enter your phone number.";
+      newErrors.phone =
+        "Please enter your phone number.";
     } else {
       try {
-        const isValid = isValidPhoneNumber(
+        const validPhone = isValidPhoneNumber(
           phone,
           selectedCountry
         );
 
-        if (!isValid) {
-          newErrors.phone = `Please enter a valid ${selectedCountryData?.name} phone number.`;
+        if (!validPhone) {
+          newErrors.phone = `Please enter a valid ${selectedCountryData.name} phone number.`;
         }
       } catch {
-        newErrors.phone = "Please enter a valid phone number.";
+        newErrors.phone =
+          "Please enter a valid phone number.";
       }
     }
 
     if (!interest) {
-      newErrors.interest = "Please select an area of interest.";
+      newErrors.interest =
+        "Please select an area of interest.";
     }
 
     if (!message) {
-      newErrors.message = "Please tell us how we can help.";
+      newErrors.message =
+        "Please tell us how we can help.";
     } else if (message.length < 10) {
       newErrors.message =
         "Please provide a little more detail.";
@@ -280,29 +347,36 @@ export default function ContactUs() {
     return newErrors;
   };
 
+  /*
+   * Submit form through EmailJS.
+   */
   const handleSubmit = async (
     event: FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
 
     setSuccessMessage("");
+
     setFormError("");
 
     const validationErrors = validateForm();
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+
       return;
     }
 
     setErrors({});
+
     setIsSubmitting(true);
 
     const serviceId =
       process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 
     const templateId =
-      process.env.NEXT_PUBLIC_EMAILJS_BOOK_TEMPLATE_ID;
+      process.env.NEXT_PUBLIC_EMAILJS_BOOK_TEMPLATE_ID ||
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 
     const publicKey =
       process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -311,7 +385,9 @@ export default function ContactUs() {
       setFormError(
         "Email service is not configured. Please try again later."
       );
+
       setIsSubmitting(false);
+
       return;
     }
 
@@ -327,7 +403,9 @@ export default function ContactUs() {
         setFormError(
           "Unable to process the phone number. Please check it and try again."
         );
+
         setIsSubmitting(false);
+
         return;
       }
 
@@ -336,7 +414,9 @@ export default function ContactUs() {
       setFormError(
         "Unable to process the phone number. Please check it and try again."
       );
+
       setIsSubmitting(false);
+
       return;
     }
 
@@ -362,10 +442,15 @@ export default function ContactUs() {
       );
 
       setFormData(initialForm);
+
       setSelectedCountry("US");
+
       setErrors({});
     } catch (error) {
-      console.error("EmailJS submission failed:", error);
+      console.error(
+        "EmailJS submission failed:",
+        error
+      );
 
       setFormError(
         "Something went wrong while sending your message. Please try again."
@@ -377,27 +462,33 @@ export default function ContactUs() {
 
   return (
     <main className={styles.page}>
-      {/* HERO */}
-      <section className={styles.hero}>
+      {/* =====================================================
+          HERO
+      ====================================================== */}
+      <section
+        className={styles.hero}
+        aria-labelledby="contact-hero-title"
+      >
         <div className={styles.heroContainer}>
+          {/* LEFT CONTENT */}
           <div className={styles.heroContent}>
             <span className={styles.eyebrow}>
               GET IN TOUCH
             </span>
 
-            <h1>
+            <h1 id="contact-hero-title">
               Let&apos;s build a smarter
               <span> IT tomorrow.</span>
             </h1>
 
             <p>
               Whether you are planning a new IT initiative,
-              improving an existing environment, or simply
-              exploring what is possible, our team is here to
-              help.
+              improving an existing environment, or exploring
+              what is possible, our team is here to help.
             </p>
 
             <div className={styles.contactDetails}>
+              {/* EMAIL */}
               <div className={styles.contactItem}>
                 <div className={styles.contactIcon}>
                   <svg
@@ -411,12 +502,14 @@ export default function ContactUs() {
 
                 <div>
                   <span>Email us</span>
+
                   <a href="mailto:hello@its.com">
                     hello@its.com
                   </a>
                 </div>
               </div>
 
+              {/* PHONE */}
               <div className={styles.contactItem}>
                 <div className={styles.contactIcon}>
                   <svg
@@ -429,12 +522,14 @@ export default function ContactUs() {
 
                 <div>
                   <span>Call us</span>
+
                   <a href="tel:+10000000000">
                     +1 (000) 000-0000
                   </a>
                 </div>
               </div>
 
+              {/* LOCATION */}
               <div className={styles.contactItem}>
                 <div className={styles.contactIcon}>
                   <svg
@@ -442,12 +537,17 @@ export default function ContactUs() {
                     aria-hidden="true"
                   >
                     <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" />
-                    <circle cx="12" cy="9" r="2.5" />
+                    <circle
+                      cx="12"
+                      cy="9"
+                      r="2.5"
+                    />
                   </svg>
                 </div>
 
                 <div>
                   <span>Our office</span>
+
                   <strong>
                     San Antonio, Texas
                   </strong>
@@ -456,81 +556,43 @@ export default function ContactUs() {
             </div>
           </div>
 
+          {/* WORLD MAP */}
           <div className={styles.mapVisual}>
             <Image
               src="/images/contact-world-map.svg"
-              alt="Global IT network"
+              alt="ITS global technology network"
               fill
               priority
               sizes="(max-width: 800px) 100vw, 55vw"
               className={styles.worldMap}
             />
-
-            <div className={styles.mapOverlay}>
-              <span>GLOBAL</span>
-              <strong>IT CONNECTION</strong>
-            </div>
-
-            <div className={styles.mapCaption}>
-              <span className={styles.mapDot} />
-              <span>Connected globally</span>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* CONTACT FORM */}
-      <section className={styles.formSection}>
+      {/* =====================================================
+          CONTACT FORM
+      ====================================================== */}
+      <section
+        className={styles.formSection}
+        aria-labelledby="conversation-title"
+      >
         <div className={styles.formContainer}>
           <div className={styles.formIntro}>
             <span className={styles.eyebrow}>
               START A CONVERSATION
             </span>
 
-            <h2>
+            <h2 id="conversation-title">
               Tell us what you&apos;re
               <span> working on.</span>
             </h2>
 
             <p>
-              Share a few details about your requirements and
-              our team will connect with you to understand your
-              needs and discuss the right approach.
+              Share a few details about your requirements
+              and our team will connect with you to understand
+              your needs and discuss the right approach.
             </p>
-
-            <div className={styles.nextSteps}>
-              <div className={styles.nextStep}>
-                <span>01</span>
-                <div>
-                  <strong>Understand</strong>
-                  <p>
-                    We learn about your environment,
-                    priorities, and goals.
-                  </p>
-                </div>
-              </div>
-
-              <div className={styles.nextStep}>
-                <span>02</span>
-                <div>
-                  <strong>Recommend</strong>
-                  <p>
-                    We identify practical solutions for
-                    your requirements.
-                  </p>
-                </div>
-              </div>
-
-              <div className={styles.nextStep}>
-                <span>03</span>
-                <div>
-                  <strong>Support</strong>
-                  <p>
-                    We help you move forward with confidence.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
 
           <form
@@ -636,64 +698,114 @@ export default function ContactUs() {
                       : ""
                   }`}
                 >
+                  {/* COUNTRY SELECTOR */}
                   <div
-                    className={styles.countrySelectWrap}
+                    className={
+                      styles.countrySelectWrap
+                    }
                     ref={countryDropdownRef}
                   >
                     <button
                       type="button"
-                      className={styles.countryButton}
+                      className={
+                        styles.countryButton
+                      }
                       onClick={() => {
-                        setCountryDropdownOpen((open) => !open);
+                        setCountryDropdownOpen(
+                          (open) => !open
+                        );
+
                         setCountrySearch("");
                       }}
-                      onKeyDown={handleCountryTriggerKeyDown}
+                      onKeyDown={
+                        handleCountryTriggerKeyDown
+                      }
                       aria-label="Select country"
                       aria-haspopup="listbox"
-                      aria-expanded={countryDropdownOpen}
+                      aria-expanded={
+                        countryDropdownOpen
+                      }
                     >
-                      <span className={styles.countryFlag}>
+                      <span
+                        className={
+                          styles.countryFlag
+                        }
+                      >
                         {selectedCountryData.flag}
                       </span>
 
-                      <span className={styles.countryCode}>
-                        {selectedCountryData.callingCode}
+                      <span
+                        className={
+                          styles.countryCode
+                        }
+                      >
+                        {
+                          selectedCountryData.callingCode
+                        }
                       </span>
 
                       <span
-                        className={styles.countryChevron}
+                        className={
+                          styles.countryChevron
+                        }
                         aria-hidden="true"
                       >
-                        {countryDropdownOpen ? "⌃" : "⌄"}
+                        {countryDropdownOpen
+                          ? "⌃"
+                          : "⌄"}
                       </span>
                     </button>
 
                     {countryDropdownOpen && (
                       <div
-                        className={styles.countryDropdown}
+                        className={
+                          styles.countryDropdown
+                        }
                         role="listbox"
                         aria-label="Countries"
                       >
-                        <div className={styles.countrySearch}>
+                        <div
+                          className={
+                            styles.countrySearch
+                          }
+                        >
                           <input
                             type="text"
-                            value={countrySearch}
+                            value={
+                              countrySearch
+                            }
                             onChange={(event) =>
-                              setCountrySearch(event.target.value)
+                              setCountrySearch(
+                                event.target.value
+                              )
                             }
                             onKeyDown={(event) => {
-                              if (event.key === "Escape") {
+                              if (
+                                event.key ===
+                                "Escape"
+                              ) {
                                 event.preventDefault();
-                                setCountryDropdownOpen(false);
-                                setCountrySearch("");
+
+                                setCountryDropdownOpen(
+                                  false
+                                );
+
+                                setCountrySearch(
+                                  ""
+                                );
                               }
 
                               if (
-                                event.key === "Enter" &&
-                                filteredCountries.length > 0
+                                event.key ===
+                                  "Enter" &&
+                                filteredCountries.length >
+                                  0
                               ) {
                                 event.preventDefault();
-                                selectCountry(filteredCountries[0]);
+
+                                selectCountry(
+                                  filteredCountries[0]
+                                );
                               }
                             }}
                             placeholder="Search country or code..."
@@ -702,38 +814,77 @@ export default function ContactUs() {
                           />
                         </div>
 
-                        <div className={styles.countryList}>
-                          {filteredCountries.length > 0 ? (
-                            filteredCountries.map((country) => (
-                              <button
-                                key={country.code}
-                                type="button"
-                                role="option"
-                                aria-selected={
-                                  selectedCountry === country.code
-                                }
-                                className={`${styles.countryOption} ${
-                                  selectedCountry === country.code
-                                    ? styles.countryOptionActive
-                                    : ""
-                                }`}
-                                onClick={() => selectCountry(country)}
-                              >
-                                <span className={styles.optionFlag}>
-                                  {country.flag}
-                                </span>
+                        <div
+                          className={
+                            styles.countryList
+                          }
+                        >
+                          {filteredCountries.length >
+                          0 ? (
+                            filteredCountries.map(
+                              (country) => (
+                                <button
+                                  key={
+                                    country.code
+                                  }
+                                  type="button"
+                                  role="option"
+                                  aria-selected={
+                                    selectedCountry ===
+                                    country.code
+                                  }
+                                  className={`${
+                                    styles.countryOption
+                                  } ${
+                                    selectedCountry ===
+                                    country.code
+                                      ? styles.countryOptionActive
+                                      : ""
+                                  }`}
+                                  onClick={() =>
+                                    selectCountry(
+                                      country
+                                    )
+                                  }
+                                >
+                                  <span
+                                    className={
+                                      styles.optionFlag
+                                    }
+                                  >
+                                    {
+                                      country.flag
+                                    }
+                                  </span>
 
-                                <span className={styles.optionName}>
-                                  {country.name}
-                                </span>
+                                  <span
+                                    className={
+                                      styles.optionName
+                                    }
+                                  >
+                                    {
+                                      country.name
+                                    }
+                                  </span>
 
-                                <span className={styles.optionCode}>
-                                  {country.callingCode}
-                                </span>
-                              </button>
-                            ))
+                                  <span
+                                    className={
+                                      styles.optionCode
+                                    }
+                                  >
+                                    {
+                                      country.callingCode
+                                    }
+                                  </span>
+                                </button>
+                              )
+                            )
                           ) : (
-                            <div className={styles.noCountries}>
+                            <div
+                              className={
+                                styles.noCountries
+                              }
+                            >
                               No country found
                             </div>
                           )}
@@ -742,6 +893,7 @@ export default function ContactUs() {
                     )}
                   </div>
 
+                  {/* PHONE INPUT */}
                   <input
                     id="phone"
                     name="phone"
@@ -751,23 +903,29 @@ export default function ContactUs() {
                     placeholder={getPhonePlaceholder()}
                     autoComplete="tel"
                     inputMode="tel"
-                    className={styles.phoneInput}
+                    className={
+                      styles.phoneInput
+                    }
                   />
                 </div>
 
-                <small className={styles.phoneHint}>
-                  Select your country and enter your local
-                  phone number.
+                <small
+                  className={styles.phoneHint}
+                >
+                  Select your country and enter your
+                  local phone number.
                 </small>
 
                 {errors.phone && (
-                  <small className={styles.errorMessage}>
+                  <small
+                    className={styles.errorMessage}
+                  >
                     {errors.phone}
                   </small>
                 )}
               </div>
 
-              {/* INTEREST */}
+              {/* AREA OF INTEREST */}
               <div
                 className={`${styles.field} ${styles.fullWidth}`}
               >
@@ -789,34 +947,44 @@ export default function ContactUs() {
                   <option value="">
                     Select an area
                   </option>
+
                   <option value="Identity & Access Management">
                     Identity & Access Management
                   </option>
+
                   <option value="Service Management">
                     Service Management
                   </option>
+
                   <option value="Endpoint Management & Security">
                     Endpoint Management & Security
                   </option>
+
                   <option value="IT Operations & Observability">
                     IT Operations & Observability
                   </option>
+
                   <option value="Security Information & Event Management">
                     Security Information & Event Management
                   </option>
+
                   <option value="IT Management for MSPs">
                     IT Management for MSPs
                   </option>
+
                   <option value="Product Demo">
                     Product Demo
                   </option>
+
                   <option value="General Inquiry">
                     General Inquiry
                   </option>
                 </select>
 
                 {errors.interest && (
-                  <small className={styles.errorMessage}>
+                  <small
+                    className={styles.errorMessage}
+                  >
                     {errors.interest}
                   </small>
                 )}
@@ -845,23 +1013,28 @@ export default function ContactUs() {
                 />
 
                 {errors.message && (
-                  <small className={styles.errorMessage}>
+                  <small
+                    className={styles.errorMessage}
+                  >
                     {errors.message}
                   </small>
                 )}
               </div>
             </div>
 
+            {/* SUCCESS */}
             {successMessage && (
               <div
                 className={styles.successMessage}
                 role="status"
               >
                 <span>✓</span>
+
                 {successMessage}
               </div>
             )}
 
+            {/* ERROR */}
             {formError && (
               <div
                 className={styles.formError}
@@ -871,6 +1044,7 @@ export default function ContactUs() {
               </div>
             )}
 
+            {/* FORM FOOTER */}
             <div className={styles.formFooter}>
               <p>
                 By submitting this form, you agree to be
@@ -879,210 +1053,31 @@ export default function ContactUs() {
 
               <button
                 type="submit"
-                className={styles.submitButton}
+                className={
+                  styles.submitButton
+                }
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
                   <>
-                    <span className={styles.spinner} />
+                    <span
+                      className={styles.spinner}
+                    />
+
                     Sending...
                   </>
                 ) : (
                   <>
                     Send inquiry
-                    <span aria-hidden="true">→</span>
+
+                    <span aria-hidden="true">
+                      →
+                    </span>
                   </>
                 )}
               </button>
             </div>
           </form>
-        </div>
-      </section>
-
-      {/* WHY CONNECT */}
-      <section className={styles.connectSection}>
-        <div className={styles.connectContainer}>
-          <div className={styles.connectHeader}>
-            <span className={styles.eyebrow}>
-              WHY CONNECT WITH ITS
-            </span>
-
-            <h2>
-              From the first conversation
-              <span> to long-term support.</span>
-            </h2>
-          </div>
-
-          <div className={styles.connectGrid}>
-            <article className={styles.connectCard}>
-              <div className={styles.connectNumber}>
-                01
-              </div>
-
-              <div className={styles.connectIcon}>
-                <svg
-                  viewBox="0 0 48 48"
-                  aria-hidden="true"
-                >
-                  <circle cx="24" cy="24" r="15" />
-                  <path d="M24 14v10l7 5" />
-                  <path d="M8 24h4" />
-                  <path d="M36 24h4" />
-                </svg>
-              </div>
-
-              <h3>Practical guidance</h3>
-
-              <p>
-                Clear recommendations focused on your
-                business requirements rather than unnecessary
-                complexity.
-              </p>
-            </article>
-
-            <article className={styles.connectCard}>
-              <div className={styles.connectNumber}>
-                02
-              </div>
-
-              <div className={styles.connectIcon}>
-                <svg
-                  viewBox="0 0 48 48"
-                  aria-hidden="true"
-                >
-                  <rect
-                    x="8"
-                    y="10"
-                    width="32"
-                    height="24"
-                    rx="4"
-                  />
-                  <path d="M16 39h16" />
-                  <path d="M24 34v5" />
-                  <path d="M16 18h16" />
-                  <path d="M16 24h8" />
-                  <path d="M28 24h4" />
-                </svg>
-              </div>
-
-              <h3>Technology expertise</h3>
-
-              <p>
-                Experienced guidance across IT management,
-                security, endpoint, service, and operations
-                environments.
-              </p>
-            </article>
-
-            <article className={styles.connectCard}>
-              <div className={styles.connectNumber}>
-                03
-              </div>
-
-              <div className={styles.connectIcon}>
-                <svg
-                  viewBox="0 0 48 48"
-                  aria-hidden="true"
-                >
-                  <path d="M10 25a14 14 0 0 1 28 0" />
-                  <path d="M10 25v7a4 4 0 0 0 4 4h3V25h-7z" />
-                  <path d="M38 25v7a4 4 0 0 1-4 4h-3V25h7z" />
-                  <path d="M31 39h-7" />
-                </svg>
-              </div>
-
-              <h3>Ongoing partnership</h3>
-
-              <p>
-                Support that continues beyond deployment as
-                your environment and business needs evolve.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* LOCATION */}
-      <section className={styles.locationSection}>
-        <div className={styles.locationContainer}>
-          <div className={styles.locationContent}>
-            <span className={styles.eyebrow}>
-              OUR LOCATION
-            </span>
-
-            <h2>
-              Based in
-              <span> San Antonio.</span>
-            </h2>
-
-            <p>
-              Our team is based in San Antonio, Texas, serving
-              organizations with IT management and technology
-              requirements across locations.
-            </p>
-
-            <div className={styles.locationInfo}>
-              <div className={styles.locationIcon}>
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-              </div>
-
-              <div>
-                <strong>San Antonio, Texas</strong>
-                <span>United States</span>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.locationMap}>
-            <div className={styles.mapGrid} />
-
-            <div className={styles.cityPin}>
-              <div className={styles.pinPulse} />
-              <div className={styles.pinDot} />
-            </div>
-
-            <div className={styles.cityLabel}>
-              <span>ITS</span>
-              <strong>San Antonio</strong>
-              <small>Texas, USA</small>
-            </div>
-
-            <div className={styles.mapCoordinates}>
-              <span>USA</span>
-              <span>29.42° N</span>
-              <span>98.49° W</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className={styles.ctaSection}>
-        <div className={styles.ctaContainer}>
-          <div>
-            <span className={styles.ctaEyebrow}>
-              HAVE AN IT CHALLENGE?
-            </span>
-
-            <h2>
-              Let&apos;s talk about
-              <span> what&apos;s next.</span>
-            </h2>
-          </div>
-
-          <a
-            href="mailto:hello@its.com"
-            className={styles.ctaButton}
-          >
-            Contact our team
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </section>
     </main>
