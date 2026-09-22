@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import styles from "./Services.module.css";
 
@@ -148,16 +149,23 @@ export default function Services() {
                       ))}
                     </div>
 
-                    <span className={styles.learnMore}>
+                    {/* <span className={styles.learnMore}>
                       Discover more
                       <span aria-hidden="true">→</span>
-                    </span>
+                    </span> */}
                   </div>
                 </div>
               </article>
             );
           })}
+         
         </div>
+         <div className={styles.servicesCta}>
+  <Link href="/services" className={styles.servicesCtaButton}>
+    Explore Our Services
+    <span aria-hidden="true">↗</span>
+  </Link>
+</div>
       </div>
     </section>
   );

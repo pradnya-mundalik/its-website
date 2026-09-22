@@ -1,0 +1,429 @@
+.section {
+  width: 100%;
+  padding: 86px 0 78px;
+  background: #f7f9fb;
+  overflow: hidden;
+}
+
+.container {
+  width: min(
+    calc(100% - (var(--page-padding-desktop) * 2)),
+    var(--container-width)
+  );
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 42px;
+}
+
+.headingContent {
+  max-width: 700px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  color: #2f8fbd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f8fbd;
+}
+
+.title {
+  margin: 0;
+  color: #123b5d;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.title span {
+  color: #2f8fbd;
+}
+
+.description {
+  max-width: 650px;
+  margin: 18px 0 0;
+  color: #687985;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.headerNote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  color: #465864;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.noteLine {
+  width: 28px;
+  height: 1px;
+  background: #b9ceda;
+}
+
+/* CARDS */
+
+.technologyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.technologyCard {
+  position: relative;
+  min-height: 300px;
+  padding: 25px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.microsoft {
+  background: #f1f8fc;
+  border-color: #dceef7;
+}
+
+.adobe {
+  background: #fff5f4;
+  border-color: #f5dddd;
+}
+
+.manageengine {
+  background: #f7f8fb;
+  border-color: #e1e5eb;
+}
+
+.servicedesk {
+  background: #fff8f0;
+  border-color: #f4e3cf;
+}
+
+.technologyCard::before {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  content: "";
+  opacity: 0.55;
+  transition: transform 0.45s ease;
+}
+
+.microsoft::before {
+  background: #dff2fb;
+}
+
+.adobe::before {
+  background: #ffe2df;
+}
+
+.manageengine::before {
+  background: #e8edf4;
+}
+
+.servicedesk::before {
+  background: #ffe8d0;
+}
+
+.technologyCard:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 38px rgba(18, 59, 93, 0.1);
+}
+
+.microsoft:hover {
+  border-color: #b9dff0;
+}
+
+.adobe:hover {
+  border-color: #efc4c1;
+}
+
+.manageengine:hover {
+  border-color: #cbd5e1;
+}
+
+.servicedesk:hover {
+  border-color: #efcfaa;
+}
+
+.technologyCard:hover::before {
+  transform: scale(1.35);
+}
+
+/* LOGO */
+
+.cardTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.logoBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 68px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 7px 18px rgba(18, 59, 93, 0.07);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.logoBox > svg {
+  width: 38px;
+  height: 38px;
+}
+
+.brandLogo {
+  display: block;
+  width: 100%;
+  height: 42px;
+  object-fit: contain;
+}
+
+.technologyCard:hover .logoBox {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(18, 59, 93, 0.1);
+}
+
+/* ARROW */
+
+.cardArrow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(18, 59, 93, 0.12);
+  border-radius: 50%;
+  color: #718691;
+  font-size: 15px;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.technologyCard:hover .cardArrow {
+  border-color: #123b5d;
+  background: #123b5d;
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+/* CONTENT */
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  margin-top: 30px;
+}
+
+.category {
+  display: block;
+  margin-bottom: 9px;
+  color: #6f8794;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cardContent h3 {
+  margin: 0;
+  color: #123b5d;
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.cardContent p {
+  margin: 13px 0 0;
+  color: #687985;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* CARD ACCENT */
+
+.cardLine {
+  position: absolute;
+  right: 25px;
+  bottom: 23px;
+  left: 25px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(18, 59, 93, 0.1);
+  transition: background 0.3s ease;
+}
+
+.microsoft:hover .cardLine {
+  background: #00a4ef;
+}
+
+.adobe:hover .cardLine {
+  background: #ff0000;
+}
+
+.manageengine:hover .cardLine {
+  background: #0079c1;
+}
+
+.servicedesk:hover .cardLine {
+  background: #00a05a;
+}
+
+/* CTA */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 36px;
+  text-align: center;
+}
+
+.bottom p {
+  margin: 0;
+  color: #465864;
+  font-size: 13px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 19px;
+  border: 1px solid #2f8fbd;
+  border-radius: 999px;
+  background: #2f8fbd;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    gap 0.25s ease;
+}
+
+.button span {
+  font-size: 15px;
+  transition: transform 0.25s ease;
+}
+
+.button:hover {
+  background: #123b5d;
+  border-color: #123b5d;
+  transform: translateY(-2px);
+  gap: 12px;
+}
+
+.button:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .technologyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .technologyCard {
+    min-height: 275px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .section {
+    padding: 64px 0 58px;
+  }
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .header {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .title {
+    font-size: 35px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .headerNote {
+    display: none;
+  }
+
+  .technologyGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .technologyCard {
+    min-height: 250px;
+    padding: 22px;
+  }
+
+  .logoBox {
+    width: 180px;
+  }
+
+  .cardContent {
+    margin-top: 25px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+  }
+}
