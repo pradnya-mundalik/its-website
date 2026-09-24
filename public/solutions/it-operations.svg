@@ -1,0 +1,125 @@
+<svg width="720" height="520" viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="60" y1="40" x2="650" y2="500">
+      <stop stop-color="#EAF7FF"/>
+      <stop offset=".5" stop-color="#EFF4FF"/>
+      <stop offset="1" stop-color="#EEFCEB"/>
+    </linearGradient>
+
+    <linearGradient id="server" x1="390" y1="100" x2="590" y2="390">
+      <stop stop-color="#475569"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <linearGradient id="shirt" x1="180" y1="260" x2="300" y2="450">
+      <stop stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#334155" flood-opacity=".16"/>
+    </filter>
+
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="520" rx="42" fill="url(#bg)"/>
+
+  <ellipse cx="530" cy="190" rx="150" ry="120" fill="#60A5FA" opacity=".12" filter="url(#blur)"/>
+
+  <!-- cloud -->
+  <g filter="url(#shadow)">
+    <path d="M110 155C110 132 128 114 151 114C163 114 174 119 182 128C192 103 216 88 244 88C281 88 310 117 310 153C310 156 310 159 309 162H124C116 160 110 158 110 155Z"
+          fill="#FFFFFF"/>
+    <circle cx="163" cy="144" r="8" fill="#60A5FA"/>
+    <circle cx="193" cy="126" r="8" fill="#60A5FA"/>
+    <circle cx="224" cy="146" r="8" fill="#60A5FA"/>
+    <path d="M163 144L193 126L224 146"
+          stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- server rack -->
+  <g filter="url(#shadow)">
+    <path d="M390 118L560 87L615 119L447 155L390 118Z" fill="#64748B"/>
+    <path d="M390 118V362L447 402V155L390 118Z" fill="#334155"/>
+    <path d="M447 155L615 119V355L447 402V155Z" fill="url(#server)"/>
+
+    <!-- server panels -->
+    <path d="M470 177L587 151V205L470 231V177Z" fill="#334155"/>
+    <path d="M470 246L587 220V274L470 300V246Z" fill="#334155"/>
+    <path d="M470 315L587 289V343L470 369V315Z" fill="#334155"/>
+
+    <circle cx="492" cy="204" r="6" fill="#22C55E"/>
+    <circle cx="492" cy="273" r="6" fill="#22C55E"/>
+    <circle cx="492" cy="342" r="6" fill="#FACC15"/>
+
+    <path d="M511 196H565M511 213H550M511 265H565M511 282H548M511 334H565M511 351H550"
+          stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- network lines -->
+  <path d="M308 157C352 163 375 179 414 188"
+        stroke="#38BDF8" stroke-width="4" stroke-dasharray="7 11" stroke-linecap="round"/>
+  <path d="M309 160C351 213 372 236 423 255"
+        stroke="#60A5FA" stroke-width="4" stroke-dasharray="7 11" stroke-linecap="round"/>
+
+  <!-- engineer -->
+  <g filter="url(#shadow)">
+    <!-- legs -->
+    <path d="M215 378L193 454" stroke="#1E3A5F" stroke-width="28" stroke-linecap="round"/>
+    <path d="M274 377L295 452" stroke="#1E3A5F" stroke-width="28" stroke-linecap="round"/>
+
+    <!-- shoes -->
+    <path d="M181 453L213 453" stroke="#0F172A" stroke-width="16" stroke-linecap="round"/>
+    <path d="M282 452L312 452" stroke="#0F172A" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- torso -->
+    <path d="M184 270C201 247 224 238 247 242C274 247 290 266 297 297L306 379H181L184 270Z"
+          fill="url(#shirt)"/>
+
+    <!-- neck -->
+    <path d="M220 232V257C220 268 230 275 242 275C254 275 264 268 264 257V231"
+          fill="#EAB38B"/>
+
+    <!-- head -->
+    <ellipse cx="242" cy="196" rx="49" ry="58" fill="#F1B98C"/>
+
+    <!-- hair -->
+    <path d="M197 193C194 157 213 134 244 134C276 134 295 157 289 193C279 174 263 165 243 166C224 166 210 175 197 193Z"
+          fill="#172554"/>
+
+    <!-- helmet -->
+    <path d="M192 173C194 136 215 117 244 117C272 117 292 136 294 173C266 157 221 157 192 173Z"
+          fill="#FBBF24"/>
+    <path d="M194 170H291" stroke="#D97706" stroke-width="7"/>
+
+    <!-- face -->
+    <circle cx="226" cy="198" r="4" fill="#334155"/>
+    <circle cx="259" cy="198" r="4" fill="#334155"/>
+    <path d="M231 222C239 227 248 227 256 222" stroke="#9A5B4A" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- arm -->
+    <path d="M287 292C321 282 347 263 365 240"
+          stroke="#F1B98C" stroke-width="24" stroke-linecap="round"/>
+    <circle cx="365" cy="240" r="13" fill="#F1B98C"/>
+  </g>
+
+  <!-- floating monitoring ring -->
+  <g transform="translate(110 245)">
+    <circle cx="0" cy="0" r="40" fill="#FFFFFF" filter="url(#shadow)"/>
+    <circle cx="0" cy="0" r="25" fill="#DCFCE7"/>
+    <path d="M-12 5L-3 14L16 -10"
+          stroke="#16A34A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- alert particles -->
+  <circle cx="623" cy="94" r="9" fill="#22C55E"/>
+  <circle cx="642" cy="377" r="12" fill="#60A5FA"/>
+  <circle cx="351" cy="87" r="8" fill="#A78BFA"/>
+
+  <!-- floor -->
+  <path d="M92 458C216 425 344 425 468 456C543 474 600 471 652 452"
+        stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+</svg>

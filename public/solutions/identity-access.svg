@@ -1,0 +1,133 @@
+<svg width="720" height="520" viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="30" x2="650" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF4FF"/>
+      <stop offset="1" stop-color="#F7F1FF"/>
+    </linearGradient>
+
+    <linearGradient id="shirt" x1="290" y1="230" x2="420" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#635BFF"/>
+    </linearGradient>
+
+    <linearGradient id="shield" x1="470" y1="110" x2="590" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+
+    <linearGradient id="card" x1="90" y1="120" x2="260" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F6FF"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#475569" flood-opacity=".14"/>
+    </filter>
+
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="520" rx="42" fill="url(#bg)"/>
+
+  <ellipse cx="510" cy="160" rx="150" ry="100" fill="#A78BFA" opacity=".13" filter="url(#soft)"/>
+  <ellipse cx="190" cy="390" rx="150" ry="80" fill="#60A5FA" opacity=".13" filter="url(#soft)"/>
+
+  <!-- Decorative curved motion -->
+  <path d="M86 332C132 270 183 252 242 272C303 293 319 341 375 350"
+        stroke="#8BB7FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 12" opacity=".7"/>
+
+  <path d="M424 90C493 52 582 70 628 127"
+        stroke="#A78BFA" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 11" opacity=".55"/>
+
+  <!-- Floating identity card -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="118" width="188" height="132" rx="24" fill="url(#card)"/>
+    <circle cx="111" cy="158" r="24" fill="#DBEAFE"/>
+    <circle cx="111" cy="153" r="9" fill="#3B82F6"/>
+    <path d="M94 180C99 168 123 168 128 180" stroke="#3B82F6" stroke-width="6" stroke-linecap="round"/>
+
+    <rect x="151" y="145" width="72" height="9" rx="4.5" fill="#CBD5E1"/>
+    <rect x="151" y="163" width="52" height="7" rx="3.5" fill="#E2E8F0"/>
+    <rect x="151" y="181" width="62" height="7" rx="3.5" fill="#E2E8F0"/>
+
+    <rect x="91" y="210" width="134" height="12" rx="6" fill="#EEF2FF"/>
+    <circle cx="104" cy="216" r="5" fill="#22C55E"/>
+    <rect x="116" y="212" width="70" height="7" rx="3.5" fill="#94A3B8"/>
+  </g>
+
+  <!-- Floating key -->
+  <g transform="translate(92 300) rotate(-18)">
+    <circle cx="27" cy="27" r="22" fill="#FDE68A"/>
+    <circle cx="27" cy="27" r="9" fill="#FFF7CC"/>
+    <path d="M43 42L89 88" stroke="#F59E0B" stroke-width="13" stroke-linecap="round"/>
+    <path d="M72 71L83 60M82 81L93 70" stroke="#F59E0B" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Main character shadow -->
+  <ellipse cx="362" cy="454" rx="115" ry="28" fill="#64748B" opacity=".16"/>
+
+  <!-- Character -->
+  <g filter="url(#shadow)">
+    <!-- body -->
+    <path d="M285 313C301 285 330 273 361 273C394 273 422 289 439 318L459 427H272L285 313Z"
+          fill="url(#shirt)"/>
+
+    <!-- neck -->
+    <path d="M340 260V292C340 305 351 313 363 313C375 313 387 305 387 292V260"
+          fill="#EAB38B"/>
+
+    <!-- head -->
+    <ellipse cx="364" cy="225" rx="61" ry="70" fill="#F2BD92"/>
+
+    <!-- hair -->
+    <path d="M307 222C303 174 330 143 373 143C414 143 432 172 421 218C408 192 393 184 369 183C347 181 326 195 307 222Z"
+          fill="#172554"/>
+
+    <path d="M319 203C328 170 359 157 387 164" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- face -->
+    <circle cx="343" cy="225" r="5" fill="#334155"/>
+    <circle cx="384" cy="225" r="5" fill="#334155"/>
+    <path d="M350 250C359 256 370 256 379 250" stroke="#9A5B4A" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- arm -->
+    <path d="M426 328C454 316 478 300 495 276"
+          stroke="#F2BD92" stroke-width="27" stroke-linecap="round"/>
+
+    <!-- hand -->
+    <circle cx="496" cy="273" r="15" fill="#F2BD92"/>
+
+    <!-- raised hand gesture -->
+    <path d="M493 260L493 235M502 260L507 239M511 265L519 246"
+          stroke="#F2BD92" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Shield -->
+  <g filter="url(#shadow)">
+    <path d="M520 102L588 128V178C588 224 560 254 520 271C480 254 452 224 452 178V128L520 102Z"
+          fill="url(#shield)"/>
+
+    <path d="M520 126L567 145V177C567 207 549 229 520 243C491 229 473 207 473 177V145L520 126Z"
+          fill="#FFFFFF" opacity=".14"/>
+
+    <path d="M494 183L512 201L549 161"
+          stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Small floating access nodes -->
+  <g>
+    <circle cx="612" cy="307" r="17" fill="#FFFFFF" stroke="#A78BFA" stroke-width="4"/>
+    <path d="M605 307L612 314L622 300" stroke="#7C3AED" stroke-width="4" stroke-linecap="round"/>
+
+    <circle cx="566" cy="356" r="10" fill="#60A5FA"/>
+    <circle cx="603" cy="385" r="7" fill="#A78BFA"/>
+    <circle cx="466" cy="343" r="8" fill="#38BDF8"/>
+  </g>
+
+  <!-- foreground floor -->
+  <path d="M82 438C185 402 278 405 363 438C444 470 545 470 646 429"
+        stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</svg>
