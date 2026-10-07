@@ -1,0 +1,125 @@
+<svg width="720" height="520" viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgCloud" x1="40" y1="30" x2="680" y2="500">
+      <stop stop-color="#EAF8FF"/>
+      <stop offset=".5" stop-color="#F1F5FF"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+
+    <linearGradient id="cloudMain" x1="245" y1="100" x2="475" y2="275">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+
+    <linearGradient id="serverFront" x1="250" y1="300" x2="470" y2="430">
+      <stop stop-color="#334155"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <filter id="shadowCloud" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#334155" flood-opacity=".16"/>
+    </filter>
+
+    <filter id="blurCloud">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="520" rx="42" fill="url(#bgCloud)"/>
+
+  <ellipse cx="360" cy="250" rx="235" ry="155"
+    fill="#38BDF8" opacity=".09" filter="url(#blurCloud)"/>
+
+  <!-- cloud -->
+  <g filter="url(#shadowCloud)">
+    <path d="
+      M230 238
+      C207 238 188 219 188 195
+      C188 169 209 149 235 149
+      C244 115 274 91 311 91
+      C350 91 382 116 391 150
+      C399 146 408 144 418 144
+      C450 144 476 169 476 200
+      C476 204 476 208 475 212
+      C494 217 508 235 508 256
+      C508 282 487 302 461 302
+      H231
+      C205 302 184 282 184 256
+      C184 247 187 239 191 232
+      C202 236 216 238 230 238Z"
+      fill="url(#cloudMain)"/>
+
+    <!-- cloud highlight -->
+    <path d="M231 205C221 205 214 197 214 187C214 175 223 166 235 166C240 148 256 137 275 137"
+      stroke="white" stroke-opacity=".5" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- cloud network -->
+    <circle cx="295" cy="207" r="12" fill="white" opacity=".95"/>
+    <circle cx="360" cy="175" r="12" fill="white" opacity=".95"/>
+    <circle cx="423" cy="210" r="12" fill="white" opacity=".95"/>
+
+    <path d="M306 201L349 181M371 181L412 205"
+      stroke="white" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- server stack -->
+  <g filter="url(#shadowCloud)">
+    <!-- rear layer -->
+    <path d="M213 300L357 270L507 300L363 335L213 300Z" fill="#CBD5E1"/>
+    <path d="M213 300V367L363 402V335L213 300Z" fill="#64748B"/>
+    <path d="M363 335V402L507 367V300L363 335Z" fill="#475569"/>
+
+    <!-- middle layer -->
+    <path d="M190 338L347 305L531 340L372 378L190 338Z" fill="#E2E8F0"/>
+    <path d="M190 338V405L372 444V378L190 338Z" fill="#475569"/>
+    <path d="M372 378V444L531 405V340L372 378Z" fill="#334155"/>
+
+    <!-- front server -->
+    <path d="M165 378L350 340L555 379L370 420L165 378Z" fill="#F1F5F9"/>
+    <path d="M165 378V445L370 486V420L165 378Z" fill="url(#serverFront)"/>
+    <path d="M370 420V486L555 445V379L370 420Z" fill="#1E293B"/>
+
+    <!-- server indicators -->
+    <circle cx="220" cy="402" r="7" fill="#38BDF8"/>
+    <circle cx="243" cy="407" r="7" fill="#22D3EE"/>
+    <circle cx="266" cy="411" r="7" fill="#818CF8"/>
+
+    <rect x="305" y="404" width="44" height="7" rx="3.5" fill="#64748B"/>
+    <rect x="305" y="418" width="62" height="7" rx="3.5" fill="#475569"/>
+
+    <circle cx="436" cy="398" r="7" fill="#38BDF8"/>
+    <circle cx="459" cy="393" r="7" fill="#818CF8"/>
+    <circle cx="482" cy="388" r="7" fill="#A78BFA"/>
+  </g>
+
+  <!-- connected enterprise nodes -->
+  <g filter="url(#shadowCloud)">
+    <rect x="62" y="190" width="108" height="72" rx="17" fill="white"
+      transform="rotate(-7 62 190)"/>
+    <rect x="82" y="211" width="46" height="8" rx="4" fill="#BFDBFE"
+      transform="rotate(-7 82 211)"/>
+    <rect x="82" y="228" width="66" height="7" rx="3.5" fill="#E2E8F0"
+      transform="rotate(-7 82 228)"/>
+    <circle cx="101" cy="247" r="8" fill="#38BDF8"/>
+  </g>
+
+  <g filter="url(#shadowCloud)">
+    <rect x="548" y="185" width="110" height="74" rx="17" fill="white"
+      transform="rotate(7 548 185)"/>
+    <rect x="571" y="207" width="50" height="8" rx="4" fill="#C4B5FD"
+      transform="rotate(7 571 207)"/>
+    <rect x="571" y="224" width="70" height="7" rx="3.5" fill="#E2E8F0"
+      transform="rotate(7 571 224)"/>
+    <circle cx="580" cy="243" r="8" fill="#6366F1"/>
+  </g>
+
+  <!-- connection paths -->
+  <path d="M170 224C207 219 211 215 232 209"
+    stroke="#60A5FA" stroke-width="4" stroke-dasharray="7 10" stroke-linecap="round"/>
+
+  <path d="M487 215C520 217 535 220 552 222"
+    stroke="#818CF8" stroke-width="4" stroke-dasharray="7 10" stroke-linecap="round"/>
+
+  <circle cx="125" cy="330" r="8" fill="#22D3EE"/>
+  <circle cx="604" cy="333" r="10" fill="#A78BFA"/>
+</svg>

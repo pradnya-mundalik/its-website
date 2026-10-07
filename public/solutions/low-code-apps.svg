@@ -1,0 +1,765 @@
+<svg width="720" height="520" viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+
+    <!-- Background -->
+    <linearGradient id="bgLowCode" x1="35" y1="35" x2="680" y2="500">
+      <stop stop-color="#F4EEFF"/>
+      <stop offset=".5" stop-color="#EEF7FF"/>
+      <stop offset="1" stop-color="#ECFEFF"/>
+    </linearGradient>
+
+    <!-- Purple / blue builder -->
+    <linearGradient id="builderPanel" x1="180" y1="120" x2="500" y2="390">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <!-- Shadow -->
+    <filter id="shadowLowCode" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow
+        dx="0"
+        dy="15"
+        stdDeviation="18"
+        flood-color="#334155"
+        flood-opacity=".16"
+      />
+    </filter>
+
+    <!-- Soft glow -->
+    <filter id="softLowCode">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+
+  </defs>
+
+  <!-- ========================================================= -->
+  <!-- BACKGROUND -->
+  <!-- ========================================================= -->
+
+  <rect
+    width="720"
+    height="520"
+    rx="42"
+    fill="url(#bgLowCode)"
+  />
+
+  <ellipse
+    cx="360"
+    cy="270"
+    rx="235"
+    ry="175"
+    fill="#8B5CF6"
+    opacity=".07"
+    filter="url(#softLowCode)"
+  />
+
+  <!-- ========================================================= -->
+  <!-- FLOATING CODE BRACKETS -->
+  <!-- ========================================================= -->
+
+  <g
+    filter="url(#shadowLowCode)"
+    transform="translate(55 110) rotate(-8)"
+  >
+    <rect
+      width="95"
+      height="68"
+      rx="18"
+      fill="white"
+    />
+
+    <path
+      d="M38 22L25 34L38 46"
+      stroke="#7C3AED"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M57 22L70 34L57 46"
+      stroke="#2563EB"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING COMPONENT BLOCK -->
+  <!-- ========================================================= -->
+
+  <g
+    filter="url(#shadowLowCode)"
+    transform="translate(560 78) rotate(8)"
+  >
+    <rect
+      width="105"
+      height="75"
+      rx="18"
+      fill="white"
+    />
+
+    <rect
+      x="22"
+      y="19"
+      width="61"
+      height="38"
+      rx="10"
+      fill="#EEF2FF"
+    />
+
+    <circle
+      cx="42"
+      cy="38"
+      r="7"
+      fill="#8B5CF6"
+    />
+
+    <rect
+      x="55"
+      y="30"
+      width="20"
+      height="6"
+      rx="3"
+      fill="#C4B5FD"
+    />
+
+    <rect
+      x="55"
+      y="41"
+      width="13"
+      height="6"
+      rx="3"
+      fill="#DDD6FE"
+    />
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APPLICATION BUILDER -->
+  <!-- ========================================================= -->
+
+  <g filter="url(#shadowLowCode)">
+
+    <!-- Monitor outer frame -->
+    <rect
+      x="105"
+      y="105"
+      width="425"
+      height="270"
+      rx="26"
+      fill="#1E293B"
+    />
+
+    <!-- Screen -->
+    <rect
+      x="120"
+      y="120"
+      width="395"
+      height="240"
+      rx="18"
+      fill="white"
+    />
+
+    <!-- Toolbar -->
+    <rect
+      x="120"
+      y="120"
+      width="395"
+      height="43"
+      rx="18"
+      fill="#F8FAFC"
+    />
+
+    <circle
+      cx="144"
+      cy="141"
+      r="6"
+      fill="#C4B5FD"
+    />
+
+    <circle
+      cx="163"
+      cy="141"
+      r="6"
+      fill="#93C5FD"
+    />
+
+    <circle
+      cx="182"
+      cy="141"
+      r="6"
+      fill="#67E8F9"
+    />
+
+    <rect
+      x="214"
+      y="135"
+      width="90"
+      height="10"
+      rx="5"
+      fill="#CBD5E1"
+    />
+
+    <!-- ======================================================= -->
+    <!-- COMPONENT LIBRARY -->
+    <!-- ======================================================= -->
+
+    <rect
+      x="136"
+      y="178"
+      width="94"
+      height="165"
+      rx="13"
+      fill="#F8FAFC"
+    />
+
+    <!-- Component 1 -->
+    <rect
+      x="150"
+      y="191"
+      width="66"
+      height="28"
+      rx="8"
+      fill="#EDE9FE"
+    />
+
+    <rect
+      x="161"
+      y="201"
+      width="42"
+      height="7"
+      rx="3.5"
+      fill="#8B5CF6"
+    />
+
+    <!-- Component 2 -->
+    <rect
+      x="150"
+      y="229"
+      width="66"
+      height="28"
+      rx="8"
+      fill="#DBEAFE"
+    />
+
+    <rect
+      x="161"
+      y="239"
+      width="42"
+      height="7"
+      rx="3.5"
+      fill="#2563EB"
+    />
+
+    <!-- Component 3 -->
+    <rect
+      x="150"
+      y="267"
+      width="66"
+      height="28"
+      rx="8"
+      fill="#CFFAFE"
+    />
+
+    <rect
+      x="161"
+      y="277"
+      width="42"
+      height="7"
+      rx="3.5"
+      fill="#0891B2"
+    />
+
+    <!-- Component 4 -->
+    <rect
+      x="150"
+      y="305"
+      width="66"
+      height="28"
+      rx="8"
+      fill="#F1F5F9"
+    />
+
+    <rect
+      x="161"
+      y="315"
+      width="42"
+      height="7"
+      rx="3.5"
+      fill="#64748B"
+    />
+
+    <!-- ======================================================= -->
+    <!-- APP CANVAS -->
+    <!-- ======================================================= -->
+
+    <rect
+      x="244"
+      y="178"
+      width="256"
+      height="165"
+      rx="13"
+      fill="#F8FAFC"
+    />
+
+    <!-- App header -->
+    <rect
+      x="260"
+      y="192"
+      width="224"
+      height="30"
+      rx="8"
+      fill="white"
+    />
+
+    <circle
+      cx="277"
+      cy="207"
+      r="7"
+      fill="#8B5CF6"
+    />
+
+    <rect
+      x="291"
+      y="201"
+      width="65"
+      height="7"
+      rx="3.5"
+      fill="#CBD5E1"
+    />
+
+    <!-- App block 1 -->
+    <rect
+      x="260"
+      y="235"
+      width="105"
+      height="91"
+      rx="12"
+      fill="white"
+      stroke="#E2E8F0"
+      stroke-width="2"
+    />
+
+    <rect
+      x="275"
+      y="249"
+      width="48"
+      height="8"
+      rx="4"
+      fill="#C4B5FD"
+    />
+
+    <rect
+      x="275"
+      y="267"
+      width="72"
+      height="7"
+      rx="3.5"
+      fill="#E2E8F0"
+    />
+
+    <rect
+      x="275"
+      y="282"
+      width="60"
+      height="7"
+      rx="3.5"
+      fill="#E2E8F0"
+    />
+
+    <rect
+      x="275"
+      y="299"
+      width="48"
+      height="12"
+      rx="6"
+      fill="#7C3AED"
+    />
+
+    <!-- App block 2 -->
+    <rect
+      x="380"
+      y="235"
+      width="104"
+      height="91"
+      rx="12"
+      fill="white"
+      stroke="#E2E8F0"
+      stroke-width="2"
+    />
+
+    <circle
+      cx="402"
+      cy="256"
+      r="12"
+      fill="#DBEAFE"
+    />
+
+    <rect
+      x="423"
+      y="251"
+      width="40"
+      height="7"
+      rx="3.5"
+      fill="#93C5FD"
+    />
+
+    <rect
+      x="397"
+      y="279"
+      width="70"
+      height="8"
+      rx="4"
+      fill="#E2E8F0"
+    />
+
+    <rect
+      x="397"
+      y="295"
+      width="53"
+      height="8"
+      rx="4"
+      fill="#DBEAFE"
+    />
+
+    <!-- Connection -->
+    <path
+      d="M365 280H380"
+      stroke="#94A3B8"
+      stroke-width="4"
+      stroke-dasharray="5 6"
+      stroke-linecap="round"
+    />
+
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- MONITOR STAND -->
+  <!-- ========================================================= -->
+
+  <path
+    d="M270 375H365L382 408H253L270 375Z"
+    fill="#CBD5E1"
+  />
+
+  <rect
+    x="235"
+    y="405"
+    width="165"
+    height="11"
+    rx="5.5"
+    fill="#94A3B8"
+  />
+
+  <!-- ========================================================= -->
+  <!-- MOBILE APP PREVIEW -->
+  <!-- ========================================================= -->
+
+  <g
+    filter="url(#shadowLowCode)"
+    transform="translate(555 225) rotate(7)"
+  >
+
+    <rect
+      width="112"
+      height="190"
+      rx="22"
+      fill="#1E293B"
+    />
+
+    <rect
+      x="8"
+      y="10"
+      width="96"
+      height="166"
+      rx="16"
+      fill="white"
+    />
+
+    <!-- Phone header -->
+    <rect
+      x="21"
+      y="27"
+      width="70"
+      height="24"
+      rx="8"
+      fill="#EEF2FF"
+    />
+
+    <circle
+      cx="32"
+      cy="39"
+      r="6"
+      fill="#8B5CF6"
+    />
+
+    <rect
+      x="44"
+      y="35"
+      width="34"
+      height="7"
+      rx="3.5"
+      fill="#CBD5E1"
+    />
+
+    <!-- Phone card 1 -->
+    <rect
+      x="21"
+      y="64"
+      width="70"
+      height="37"
+      rx="9"
+      fill="#F8FAFC"
+    />
+
+    <rect
+      x="30"
+      y="74"
+      width="40"
+      height="7"
+      rx="3.5"
+      fill="#CBD5E1"
+    />
+
+    <!-- Phone card 2 -->
+    <rect
+      x="21"
+      y="110"
+      width="70"
+      height="37"
+      rx="9"
+      fill="#EFF6FF"
+    />
+
+    <rect
+      x="30"
+      y="120"
+      width="40"
+      height="7"
+      rx="3.5"
+      fill="#93C5FD"
+    />
+
+    <rect
+      x="30"
+      y="132"
+      width="25"
+      height="6"
+      rx="3"
+      fill="#DBEAFE"
+    />
+
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LARGE PERSON BUILDING THE APP -->
+  <!-- ========================================================= -->
+
+  <g filter="url(#shadowLowCode)">
+
+    <!-- Head -->
+    <circle
+      cx="365"
+      cy="385"
+      r="40"
+      fill="#F1B98D"
+    />
+
+    <!-- Hair -->
+    <path
+      d="M327 380
+         C329 345 353 327 382 335
+         C407 341 416 363 408 383
+         C395 366 379 359 361 362
+         C348 364 337 371 327 380Z"
+      fill="#312E81"
+    />
+
+    <!-- Neck -->
+    <rect
+      x="350"
+      y="418"
+      width="30"
+      height="30"
+      rx="10"
+      fill="#E8A97C"
+    />
+
+    <!-- Body -->
+    <path
+      d="M285 520
+         C290 464 317 432 365 432
+         C413 432 440 464 445 520
+         H285Z"
+      fill="white"
+    />
+
+    <!-- Shirt detail -->
+    <path
+      d="M332 442
+         L365 480
+         L398 442"
+      stroke="#7C3AED"
+      stroke-width="11"
+      stroke-linecap="round"
+    />
+
+    <!-- Left arm -->
+    <path
+      d="M319 450
+         C282 433 257 407 242 374"
+      stroke="#F1B98D"
+      stroke-width="21"
+      stroke-linecap="round"
+    />
+
+    <!-- Left hand -->
+    <circle
+      cx="240"
+      cy="370"
+      r="13"
+      fill="#F1B98D"
+    />
+
+    <!-- Right arm -->
+    <path
+      d="M411 451
+         C445 435 470 410 485 379"
+      stroke="#F1B98D"
+      stroke-width="21"
+      stroke-linecap="round"
+    />
+
+    <!-- Right hand -->
+    <circle
+      cx="488"
+      cy="375"
+      r="13"
+      fill="#F1B98D"
+    />
+
+    <!-- Face -->
+    <circle
+      cx="350"
+      cy="391"
+      r="5"
+      fill="#334155"
+    />
+
+    <circle
+      cx="380"
+      cy="391"
+      r="5"
+      fill="#334155"
+    />
+
+    <!-- Smile -->
+    <path
+      d="M354 407C362 413 370 413 378 407"
+      stroke="#9A5F45"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING DRAG & DROP BLOCK -->
+  <!-- ========================================================= -->
+
+  <g
+    filter="url(#shadowLowCode)"
+    transform="translate(80 365) rotate(-8)"
+  >
+
+    <rect
+      width="125"
+      height="66"
+      rx="17"
+      fill="white"
+      stroke="#8B5CF6"
+      stroke-width="3"
+      stroke-dasharray="7 6"
+    />
+
+    <circle
+      cx="27"
+      cy="33"
+      r="10"
+      fill="#EDE9FE"
+    />
+
+    <rect
+      x="47"
+      y="23"
+      width="52"
+      height="8"
+      rx="4"
+      fill="#C4B5FD"
+    />
+
+    <rect
+      x="47"
+      y="37"
+      width="35"
+      height="7"
+      rx="3.5"
+      fill="#EDE9FE"
+    />
+
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- DECORATIVE PARTICLES -->
+  <!-- ========================================================= -->
+
+  <circle
+    cx="210"
+    cy="72"
+    r="8"
+    fill="#38BDF8"
+  />
+
+  <circle
+    cx="492"
+    cy="70"
+    r="9"
+    fill="#A78BFA"
+  />
+
+  <circle
+    cx="610"
+    cy="435"
+    r="9"
+    fill="#22D3EE"
+  />
+
+  <circle
+    cx="190"
+    cy="455"
+    r="7"
+    fill="#818CF8"
+  />
+
+  <!-- ========================================================= -->
+  <!-- MOTION LINES -->
+  <!-- ========================================================= -->
+
+  <path
+    d="M100 255C128 242 145 236 166 235"
+    stroke="#60A5FA"
+    stroke-width="3"
+    stroke-dasharray="5 9"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M525 185C548 190 563 198 578 211"
+    stroke="#A78BFA"
+    stroke-width="3"
+    stroke-dasharray="5 9"
+    stroke-linecap="round"
+  />
+
+</svg>

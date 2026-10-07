@@ -8,6 +8,7 @@ type Solution = {
   title: string;
   description: string;
   products: string[];
+  productCount: number;
   image: string;
   theme: string;
 };
@@ -18,6 +19,7 @@ const solutions: Solution[] = [
     description:
       "Manage identities, users, directories, and access securely across your organization.",
     products: ["ADManager Plus"],
+    productCount: 13,
     image: "/solutions/identity-access.svg",
     theme: "blue",
   },
@@ -26,6 +28,7 @@ const solutions: Solution[] = [
     description:
       "Bring IT service delivery, support, assets, and employee requests together in one connected environment.",
     products: ["ServiceDesk Plus"],
+    productCount: 3,
     image: "/solutions/service-management.svg",
     theme: "purple",
   },
@@ -34,6 +37,7 @@ const solutions: Solution[] = [
     description:
       "Manage desktops, laptops, mobile devices, applications, and endpoint security from one place.",
     products: ["Endpoint Central"],
+    productCount: 16,
     image: "/solutions/endpoint-security.svg",
     theme: "cyan",
   },
@@ -42,6 +46,7 @@ const solutions: Solution[] = [
     description:
       "Monitor infrastructure, networks, applications, servers, and critical IT resources with greater visibility.",
     products: ["OpManager"],
+    productCount: 14,
     image: "/solutions/it-operations.svg",
     theme: "indigo",
   },
@@ -50,15 +55,61 @@ const solutions: Solution[] = [
     description:
       "Detect, investigate, and respond to security events with centralized visibility across your IT environment.",
     products: ["Log360"],
+    productCount: 9,
     image: "/solutions/security-information.svg",
     theme: "red",
   },
+
+  /* -------------------------------------------------
+     NEW 4 CATEGORIES
+  ------------------------------------------------- */
+
   {
-    title: "Privileged Access Management",
+    title: "Advanced IT Analytics",
     description:
-      "Protect privileged accounts and control sensitive access to critical systems and resources.",
-    products: ["PAM360"],
-    image: "/solutions/privileged-access.svg",
+      "Visualize IT data, connect information from across your environment, and turn operational data into actionable insights.",
+    products: [
+      "Analytics Plus",
+      "CloudSpend",
+      "SaaS Manager Plus",
+    ],
+    productCount: 3,
+    image: "/solutions/advanced-analytics.svg",
+    theme: "blue",
+  },
+  {
+    title: "Low-code App Development",
+    description:
+      "Build custom applications, automate workflows, and create solutions for unique business requirements with low-code development.",
+    products: ["AppCreator"],
+    productCount: 1,
+    image: "/solutions/low-code-apps.svg",
+    theme: "purple",
+  },
+  {
+    title: "Cloud Solutions for Enterprise IT",
+    description:
+      "Monitor, manage, secure, and optimize multi-cloud and hybrid IT environments with cloud-ready solutions.",
+    products: [
+      "ServiceDesk Plus Cloud",
+      "Identity360",
+      "Mobile Device Manager Plus",
+    ],
+    productCount: 22,
+    image: "/solutions/cloud-enterprise.svg",
+    theme: "cyan",
+  },
+  {
+    title: "IT Management for MSPs",
+    description:
+      "Manage customer environments, endpoints, networks, services, security, and cloud operations with MSP-focused solutions.",
+    products: [
+      "MSP Central",
+      "RMM Central",
+      "ServiceDesk Plus MSP",
+    ],
+    productCount: 12,
+    image: "/solutions/msp-management.svg",
     theme: "green",
   },
 ];
@@ -66,22 +117,19 @@ const solutions: Solution[] = [
 export default function SolutionsPage() {
   return (
     <main className={styles.page}>
-
-      {/* ONE heading section */}
       <section className={styles.solutionsHeader}>
         <div className={styles.headerContent}>
           <h1>Our Solutions</h1>
 
           <p>
             From service management and endpoint security to infrastructure
-            monitoring, identity management, and privileged access, we help
-            organizations simplify IT operations, strengthen security, and
-            maintain better control of their technology environment.
+            monitoring, analytics, cloud management, and MSP operations, we
+            help organizations simplify IT, strengthen security, and gain
+            better control of their technology environment.
           </p>
         </div>
       </section>
 
-      {/* ONE solution-card section */}
       <section className={styles.solutionsSection}>
         <div className={styles.solutionGrid}>
           {solutions.map((solution) => (
@@ -115,6 +163,12 @@ export default function SolutionsPage() {
                       {product}
                     </span>
                   ))}
+
+                  {solution.productCount > solution.products.length && (
+                    <span className={styles.productTag}>
+                      +{solution.productCount - solution.products.length} more
+                    </span>
+                  )}
                 </div>
 
                 <Link
@@ -129,7 +183,6 @@ export default function SolutionsPage() {
           ))}
         </div>
       </section>
-
     </main>
   );
 }
