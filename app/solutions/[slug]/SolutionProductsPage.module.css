@@ -688,3 +688,304 @@
     padding: 14px;
   }
 }
+
+/* =========================================
+   PRODUCT REQUEST CALL OVERLAY
+========================================= */
+
+.productDetails {
+  position: relative;
+  overflow: hidden;
+}
+
+.productDetailsContent {
+  transition:
+    filter 0.35s ease,
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.productDetailsBlurred {
+  filter: blur(7px);
+  transform: scale(1.01);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* =========================================
+   REQUEST OVERLAY
+========================================= */
+
+.requestOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(8px);
+  animation: requestOverlayIn 0.3s ease;
+}
+
+/* =========================================
+   REQUEST FORM
+========================================= */
+
+.requestForm {
+  position: relative;
+  width: min(500px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: requestFormIn 0.35s ease;
+}
+
+.formLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #2563eb;
+}
+
+.requestForm h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.requestForm h2 strong {
+  color: #2563eb;
+}
+
+.requestForm > p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.formFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.formFields input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111827;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.formFields input:first-child {
+  grid-column: 1 / -1;
+}
+
+.formFields input::placeholder {
+  color: #94a3b8;
+}
+
+.formFields input:focus {
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =========================================
+   FORM LAYOUT MOVED FROM TSX INLINE STYLES
+========================================= */
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phoneRow {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.countrySelect {
+  width: 105px;
+  min-width: 105px;
+  flex: 0 0 105px;
+  padding: 0 8px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  box-shadow: none;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #111827;
+}
+
+.phoneInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+/* =========================================
+   SUBMIT
+========================================= */
+
+.formSubmit {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: #111827;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.formSubmit:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+.formSubmit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   CLOSE
+========================================= */
+
+.formClose {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dbe3ef;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.formClose:hover {
+  background: #f1f5f9;
+  color: #111827;
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.formError {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: #dc2626 !important;
+}
+
+/* =========================================
+   SUCCESS
+========================================= */
+
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: successIn 0.4s ease;
+}
+
+.successIcon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.successState h2 {
+  margin: 0;
+  font-size: 30px;
+  color: #111827;
+}
+
+.successState p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes requestOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes requestFormIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes successIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
