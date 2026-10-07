@@ -1,8 +1,15 @@
 "use client";
 
-import Image from "next/image";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import {
+  FormEvent,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+
 import emailjs from "@emailjs/browser";
+
 import {
   CountryCode,
   getCountries,
@@ -12,6 +19,7 @@ import {
 } from "libphonenumber-js";
 
 import styles from "./ContactUs.module.css";
+import { useNavigation } from "@/context/NavigationContext";
 
 type FormData = {
   name: string;
@@ -44,7 +52,9 @@ const getFlagEmoji = (countryCode: string) =>
   countryCode
     .toUpperCase()
     .replace(/./g, (char) =>
-      String.fromCodePoint(127397 + char.charCodeAt(0))
+      String.fromCodePoint(
+        127397 + char.charCodeAt(0)
+      )
     );
 
 const countryNames = new Intl.DisplayNames(["en"], {
@@ -58,86 +68,110 @@ const countries: CountryOption[] = getCountries()
     flag: getFlagEmoji(code),
     callingCode: `+${getCountryCallingCode(code)}`,
   }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+  .sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
 
 export default function ContactUs() {
-  const [formData, setFormData] = useState<FormData>(initialForm);
+  const {
+    scrollToConversation,
+    setScrollToConversation,
+  } = useNavigation();
+
+  /*
+   * IMPORTANT:
+   * Read the navigation state during the initial render.
+   *
+   * This allows us to hide the page before the browser
+   * paints it when arriving from "Talk to us".
+   */
+  const [
+    isConversationNavigation,
+    setIsConversationNavigation,
+  ] = useState(scrollToConversation);
+
+  const [formData, setFormData] =
+    useState<FormData>(initialForm);
 
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCode>("US");
 
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] =
+    useState<FormErrors>({});
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] =
+    useState(false);
 
-  const [successMessage, setSuccessMessage] = useState("");
+  const [successMessage, setSuccessMessage] =
+    useState("");
 
-  const [formError, setFormError] = useState("");
+  const [formError, setFormError] =
+    useState("");
 
-  const [countrySearch, setCountrySearch] = useState("");
+  const [countrySearch, setCountrySearch] =
+    useState("");
 
   const [countryDropdownOpen, setCountryDropdownOpen] =
     useState(false);
 
-  const countryDropdownRef = useRef<HTMLDivElement>(null);
+  const countryDropdownRef =
+    useRef<HTMLDivElement>(null);
 
   const selectedCountryData =
     countries.find(
-      (country) => country.code === selectedCountry
+      (country) =>
+        country.code === selectedCountry
     ) ||
-    countries.find((country) => country.code === "US")!;
+    countries.find(
+      (country) => country.code === "US"
+    )!;
 
   /*
-   * Filter countries by:
-   * - country name
-   * - ISO country code
-   * - calling code
+   * Navigate to the conversation section BEFORE
+   * the browser paints the page.
+   *
+   * This removes the visible hero flash.
    */
-  const filteredCountries = countries
-    .filter((country) => {
-      const search = countrySearch.trim().toLowerCase();
+  useLayoutEffect(() => {
+    if (!scrollToConversation) {
+      return;
+    }
 
-      if (!search) {
-        return true;
-      }
+    const section =
+      document.getElementById("conversation");
 
-      return (
-        country.name.toLowerCase().includes(search) ||
-        country.code.toLowerCase().includes(search) ||
-        country.callingCode.includes(search)
-      );
-    })
-    .sort((a, b) => {
-      const search = countrySearch.trim().toLowerCase();
+    if (!section) {
+      setScrollToConversation(false);
+      setIsConversationNavigation(false);
+      return;
+    }
 
-      if (!search) {
-        return a.name.localeCompare(b.name);
-      }
+    const navbarOffset = 88;
 
-      const aStarts =
-        a.name.toLowerCase().startsWith(search) ||
-        a.code.toLowerCase().startsWith(search) ||
-        a.callingCode === search ||
-        a.callingCode === `+${search}`;
+    const top =
+      section.getBoundingClientRect().top +
+      window.scrollY -
+      navbarOffset;
 
-      const bStarts =
-        b.name.toLowerCase().startsWith(search) ||
-        b.code.toLowerCase().startsWith(search) ||
-        b.callingCode === search ||
-        b.callingCode === `+${search}`;
-
-      if (aStarts !== bStarts) {
-        return aStarts ? -1 : 1;
-      }
-
-      return a.name.localeCompare(b.name);
+    window.scrollTo({
+      top,
+      behavior: "auto",
     });
+
+    setScrollToConversation(false);
+    setIsConversationNavigation(false);
+  }, [
+    scrollToConversation,
+    setScrollToConversation,
+  ]);
 
   /*
    * Close country dropdown when clicking outside.
    */
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = (
+      event: MouseEvent
+    ) => {
       if (
         countryDropdownRef.current &&
         !countryDropdownRef.current.contains(
@@ -163,13 +197,70 @@ export default function ContactUs() {
   }, []);
 
   /*
+   * Filter countries.
+   */
+  const filteredCountries = countries
+    .filter((country) => {
+      const search =
+        countrySearch.trim().toLowerCase();
+
+      if (!search) {
+        return true;
+      }
+
+      return (
+        country.name
+          .toLowerCase()
+          .includes(search) ||
+        country.code
+          .toLowerCase()
+          .includes(search) ||
+        country.callingCode.includes(search)
+      );
+    })
+    .sort((a, b) => {
+      const search =
+        countrySearch.trim().toLowerCase();
+
+      if (!search) {
+        return a.name.localeCompare(b.name);
+      }
+
+      const aStarts =
+        a.name
+          .toLowerCase()
+          .startsWith(search) ||
+        a.code
+          .toLowerCase()
+          .startsWith(search) ||
+        a.callingCode === search ||
+        a.callingCode === `+${search}`;
+
+      const bStarts =
+        b.name
+          .toLowerCase()
+          .startsWith(search) ||
+        b.code
+          .toLowerCase()
+          .startsWith(search) ||
+        b.callingCode === search ||
+        b.callingCode === `+${search}`;
+
+      if (aStarts !== bStarts) {
+        return aStarts ? -1 : 1;
+      }
+
+      return a.name.localeCompare(b.name);
+    });
+
+  /*
    * Country selection.
    */
-  const selectCountry = (country: CountryOption) => {
+  const selectCountry = (
+    country: CountryOption
+  ) => {
     setSelectedCountry(country.code);
-
     setCountryDropdownOpen(false);
-
     setCountrySearch("");
 
     setErrors((previous) => ({
@@ -178,7 +269,6 @@ export default function ContactUs() {
     }));
 
     setFormError("");
-
     setSuccessMessage("");
   };
 
@@ -188,11 +278,13 @@ export default function ContactUs() {
   const handleCountryTriggerKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>
   ) => {
-    if (event.key === "Enter" || event.key === " ") {
+    if (
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
       event.preventDefault();
 
       setCountryDropdownOpen(true);
-
       setCountrySearch("");
 
       return;
@@ -200,7 +292,6 @@ export default function ContactUs() {
 
     if (event.key === "Escape") {
       setCountryDropdownOpen(false);
-
       setCountrySearch("");
 
       return;
@@ -208,7 +299,6 @@ export default function ContactUs() {
 
     if (/^[a-zA-Z0-9+]$/.test(event.key)) {
       setCountryDropdownOpen(true);
-
       setCountrySearch(event.key);
     }
   };
@@ -218,7 +308,9 @@ export default function ContactUs() {
    */
   const handleChange = (
     event: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      HTMLInputElement |
+        HTMLTextAreaElement |
+        HTMLSelectElement
     >
   ) => {
     const { name, value } = event.target;
@@ -236,7 +328,6 @@ export default function ContactUs() {
     }
 
     setFormError("");
-
     setSuccessMessage("");
   };
 
@@ -279,19 +370,15 @@ export default function ContactUs() {
     const newErrors: FormErrors = {};
 
     const name = formData.name.trim();
-
     const email = formData.email.trim();
-
     const company = formData.company.trim();
-
     const phone = formData.phone.trim();
-
     const interest = formData.interest.trim();
-
     const message = formData.message.trim();
 
     if (!name) {
-      newErrors.name = "Please enter your name.";
+      newErrors.name =
+        "Please enter your name.";
     } else if (name.length < 2) {
       newErrors.name =
         "Name must be at least 2 characters.";
@@ -301,7 +388,9 @@ export default function ContactUs() {
       newErrors.email =
         "Please enter your email address.";
     } else if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+        email
+      )
     ) {
       newErrors.email =
         "Please enter a valid email address.";
@@ -317,10 +406,11 @@ export default function ContactUs() {
         "Please enter your phone number.";
     } else {
       try {
-        const validPhone = isValidPhoneNumber(
-          phone,
-          selectedCountry
-        );
+        const validPhone =
+          isValidPhoneNumber(
+            phone,
+            selectedCountry
+          );
 
         if (!validPhone) {
           newErrors.phone = `Please enter a valid ${selectedCountryData.name} phone number.`;
@@ -356,48 +446,56 @@ export default function ContactUs() {
     event.preventDefault();
 
     setSuccessMessage("");
-
     setFormError("");
 
-    const validationErrors = validateForm();
+    const validationErrors =
+      validateForm();
 
-    if (Object.keys(validationErrors).length > 0) {
+    if (
+      Object.keys(validationErrors).length > 0
+    ) {
       setErrors(validationErrors);
-
       return;
     }
 
     setErrors({});
-
     setIsSubmitting(true);
 
     const serviceId =
-      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      process.env
+        .NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 
     const templateId =
-      process.env.NEXT_PUBLIC_EMAILJS_BOOK_TEMPLATE_ID ||
-      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      process.env
+        .NEXT_PUBLIC_EMAILJS_CONTACTUS_TEMPLATE_ID ||
+      process.env
+        .NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 
     const publicKey =
-      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+      process.env
+        .NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-    if (!serviceId || !templateId || !publicKey) {
+    if (
+      !serviceId ||
+      !templateId ||
+      !publicKey
+    ) {
       setFormError(
         "Email service is not configured. Please try again later."
       );
 
       setIsSubmitting(false);
-
       return;
     }
 
     let fullPhoneNumber = "";
 
     try {
-      const parsedPhone = parsePhoneNumber(
-        formData.phone.trim(),
-        selectedCountry
-      );
+      const parsedPhone =
+        parsePhoneNumber(
+          formData.phone.trim(),
+          selectedCountry
+        );
 
       if (!parsedPhone) {
         setFormError(
@@ -405,18 +503,17 @@ export default function ContactUs() {
         );
 
         setIsSubmitting(false);
-
         return;
       }
 
-      fullPhoneNumber = parsedPhone.number;
+      fullPhoneNumber =
+        parsedPhone.number;
     } catch {
       setFormError(
         "Unable to process the phone number. Please check it and try again."
       );
 
       setIsSubmitting(false);
-
       return;
     }
 
@@ -429,8 +526,10 @@ export default function ContactUs() {
           email: formData.email.trim(),
           company: formData.company.trim(),
           phone: fullPhoneNumber,
-          interest: formData.interest.trim(),
-          message: formData.message.trim(),
+          interest:
+            formData.interest.trim(),
+          message:
+            formData.message.trim(),
         },
         {
           publicKey,
@@ -442,9 +541,7 @@ export default function ContactUs() {
       );
 
       setFormData(initialForm);
-
       setSelectedCountry("US");
-
       setErrors({});
     } catch (error) {
       console.error(
@@ -461,57 +558,84 @@ export default function ContactUs() {
   };
 
   return (
-    <main className={styles.page}>
+    <main
+      className={`${styles.page} ${
+        isConversationNavigation
+          ? styles.initialConversationNavigation
+          : ""
+      }`}
+    >
       {/* =====================================================
           HERO
       ====================================================== */}
+
       <section
-        className={styles.hero}
+        className={styles.heroSection}
         aria-labelledby="contact-hero-title"
       >
+        <div className={styles.heroGlow} />
+
         <div className={styles.heroContainer}>
-          {/* LEFT CONTENT */}
+          {/* LEFT */}
           <div className={styles.heroContent}>
-            <span className={styles.eyebrow}>
+            <div className={styles.eyebrow}>
+              <span className={styles.eyebrowDot} />
               GET IN TOUCH
-            </span>
+            </div>
 
             <h1 id="contact-hero-title">
-              Let&apos;s build a smarter
-              <span> IT tomorrow.</span>
+              Let&apos;s build a
+              <span> smarter IT tomorrow.</span>
             </h1>
 
-            <p>
-              Whether you are planning a new IT initiative,
-              improving an existing environment, or exploring
-              what is possible, our team is here to help.
+            <p className={styles.heroDescription}>
+              Whether you&apos;re planning a new IT
+              initiative, modernizing your
+              environment, or looking for better
+              ways to manage your technology, our
+              team is ready to help.
             </p>
 
-            <div className={styles.contactDetails}>
+            <div className={styles.contactCards}>
               {/* EMAIL */}
-              <div className={styles.contactItem}>
-                <div className={styles.contactIcon}>
+              <a
+                href="mailto:hello@its.com"
+                className={styles.contactCard}
+              >
+                <div
+                  className={styles.contactCardIcon}
+                >
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                   >
-                    <path d="M4 5h16v14H4z" />
-                    <path d="m4 6 8 6 8-6" />
+                    <path d="M4 6h16v12H4z" />
+                    <path d="m4 7 8 6 8-6" />
                   </svg>
                 </div>
 
                 <div>
                   <span>Email us</span>
-
-                  <a href="mailto:hello@its.com">
+                  <strong>
                     hello@its.com
-                  </a>
+                  </strong>
                 </div>
-              </div>
+
+                <span
+                  className={styles.cardArrow}
+                >
+                  ↗
+                </span>
+              </a>
 
               {/* PHONE */}
-              <div className={styles.contactItem}>
-                <div className={styles.contactIcon}>
+              <a
+                href="tel:+10000000000"
+                className={styles.contactCard}
+              >
+                <div
+                  className={styles.contactCardIcon}
+                >
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -522,16 +646,23 @@ export default function ContactUs() {
 
                 <div>
                   <span>Call us</span>
-
-                  <a href="tel:+10000000000">
+                  <strong>
                     +1 (000) 000-0000
-                  </a>
+                  </strong>
                 </div>
-              </div>
+
+                <span
+                  className={styles.cardArrow}
+                >
+                  ↗
+                </span>
+              </a>
 
               {/* LOCATION */}
-              <div className={styles.contactItem}>
-                <div className={styles.contactIcon}>
+              <div className={styles.contactCard}>
+                <div
+                  className={styles.contactCardIcon}
+                >
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -547,7 +678,6 @@ export default function ContactUs() {
 
                 <div>
                   <span>Our office</span>
-
                   <strong>
                     San Antonio, Texas
                   </strong>
@@ -556,32 +686,181 @@ export default function ContactUs() {
             </div>
           </div>
 
-          {/* WORLD MAP */}
-          <div className={styles.mapVisual}>
-            <Image
-              src="/images/contact-world-map.svg"
-              alt="ITS global technology network"
-              fill
-              priority
-              sizes="(max-width: 800px) 100vw, 55vw"
-              className={styles.worldMap}
+          {/* RIGHT TECHNOLOGY VISUAL */}
+          <div
+            className={styles.technologyVisual}
+            aria-hidden="true"
+          >
+            <div className={styles.visualGlow} />
+
+            <div className={styles.visualGrid} />
+
+            <div className={styles.visualHeader}>
+              <span className={styles.liveDot} />
+              ENTERPRISE IT
+            </div>
+
+            {/* Connection lines */}
+            <div
+              className={`${styles.connectionLine} ${styles.lineOne}`}
             />
+            <div
+              className={`${styles.connectionLine} ${styles.lineTwo}`}
+            />
+            <div
+              className={`${styles.connectionLine} ${styles.lineThree}`}
+            />
+            <div
+              className={`${styles.connectionLine} ${styles.lineFour}`}
+            />
+
+            {/* Central node */}
+            <div className={styles.centralNode}>
+              <div className={styles.centralNodeInner}>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v4" />
+                  <path d="M12 17v4" />
+                  <path d="M3 12h4" />
+                  <path d="M17 12h4" />
+                  <rect
+                    x="7"
+                    y="7"
+                    width="10"
+                    height="10"
+                    rx="2"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            {/* Identity */}
+            <div
+              className={`${styles.techNode} ${styles.identityNode}`}
+            >
+              <div
+                className={styles.nodeIcon}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="12"
+                    cy="8"
+                    r="3"
+                  />
+                  <path d="M5 21c.7-4 3-6 7-6s6.3 2 7 6" />
+                </svg>
+              </div>
+
+              <div>
+                <strong>Identity</strong>
+                <span>Access</span>
+              </div>
+            </div>
+
+            {/* Security */}
+            <div
+              className={`${styles.techNode} ${styles.securityNode}`}
+            >
+              <div
+                className={styles.nodeIcon}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3 5 6v5c0 4.5 2.8 8.4 7 10 4.2-1.6 7-5.5 7-10V6l-7-3z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+
+              <div>
+                <strong>Security</strong>
+                <span>Protection</span>
+              </div>
+            </div>
+
+            {/* Cloud */}
+            <div
+              className={`${styles.techNode} ${styles.cloudNode}`}
+            >
+              <div
+                className={styles.nodeIcon}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 11a3.5 3.5 0 0 0 0 7z" />
+                </svg>
+              </div>
+
+              <div>
+                <strong>Cloud</strong>
+                <span>Operations</span>
+              </div>
+            </div>
+
+            {/* Automation */}
+            <div
+              className={`${styles.techNode} ${styles.automationNode}`}
+            >
+              <div
+                className={styles.nodeIcon}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v5" />
+                  <path d="M12 16v5" />
+                  <path d="M3 12h5" />
+                  <path d="M16 12h5" />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                  />
+                </svg>
+              </div>
+
+              <div>
+                <strong>Automation</strong>
+                <span>Efficiency</span>
+              </div>
+            </div>
+
+            <div className={styles.visualFooter}>
+              <span>CONNECTED</span>
+              <span>SECURE</span>
+              <span>SCALABLE</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================
-          CONTACT FORM
+          START A CONVERSATION
       ====================================================== */}
+
       <section
-        className={styles.formSection}
+        id="conversation"
+        className={styles.conversationSection}
         aria-labelledby="conversation-title"
       >
-        <div className={styles.formContainer}>
+        <div className={styles.conversationContainer}>
+          {/* INTRO */}
           <div className={styles.formIntro}>
-            <span className={styles.eyebrow}>
+            <div className={styles.eyebrow}>
+              <span
+                className={styles.eyebrowDot}
+              />
               START A CONVERSATION
-            </span>
+            </div>
 
             <h2 id="conversation-title">
               Tell us what you&apos;re
@@ -589,12 +868,31 @@ export default function ContactUs() {
             </h2>
 
             <p>
-              Share a few details about your requirements
-              and our team will connect with you to understand
-              your needs and discuss the right approach.
+              Share a few details about your
+              requirements and our team will
+              connect with you to understand your
+              needs and discuss the right approach.
             </p>
+
+            <div className={styles.formTrust}>
+              <div className={styles.trustItem}>
+                <span>✓</span>
+                Enterprise-focused
+              </div>
+
+              <div className={styles.trustItem}>
+                <span>✓</span>
+                Expert guidance
+              </div>
+
+              <div className={styles.trustItem}>
+                <span>✓</span>
+                No obligation
+              </div>
+            </div>
           </div>
 
+          {/* FORM */}
           <form
             className={styles.form}
             onSubmit={handleSubmit}
@@ -623,7 +921,11 @@ export default function ContactUs() {
                 />
 
                 {errors.name && (
-                  <small className={styles.errorMessage}>
+                  <small
+                    className={
+                      styles.errorMessage
+                    }
+                  >
                     {errors.name}
                   </small>
                 )}
@@ -651,7 +953,11 @@ export default function ContactUs() {
                 />
 
                 {errors.email && (
-                  <small className={styles.errorMessage}>
+                  <small
+                    className={
+                      styles.errorMessage
+                    }
+                  >
                     {errors.email}
                   </small>
                 )}
@@ -679,7 +985,11 @@ export default function ContactUs() {
                 />
 
                 {errors.company && (
-                  <small className={styles.errorMessage}>
+                  <small
+                    className={
+                      styles.errorMessage
+                    }
+                  >
                     {errors.company}
                   </small>
                 )}
@@ -698,7 +1008,6 @@ export default function ContactUs() {
                       : ""
                   }`}
                 >
-                  {/* COUNTRY SELECTOR */}
                   <div
                     className={
                       styles.countrySelectWrap
@@ -714,7 +1023,6 @@ export default function ContactUs() {
                         setCountryDropdownOpen(
                           (open) => !open
                         );
-
                         setCountrySearch("");
                       }}
                       onKeyDown={
@@ -731,7 +1039,9 @@ export default function ContactUs() {
                           styles.countryFlag
                         }
                       >
-                        {selectedCountryData.flag}
+                        {
+                          selectedCountryData.flag
+                        }
                       </span>
 
                       <span
@@ -748,7 +1058,6 @@ export default function ContactUs() {
                         className={
                           styles.countryChevron
                         }
-                        aria-hidden="true"
                       >
                         {countryDropdownOpen
                           ? "⌃"
@@ -833,9 +1142,7 @@ export default function ContactUs() {
                                     selectedCountry ===
                                     country.code
                                   }
-                                  className={`${
-                                    styles.countryOption
-                                  } ${
+                                  className={`${styles.countryOption} ${
                                     selectedCountry ===
                                     country.code
                                       ? styles.countryOptionActive
@@ -893,7 +1200,6 @@ export default function ContactUs() {
                     )}
                   </div>
 
-                  {/* PHONE INPUT */}
                   <input
                     id="phone"
                     name="phone"
@@ -912,20 +1218,22 @@ export default function ContactUs() {
                 <small
                   className={styles.phoneHint}
                 >
-                  Select your country and enter your
-                  local phone number.
+                  Select your country and enter
+                  your local phone number.
                 </small>
 
                 {errors.phone && (
                   <small
-                    className={styles.errorMessage}
+                    className={
+                      styles.errorMessage
+                    }
                   >
                     {errors.phone}
                   </small>
                 )}
               </div>
 
-              {/* AREA OF INTEREST */}
+              {/* INTEREST */}
               <div
                 className={`${styles.field} ${styles.fullWidth}`}
               >
@@ -983,7 +1291,9 @@ export default function ContactUs() {
 
                 {errors.interest && (
                   <small
-                    className={styles.errorMessage}
+                    className={
+                      styles.errorMessage
+                    }
                   >
                     {errors.interest}
                   </small>
@@ -1014,7 +1324,9 @@ export default function ContactUs() {
 
                 {errors.message && (
                   <small
-                    className={styles.errorMessage}
+                    className={
+                      styles.errorMessage
+                    }
                   >
                     {errors.message}
                   </small>
@@ -1025,11 +1337,12 @@ export default function ContactUs() {
             {/* SUCCESS */}
             {successMessage && (
               <div
-                className={styles.successMessage}
+                className={
+                  styles.successMessage
+                }
                 role="status"
               >
                 <span>✓</span>
-
                 {successMessage}
               </div>
             )}
@@ -1044,11 +1357,12 @@ export default function ContactUs() {
               </div>
             )}
 
-            {/* FORM FOOTER */}
+            {/* FOOTER */}
             <div className={styles.formFooter}>
               <p>
-                By submitting this form, you agree to be
-                contacted regarding your inquiry.
+                By submitting this form, you
+                agree to be contacted regarding
+                your inquiry.
               </p>
 
               <button
@@ -1061,7 +1375,9 @@ export default function ContactUs() {
                 {isSubmitting ? (
                   <>
                     <span
-                      className={styles.spinner}
+                      className={
+                        styles.spinner
+                      }
                     />
 
                     Sending...
@@ -1069,7 +1385,6 @@ export default function ContactUs() {
                 ) : (
                   <>
                     Send inquiry
-
                     <span aria-hidden="true">
                       →
                     </span>

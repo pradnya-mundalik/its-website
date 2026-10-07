@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./Footer.module.css";
 
+
 export default function Footer() {
   return (
     <footer className={styles.footer}>
@@ -22,7 +23,7 @@ export default function Footer() {
 
           <Link href="/about-us">About Us</Link>
           <Link href="/services">Services</Link>
-          <Link href="/products">Products</Link>
+          <Link href="/solutions">Products</Link>
           <Link href="/contact-us">Contact Us</Link>
         </div>
 

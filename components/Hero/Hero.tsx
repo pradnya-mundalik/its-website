@@ -2,10 +2,18 @@
 
 import Link from "next/link";
 import styles from "./Hero.module.css";
-import { useModal } from "@/context/ModalContext";
+import { useNavigation } from "@/context/NavigationContext";
+import { useRouter } from "next/navigation";
+import Button from "../ui/Button/Button";
 
 export default function Hero() {
-  const { openBookDemo } = useModal();
+  const { setScrollToConversation } = useNavigation();
+  const router = useRouter();
+
+  const handleTalkToUs = () => {
+    setScrollToConversation(true);
+    router.push("/contact-us");
+  };
 
   return (
     <section className={styles.hero}>
@@ -31,16 +39,15 @@ export default function Hero() {
           </p>
 
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.primaryButton}
-              onClick={openBookDemo}
-            >
-              Talk to us
-              <span>↗</span>
-            </button>
+            <Button
+              text="Talk to us"
+              onClick={handleTalkToUs}
+            />
 
-            <Link href="/solutions" className={styles.secondaryButton}>
+            <Link
+              href="/solutions"
+              className={styles.secondaryButton}
+            >
               Explore solutions
               <span>↗</span>
             </Link>
@@ -52,7 +59,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className={styles.visual} aria-label="Connected enterprise IT infrastructure illustration">
+        <div
+          className={styles.visual}
+          aria-label="Connected enterprise IT infrastructure illustration"
+        >
           <div className={styles.visualGlow} />
 
           <svg
@@ -66,22 +76,35 @@ export default function Hero() {
             </title>
 
             <desc id="heroVisualDescription">
-              An abstract illustration of connected cloud systems, servers,
-              endpoints, and network infrastructure.
+              An abstract illustration of connected cloud systems,
+              servers, endpoints, and network infrastructure.
             </desc>
 
             <defs>
-              <linearGradient id="panelGradient" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient
+                id="panelGradient"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#ffffff" />
                 <stop offset="100%" stopColor="#eaf3f8" />
               </linearGradient>
 
-              <linearGradient id="blueGradient" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient
+                id="blueGradient"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#2f8fbd" />
                 <stop offset="100%" stopColor="#123b5d" />
               </linearGradient>
             </defs>
 
+            {/* Background connection structure */}
             <g className={styles.backgroundLines}>
               <path d="M40 105 H190 L260 175" />
               <path d="M420 80 L510 145 V240" />
@@ -91,6 +114,7 @@ export default function Hero() {
               <path d="M285 420 V490" />
             </g>
 
+            {/* Main network connections */}
             <g className={styles.connectionLines}>
               <path d="M310 180 L180 115" />
               <path d="M310 180 L450 115" />
@@ -100,32 +124,34 @@ export default function Hero() {
               <path d="M310 300 L310 440" />
             </g>
 
+            {/* Cloud */}
             <g className={styles.cloudGroup}>
-  <path
-    d="M236 115 C236 91 255 72 279 72 C296 72 310 82 317 96 C326 89 338 85 351 85 C377 85 398 106 398 132 C398 136 398 140 397 144 H250 C242 136 236 126 236 115Z"
-    fill="url(#panelGradient)"
-    stroke="#b9d1df"
-    strokeWidth="2"
-  />
+              <path
+                d="M236 115 C236 91 255 72 279 72 C296 72 310 82 317 96 C326 89 338 85 351 85 C377 85 398 106 398 132 C398 136 398 140 397 144 H250 C242 136 236 126 236 115Z"
+                fill="url(#panelGradient)"
+                stroke="#b9d1df"
+                strokeWidth="2"
+              />
 
-  <path
-    d="M282 108 L317 94 L352 108"
-    fill="none"
-    stroke="#2f8fbd"
-    strokeWidth="3"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  />
+              <path
+                d="M282 108 L317 94 L352 108"
+                fill="none"
+                stroke="#2f8fbd"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
 
-  <path
-    d="M317 94 V126"
-    fill="none"
-    stroke="#2f8fbd"
-    strokeWidth="3"
-    strokeLinecap="round"
-  />
-</g>
+              <path
+                d="M317 94 V126"
+                fill="none"
+                stroke="#2f8fbd"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </g>
 
+            {/* Main server / infrastructure node */}
             <g className={styles.mainNode}>
               <rect
                 x="230"
@@ -181,6 +207,7 @@ export default function Hero() {
               />
             </g>
 
+            {/* Left endpoint */}
             <g className={styles.endpointNode}>
               <rect
                 x="105"
@@ -202,13 +229,6 @@ export default function Hero() {
                 fill="#eaf3f8"
               />
 
-      <path
-  d="M236 115 C236 91 255 72 279 72 C296 72 310 82 317 96 C326 89 338 85 351 85 C377 85 398 106 398 132 C398 136 398 140 397 144 H250 C242 136 236 126 236 115Z"
-  fill="url(#panelGradient)"
-  stroke="#b9d1df"
-  strokeWidth="2"
-/>
-
               <path
                 d="M143 139 H179"
                 stroke="#9bb9c9"
@@ -217,6 +237,7 @@ export default function Hero() {
               />
             </g>
 
+            {/* Right endpoint */}
             <g className={styles.endpointNode}>
               <rect
                 x="405"
@@ -263,6 +284,7 @@ export default function Hero() {
               />
             </g>
 
+            {/* Left server */}
             <g className={styles.serverNode}>
               <rect
                 x="105"
@@ -310,6 +332,7 @@ export default function Hero() {
               <circle cx="139" cy="436" r="3" fill="#2f8fbd" />
             </g>
 
+            {/* Right server */}
             <g className={styles.serverNode}>
               <rect
                 x="385"
@@ -357,6 +380,7 @@ export default function Hero() {
               <circle cx="419" cy="436" r="3" fill="#2f8fbd" />
             </g>
 
+            {/* Bottom security / success node */}
             <g className={styles.bottomNode}>
               <rect
                 x="250"
@@ -388,6 +412,7 @@ export default function Hero() {
               />
             </g>
 
+            {/* Decorative dots */}
             <g className={styles.smallDots}>
               <circle cx="62" cy="210" r="5" />
               <circle cx="555" cy="190" r="5" />

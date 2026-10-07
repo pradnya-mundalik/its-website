@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import styles from "./Navbar.module.css";
 import Button from "../ui/Button/Button";
 import { useModal } from "@/context/ModalContext";
+import { useNavigation } from "@/context/NavigationContext";
 
 const eventsUrl = "https://www.manageengine.com/events.html";
 
@@ -31,7 +32,9 @@ const navigation = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { openBookDemo } = useModal();
+  const router = useRouter();
+
+  const { setScrollToConversation } = useNavigation();
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -90,7 +93,10 @@ export default function Navbar() {
         <div className={styles.desktopCta}>
           <Button
             text="Talk to us"
-            onClick={openBookDemo}
+            onClick={() => {
+              setScrollToConversation(true);
+              router.push("/contact-us");
+            }}
           />
         </div>
 
@@ -153,7 +159,8 @@ export default function Navbar() {
               text="Talk to us"
               onClick={() => {
                 closeMobileMenu();
-                openBookDemo();
+                setScrollToConversation(true);
+                router.push("/contact-us");
               }}
             />
           </div>

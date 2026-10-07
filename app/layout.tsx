@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import type { Metadata } from "next";
 
 import { ModalProvider } from "@/context/ModalContext";
+import { NavigationProvider } from "@/context/NavigationContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,11 +23,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <ModalProvider>
+   <body>
+      <ModalProvider>
+        <NavigationProvider>
           {children}
-        </ModalProvider>
-      </body>
+        </NavigationProvider>
+      </ModalProvider>
+</body>
     </html>
   );
 }

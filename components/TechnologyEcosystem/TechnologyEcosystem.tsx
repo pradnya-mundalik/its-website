@@ -1,5 +1,8 @@
 import Link from "next/link";
 import styles from "./TechnologyEcosystem.module.css";
+import { useNavigation } from "@/context/NavigationContext";
+import { useRouter } from "next/navigation";
+import Button from "../ui/Button/Button";
 
 const technologies = [
   {
@@ -68,6 +71,14 @@ const technologies = [
 ];
 
 export default function TechnologyEcosystem() {
+   const { setScrollToConversation } = useNavigation();
+  const router = useRouter();
+
+  const handleTalkToUs = () => {
+    setScrollToConversation(true);
+    router.push("/contact-us");
+  };
+
   return (
     <section
       className={styles.section}
@@ -149,10 +160,10 @@ export default function TechnologyEcosystem() {
             Need help choosing the right technology for your environment?
           </p>
 
-          <Link href="/contact-us" className={styles.button}>
-            Talk to us
-            <span aria-hidden="true">↗</span>
-          </Link>
+         <Button
+                      text="Talk to us"
+                      onClick={handleTalkToUs}
+                    />
         </div>
       </div>
     </section>
