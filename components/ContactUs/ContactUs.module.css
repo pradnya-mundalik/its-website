@@ -1,7 +1,8 @@
 .page {
   min-height: 100vh;
   background: #ffffff;
-  color: #101828;
+  color: var(--color-text);
+  font-family: var(--font-manrope), sans-serif;
 }
 
 .initialConversationNavigation {
@@ -14,41 +15,38 @@
 
 .heroSection {
   position: relative;
-  min-height: 720px;
+  min-height: 0;
   overflow: hidden;
   background:
     radial-gradient(
-      circle at 80% 25%,
-      rgba(35, 99, 235, 0.08),
+      circle at 78% 28%,
+      rgba(47, 143, 189, 0.08),
       transparent 32%
     ),
-    radial-gradient(
-      circle at 20% 80%,
-      rgba(35, 99, 235, 0.045),
-      transparent 30%
-    ),
-    #f8fafc;
+    linear-gradient(
+      180deg,
+      #f7fafc 0%,
+      #f3f7f9 100%
+    );
 }
 
 .heroContainer {
   position: relative;
   z-index: 2;
 
-  width: min(1240px, calc(100% - 48px));
-  min-height: 720px;
+  width: min(1240px, calc(100% - 64px));
+  min-height: 570px;
 
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(460px, 0.95fr);
+  grid-template-columns: 0.9fr 1.1fr;
 
-  gap: 70px;
+  gap: 58px;
 
   align-items: center;
 
-  padding: 90px 0 100px;
+  padding: 68px 0 76px;
 }
 
 .heroGlow {
@@ -67,8 +65,8 @@
   background:
     radial-gradient(
       circle,
-      rgba(37, 99, 235, 0.09) 0%,
-      rgba(37, 99, 235, 0.035) 42%,
+      rgba(47, 143, 189, 0.09) 0%,
+      rgba(47, 143, 189, 0.035) 42%,
       transparent 72%
     );
 
@@ -76,7 +74,9 @@
 }
 
 .heroContent {
-  max-width: 650px;
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
 }
 
 .eyebrow {
@@ -84,107 +84,92 @@
   align-items: center;
   gap: 9px;
 
-  margin-bottom: 20px;
+  margin-bottom: 17px;
 
-  font-size: 12px;
-  font-weight: 700;
-
-  letter-spacing: 0.15em;
-
-  color: #2563eb;
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .eyebrowDot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
 
   border-radius: 50%;
 
-  background: #2563eb;
+  background: var(--color-accent);
 
   box-shadow:
-    0 0 0 5px rgba(37, 99, 235, 0.1);
+    0 0 0 5px rgba(47, 143, 189, 0.1);
 }
 
 .heroContent h1 {
-  max-width: 650px;
+  max-width: 570px;
 
-  margin: 0;
+  margin: 0 0 20px;
 
-  font-size: clamp(48px, 5.3vw, 76px);
+  color: var(--color-text);
 
-  line-height: 0.98;
-
+  font-size: clamp(43px, 4.5vw, 58px);
+  font-weight: 760;
+  line-height: 1.01;
   letter-spacing: -0.055em;
-
-  font-weight: 700;
-
-  color: #0f172a;
 }
 
 .heroContent h1 span {
-  display: block;
-  color: #2563eb;
+  color: var(--color-accent);
 }
 
 .heroDescription {
-  max-width: 590px;
+  max-width: 510px;
 
-  margin: 30px 0 38px;
+  margin: 0;
 
-  font-size: 17px;
-  line-height: 1.75;
+  color: var(--color-text-secondary);
 
-  color: #667085;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.72;
+  letter-spacing: -0.01em;
 }
-
 .contactCards {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  margin-top: 30px;
 }
 
 .contactCard {
   position: relative;
-
-  min-height: 112px;
-
-  padding: 20px;
-
+  width: 100%;
+  min-height: 78px;
+  box-sizing: border-box;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
-
-  gap: 13px;
-
+  gap: 12px;
   text-decoration: none;
-
-  border: 1px solid #e4e7ec;
-
-  border-radius: 16px;
-
-  background: rgba(255, 255, 255, 0.8);
-
-  box-shadow:
-    0 5px 20px rgba(15, 23, 42, 0.035);
-
+  border: 1px solid #e2ebef;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 22px rgba(18, 59, 93, 0.045);
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.25s ease;
-
   backdrop-filter: blur(10px);
 }
-
 .contactCard:hover {
   transform: translateY(-4px);
 
-  border-color: #bfdbfe;
+  border-color: rgba(47, 143, 189, 0.28);
 
   box-shadow:
-    0 15px 35px rgba(15, 23, 42, 0.08);
+    0 15px 35px rgba(18, 59, 93, 0.09);
 }
 
 .contactCardIcon {
@@ -197,9 +182,10 @@
   align-items: center;
   justify-content: center;
 
+  border: 1px solid rgba(47, 143, 189, 0.12);
   border-radius: 11px;
 
-  background: #eff6ff;
+  background: #edf6fa;
 }
 
 .contactCardIcon svg {
@@ -208,7 +194,7 @@
 
   fill: none;
 
-  stroke: #2563eb;
+  stroke: var(--color-accent);
 
   stroke-width: 1.7;
 
@@ -225,15 +211,13 @@
 
   margin-bottom: 4px;
 
-  font-size: 11px;
+  color: var(--color-text-muted);
 
-  font-weight: 600;
-
-  color: #98a2b3;
+  font-size: 10px;
+  font-weight: 700;
 
   text-transform: uppercase;
-
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
 }
 
 .contactCard strong {
@@ -241,26 +225,24 @@
 
   overflow: hidden;
 
+  color: var(--color-text);
+
   font-size: 13px;
-
-  font-weight: 650;
-
-  color: #1d2939;
+  font-weight: 700;
 
   text-overflow: ellipsis;
-
   white-space: nowrap;
 }
 
 .cardArrow {
   position: absolute;
 
-  top: 14px;
-  right: 14px;
+  top: 13px;
+  right: 13px;
+
+  color: var(--color-text-muted);
 
   font-size: 14px;
-
-  color: #98a2b3;
 
   transition:
     color 0.2s ease,
@@ -268,368 +250,98 @@
 }
 
 .contactCard:hover .cardArrow {
-  color: #2563eb;
-
+  color: var(--color-accent);
   transform: translate(2px, -2px);
 }
 
 /* =========================================================
-   TECHNOLOGY VISUAL
+   CONTACT IMAGE
 ========================================================= */
 
 .technologyVisual {
   position: relative;
 
-  min-height: 535px;
+  min-height: 520px;
 
   overflow: hidden;
 
-  border: 1px solid #dfe5ee;
-
-  border-radius: 30px;
+  border: 1px solid rgba(47, 143, 189, 0.18);
+  border-radius: 28px;
 
   background:
-    radial-gradient(
-      circle at 50% 48%,
-      rgba(37, 99, 235, 0.13),
-      transparent 26%
-    ),
     linear-gradient(
       145deg,
-      #ffffff 0%,
-      #f8fafc 48%,
-      #eef4ff 100%
+      #071d31 0%,
+      #0b2942 52%,
+      #061a2d 100%
     );
 
   box-shadow:
-    0 30px 80px rgba(15, 23, 42, 0.08);
+    0 25px 60px rgba(18, 59, 93, 0.14);
 }
 
-.visualGlow {
-  position: absolute;
-
-  width: 260px;
-  height: 260px;
-
-  left: 50%;
-  top: 48%;
-
-  transform: translate(-50%, -50%);
-
-  border-radius: 50%;
-
-  background: rgba(37, 99, 235, 0.12);
-
-  filter: blur(45px);
+.contactImage {
+  object-fit: cover;
+  object-position: center;
 }
 
-.visualGrid {
-  position: absolute;
-
-  inset: 0;
-
-  background-image:
-    linear-gradient(
-      rgba(37, 99, 235, 0.055) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(37, 99, 235, 0.055) 1px,
-      transparent 1px
-    );
-
-  background-size: 42px 42px;
-
-  mask-image:
-    linear-gradient(
-      to bottom,
-      transparent,
-      black 15%,
-      black 85%,
-      transparent
-    );
-}
-
-.visualHeader {
-  position: absolute;
-
-  top: 24px;
-  left: 26px;
-
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-
-  font-size: 10px;
-
-  font-weight: 700;
-
-  letter-spacing: 0.16em;
-
-  color: #667085;
-}
-
-.liveDot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background: #22c55e;
-
-  box-shadow:
-    0 0 0 5px rgba(34, 197, 94, 0.1);
-}
-
-/* =========================================================
-   CONNECTION LINES
-========================================================= */
-
-.connectionLine {
-  position: absolute;
-
-  height: 1px;
-
-  transform-origin: left center;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(37, 99, 235, 0.05),
-      rgba(37, 99, 235, 0.55),
-      rgba(37, 99, 235, 0.05)
-    );
-}
-
-.lineOne {
-  width: 190px;
-
-  left: 50%;
-  top: 48%;
-
-  transform: rotate(-35deg);
-}
-
-.lineTwo {
-  width: 185px;
-
-  left: 50%;
-  top: 48%;
-
-  transform: rotate(35deg);
-}
-
-.lineThree {
-  width: 170px;
-
-  left: 50%;
-  top: 48%;
-
-  transform: rotate(145deg);
-}
-
-.lineFour {
-  width: 180px;
-
-  left: 50%;
-  top: 48%;
-
-  transform: rotate(-145deg);
-}
-
-/* =========================================================
-   CENTRAL NODE
-========================================================= */
-
-.centralNode {
-  position: absolute;
-
-  left: 50%;
-  top: 48%;
-
-  width: 112px;
-  height: 112px;
-
-  transform: translate(-50%, -50%);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid rgba(37, 99, 235, 0.18);
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.98),
-      rgba(239, 246, 255, 0.9)
-    );
-
-  box-shadow:
-    0 0 0 18px rgba(37, 99, 235, 0.035),
-    0 0 0 36px rgba(37, 99, 235, 0.018),
-    0 20px 45px rgba(37, 99, 235, 0.12);
-
-  z-index: 3;
-}
-
-.centralNodeInner {
-  width: 55px;
-  height: 55px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 16px;
-
-  background: #2563eb;
-
-  box-shadow:
-    0 12px 25px rgba(37, 99, 235, 0.28);
-}
-
-.centralNodeInner svg {
-  width: 25px;
-  height: 25px;
-
-  fill: none;
-
-  stroke: #ffffff;
-
-  stroke-width: 1.6;
-
-  stroke-linecap: round;
-
-  stroke-linejoin: round;
-}
-
-/* =========================================================
-   TECHNOLOGY NODES
-========================================================= */
-
-.techNode {
-  position: absolute;
-
-  display: flex;
-  align-items: center;
-
-  gap: 11px;
-
-  min-width: 155px;
-
-  padding: 13px 15px;
-
-  border: 1px solid #e1e7ef;
-
-  border-radius: 15px;
-
-  background: rgba(255, 255, 255, 0.88);
-
-  box-shadow:
-    0 12px 30px rgba(15, 23, 42, 0.07);
-
-  backdrop-filter: blur(12px);
-
-  z-index: 4;
-}
-
-.nodeIcon {
-  flex: 0 0 34px;
-
-  width: 34px;
-  height: 34px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 10px;
-
-  background: #eff6ff;
-}
-
-.nodeIcon svg {
-  width: 17px;
-  height: 17px;
-
-  fill: none;
-
-  stroke: #2563eb;
-
-  stroke-width: 1.5;
-
-  stroke-linecap: round;
-
-  stroke-linejoin: round;
-}
-
-.techNode strong {
+.locationCard {
   display: block;
-
-  margin-bottom: 2px;
-
-  font-size: 12px;
-
-  font-weight: 700;
-
-  color: #1d2939;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
-.techNode span {
+.locationMap {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  background: #eef4f7;
+}
+
+.locationMap iframe {
   display: block;
-
-  font-size: 10px;
-
-  color: #98a2b3;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-.identityNode {
-  left: 34px;
-  top: 145px;
-}
-
-.securityNode {
-  right: 28px;
-  top: 145px;
-}
-
-.cloudNode {
-  left: 34px;
-  bottom: 105px;
-}
-
-.automationNode {
-  right: 28px;
-  bottom: 105px;
-}
-
-.visualFooter {
-  position: absolute;
-
-  left: 26px;
-  right: 26px;
-  bottom: 23px;
-
+.locationDetails {
+  position: relative;
+  min-height: 88px;
   display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 45px 16px 18px;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.96);
+}
 
-  justify-content: space-between;
+.locationDetails > div:last-of-type {
+  min-width: 0;
+}
 
-  padding-top: 17px;
-
-  border-top: 1px solid #e4e7ec;
-
-  font-size: 9px;
-
+.locationDetails span:not(.cardArrow) {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  font-size: 10px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
 
-  letter-spacing: 0.12em;
+.locationDetails strong {
+  display: block;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: normal;
+}
 
-  color: #98a2b3;
+.locationDetails:hover strong {
+  color: var(--color-accent);
 }
 
 /* =========================================================
@@ -1344,8 +1056,7 @@
   }
 
   .contactCards {
-    grid-template-columns:
-      repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .technologyVisual {
@@ -1414,69 +1125,6 @@
     border-radius: 22px;
   }
 
-  .techNode {
-    min-width: 135px;
-
-    padding: 10px;
-  }
-
-  .techNode strong {
-    font-size: 11px;
-  }
-
-  .techNode span {
-    font-size: 9px;
-  }
-
-  .nodeIcon {
-    width: 30px;
-    height: 30px;
-  }
-
-  .identityNode {
-    left: 15px;
-    top: 115px;
-  }
-
-  .securityNode {
-    right: 15px;
-    top: 115px;
-  }
-
-  .cloudNode {
-    left: 15px;
-    bottom: 80px;
-  }
-
-  .automationNode {
-    right: 15px;
-    bottom: 80px;
-  }
-
-  .centralNode {
-    width: 90px;
-    height: 90px;
-  }
-
-  .centralNodeInner {
-    width: 46px;
-    height: 46px;
-  }
-
-  .lineOne,
-  .lineTwo,
-  .lineThree,
-  .lineFour {
-    width: 135px;
-  }
-
-  .visualFooter {
-    left: 15px;
-    right: 15px;
-
-    font-size: 8px;
-  }
-
   .conversationSection {
     padding: 80px 0 90px;
   }
@@ -1523,28 +1171,6 @@
 
   .technologyVisual {
     min-height: 390px;
-  }
-
-  .techNode {
-    min-width: 122px;
-  }
-
-  .techNode strong {
-    font-size: 10px;
-  }
-
-  .techNode span {
-    font-size: 8px;
-  }
-
-  .identityNode,
-  .cloudNode {
-    left: 10px;
-  }
-
-  .securityNode,
-  .automationNode {
-    right: 10px;
   }
 
   .countryDropdown {

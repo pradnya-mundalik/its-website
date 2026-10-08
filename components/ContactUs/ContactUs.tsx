@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import {
   FormEvent,
   useEffect,
@@ -659,186 +661,64 @@ export default function ContactUs() {
               </a>
 
               {/* LOCATION */}
-              <div className={styles.contactCard}>
-                <div
-                  className={styles.contactCardIcon}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" />
-                    <circle
-                      cx="12"
-                      cy="9"
-                      r="2.5"
-                    />
-                  </svg>
+              <div
+                className={`${styles.contactCard} ${styles.locationCard}`}
+              >
+                <div className={styles.locationMap}>
+                  <iframe
+                    src="https://www.google.com/maps?q=San+Antonio+International+Airport,+9800+Airport+Blvd,+San+Antonio,+TX+78216&output=embed"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="San Antonio International Airport map"
+                  />
                 </div>
 
-                <div>
-                  <span>Our office</span>
-                  <strong>
-                    San Antonio, Texas
-                  </strong>
-                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=San+Antonio+International+Airport%2C+9800+Airport+Blvd%2C+San+Antonio%2C+TX+78216"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.locationDetails}
+                  aria-label="Open San Antonio International Airport in Google Maps"
+                >
+                  <div className={styles.contactCardIcon}>
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" />
+                      <circle cx="12" cy="9" r="2.5" />
+                    </svg>
+                  </div>
+
+                  <div>
+                    <span>Our office</span>
+                    <strong>
+                      San Antonio International Airport
+                      <br />
+                      9800 Airport Blvd, San Antonio, TX 78216
+                    </strong>
+                  </div>
+
+                  <span className={styles.cardArrow}>↗</span>
+                </a>
               </div>
             </div>
           </div>
 
-          {/* RIGHT TECHNOLOGY VISUAL */}
-          <div
-            className={styles.technologyVisual}
-            aria-hidden="true"
-          >
-            <div className={styles.visualGlow} />
-
-            <div className={styles.visualGrid} />
-
-            <div className={styles.visualHeader}>
-              <span className={styles.liveDot} />
-              ENTERPRISE IT
-            </div>
-
-            {/* Connection lines */}
-            <div
-              className={`${styles.connectionLine} ${styles.lineOne}`}
+          {/* RIGHT CONTACT IMAGE */}
+          <div className={styles.technologyVisual}>
+            <Image
+              src="/images/contactus/contactus.png"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 55vw"
+              className={styles.contactImage}
             />
-            <div
-              className={`${styles.connectionLine} ${styles.lineTwo}`}
-            />
-            <div
-              className={`${styles.connectionLine} ${styles.lineThree}`}
-            />
-            <div
-              className={`${styles.connectionLine} ${styles.lineFour}`}
-            />
-
-            {/* Central node */}
-            <div className={styles.centralNode}>
-              <div className={styles.centralNodeInner}>
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3v4" />
-                  <path d="M12 17v4" />
-                  <path d="M3 12h4" />
-                  <path d="M17 12h4" />
-                  <rect
-                    x="7"
-                    y="7"
-                    width="10"
-                    height="10"
-                    rx="2"
-                  />
-                </svg>
-              </div>
-            </div>
-
-            {/* Identity */}
-            <div
-              className={`${styles.techNode} ${styles.identityNode}`}
-            >
-              <div
-                className={styles.nodeIcon}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <circle
-                    cx="12"
-                    cy="8"
-                    r="3"
-                  />
-                  <path d="M5 21c.7-4 3-6 7-6s6.3 2 7 6" />
-                </svg>
-              </div>
-
-              <div>
-                <strong>Identity</strong>
-                <span>Access</span>
-              </div>
-            </div>
-
-            {/* Security */}
-            <div
-              className={`${styles.techNode} ${styles.securityNode}`}
-            >
-              <div
-                className={styles.nodeIcon}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3 5 6v5c0 4.5 2.8 8.4 7 10 4.2-1.6 7-5.5 7-10V6l-7-3z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-
-              <div>
-                <strong>Security</strong>
-                <span>Protection</span>
-              </div>
-            </div>
-
-            {/* Cloud */}
-            <div
-              className={`${styles.techNode} ${styles.cloudNode}`}
-            >
-              <div
-                className={styles.nodeIcon}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 11a3.5 3.5 0 0 0 0 7z" />
-                </svg>
-              </div>
-
-              <div>
-                <strong>Cloud</strong>
-                <span>Operations</span>
-              </div>
-            </div>
-
-            {/* Automation */}
-            <div
-              className={`${styles.techNode} ${styles.automationNode}`}
-            >
-              <div
-                className={styles.nodeIcon}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3v5" />
-                  <path d="M12 16v5" />
-                  <path d="M3 12h5" />
-                  <path d="M16 12h5" />
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="4"
-                  />
-                </svg>
-              </div>
-
-              <div>
-                <strong>Automation</strong>
-                <span>Efficiency</span>
-              </div>
-            </div>
-
-            <div className={styles.visualFooter}>
-              <span>CONNECTED</span>
-              <span>SECURE</span>
-              <span>SCALABLE</span>
-            </div>
           </div>
         </div>
       </section>

@@ -6,7 +6,6 @@ import Hero from "@/components/Hero/Hero";
 import PartnerStrip from "@/components/PartnerStrip/PartnerStrip";
 import Solutions from "@/components/Solutions/Solutions";
 import Services from "@/components/Services/Services";
-import WhyUs from "@/components/WhyUs/WhyUs";
 import TechnologyEcosystem from "@/components/TechnologyEcosystem/TechnologyEcosystem";
 import AIAssistant from "@/components/AIAssistant/AIAssistant";
 import Footer from "@/components/Footer/Footer";
@@ -32,8 +31,6 @@ export default function Home() {
       </FadeIn>
 
       <FadeIn>
-        {/* <WhyUs />
-         */}
          <TechnologyEcosystem />
       </FadeIn>
 
