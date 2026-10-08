@@ -4,6 +4,7 @@ interface ButtonProps {
   text: string;
   href?: string;
   onClick?: () => void;
+  className?: string;
 }
 
 export default function Button({ text, href, onClick }: ButtonProps) {
