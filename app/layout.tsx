@@ -1,13 +1,13 @@
 import "./globals.css";
-
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import type { Metadata } from "next";
-
 import { ModalProvider } from "@/context/ModalContext";
 import { NavigationProvider } from "@/context/NavigationContext";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -23,13 +23,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-   <body>
-      <ModalProvider>
-        <NavigationProvider>
-          {children}
-        </NavigationProvider>
-      </ModalProvider>
-</body>
+      <body className={manrope.variable}>
+        <ModalProvider>
+          <NavigationProvider>{children}</NavigationProvider>
+        </ModalProvider>
+      </body>
     </html>
   );
 }

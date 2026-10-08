@@ -1,8 +1,9 @@
 .section {
   width: 100%;
-  padding: 86px 0 78px;
-  background: #f7f9fb;
+  padding: 62px 0 66px;
+  background: #f1f5f8;
   overflow: hidden;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 .container {
@@ -13,14 +14,16 @@
   margin: 0 auto;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
 .header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 40px;
-  margin-bottom: 42px;
+  margin-bottom: 38px;
 }
 
 .headingContent {
@@ -32,10 +35,10 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 15px;
-  color: #2f8fbd;
+  color: var(--color-accent);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -43,39 +46,43 @@
   content: "";
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: #2f8fbd;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px rgba(47, 143, 189, 0.1);
 }
 
 .title {
   margin: 0;
-  color: #123b5d;
-  font-size: clamp(34px, 4vw, 52px);
+  color: var(--color-primary);
+  font-size: clamp(38px, 4.3vw, 55px);
   font-weight: 750;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
 }
 
 .title span {
-  color: #2f8fbd;
+  color: var(--color-accent);
 }
 
 .description {
   max-width: 650px;
   margin: 18px 0 0;
-  color: #687985;
+  color: var(--color-text-muted);
   font-size: 16px;
-  line-height: 1.7;
+  font-weight: 450;
+  line-height: 1.72;
+  letter-spacing: -0.01em;
 }
 
 .headerNote {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-bottom: 5px;
-  color: #465864;
+  padding-bottom: 6px;
+  color: var(--color-text-muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 650;
   white-space: nowrap;
 }
 
@@ -85,7 +92,9 @@
   background: #b9ceda;
 }
 
-/* CARDS */
+/* =========================
+   TECHNOLOGY CARDS
+========================= */
 
 .technologyGrid {
   display: grid;
@@ -106,6 +115,10 @@
     border-color 0.3s ease;
 }
 
+/* =========================
+   CARD COLORS
+========================= */
+
 .microsoft {
   background: #f1f8fc;
   border-color: #dceef7;
@@ -121,10 +134,14 @@
   border-color: #e1e5eb;
 }
 
-.servicedesk {
+.servicenow {
   background: #fff8f0;
   border-color: #f4e3cf;
 }
+
+/* =========================
+   CARD DECORATIVE CIRCLE
+========================= */
 
 .technologyCard::before {
   position: absolute;
@@ -150,9 +167,13 @@
   background: #e8edf4;
 }
 
-.servicedesk::before {
+.servicenow::before {
   background: #ffe8d0;
 }
+
+/* =========================
+   CARD HOVER
+========================= */
 
 .technologyCard:hover {
   transform: translateY(-7px);
@@ -171,7 +192,7 @@
   border-color: #cbd5e1;
 }
 
-.servicedesk:hover {
+.servicenow:hover {
   border-color: #efcfaa;
 }
 
@@ -179,7 +200,9 @@
   transform: scale(1.35);
 }
 
-/* LOGO */
+/* =========================
+   LOGO
+========================= */
 
 .cardTop {
   position: relative;
@@ -222,7 +245,9 @@
   box-shadow: 0 10px 22px rgba(18, 59, 93, 0.1);
 }
 
-/* ARROW */
+/* =========================
+   CARD ARROW
+========================= */
 
 .cardArrow {
   position: relative;
@@ -244,13 +269,15 @@
 }
 
 .technologyCard:hover .cardArrow {
-  border-color: #123b5d;
-  background: #123b5d;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
   color: #ffffff;
   transform: translate(2px, -2px);
 }
 
-/* CONTENT */
+/* =========================
+   CONTENT
+========================= */
 
 .cardContent {
   position: relative;
@@ -263,14 +290,14 @@
   margin-bottom: 9px;
   color: #6f8794;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .cardContent h3 {
   margin: 0;
-  color: #123b5d;
+  color: var(--color-primary);
   font-size: 20px;
   font-weight: 750;
   line-height: 1.2;
@@ -279,12 +306,16 @@
 
 .cardContent p {
   margin: 13px 0 0;
-  color: #687985;
-  font-size: 13px;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+  font-weight: 450;
   line-height: 1.65;
+  letter-spacing: -0.005em;
 }
 
-/* CARD ACCENT */
+/* =========================
+   CARD ACCENT
+========================= */
 
 .cardLine {
   position: absolute;
@@ -309,18 +340,20 @@
   background: #0079c1;
 }
 
-.servicedesk:hover .cardLine {
+.servicenow:hover .cardLine {
   background: #00a05a;
 }
 
-/* CTA */
+/* =========================
+   CTA
+========================= */
 
 .bottom {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 22px;
-  margin-top: 36px;
+  margin-top: 30px;
   text-align: center;
 }
 
@@ -328,42 +361,51 @@
   margin: 0;
   color: #465864;
   font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 11px 19px;
-  border: 1px solid #2f8fbd;
+  padding: 12px 20px;
+  border: 1px solid var(--color-primary);
   border-radius: 999px;
-  background: #2f8fbd;
+  background: var(--color-primary);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(18, 59, 93, 0.14);
   transition:
     background 0.25s ease,
+    border-color 0.25s ease,
     transform 0.25s ease,
-    gap 0.25s ease;
+    gap 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .button span {
-  font-size: 15px;
+  font-size: 16px;
   transition: transform 0.25s ease;
 }
 
 .button:hover {
-  background: #123b5d;
-  border-color: #123b5d;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   transform: translateY(-2px);
   gap: 12px;
+  box-shadow: 0 10px 24px rgba(47, 143, 189, 0.18);
 }
 
 .button:hover span {
   transform: translate(2px, -2px);
 }
 
-/* TABLET */
+/* =========================
+   TABLET
+========================= */
 
 @media (max-width: 1050px) {
   .technologyGrid {
@@ -375,11 +417,13 @@
   }
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 700px) {
   .section {
-    padding: 64px 0 58px;
+    padding: 50px 0 52px;
   }
 
   .container {
@@ -388,7 +432,7 @@
 
   .header {
     display: block;
-    margin-bottom: 32px;
+    margin-bottom: 30px;
   }
 
   .title {
@@ -397,6 +441,7 @@
 
   .description {
     font-size: 14px;
+    line-height: 1.7;
   }
 
   .headerNote {
@@ -424,6 +469,78 @@
   .bottom {
     flex-direction: column;
     gap: 15px;
-    margin-top: 30px;
+    margin-top: 28px;
+  }
+
+  .bottom p {
+    max-width: 360px;
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 450px) {
+  .section {
+    padding: 46px 0 48px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .technologyCard {
+    min-height: 245px;
+    border-radius: 17px;
+    padding: 21px;
+  }
+
+  .logoBox {
+    width: 170px;
+    height: 64px;
+  }
+
+  .cardContent {
+    margin-top: 23px;
+  }
+
+  .cardContent h3 {
+    font-size: 20px;
+  }
+
+  .cardContent p {
+    font-size: 13px;
+  }
+
+  .cardLine {
+    right: 21px;
+    bottom: 20px;
+    left: 21px;
+  }
+
+  .button {
+    padding: 12px 20px;
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .technologyCard,
+  .technologyCard::before,
+  .logoBox,
+  .cardArrow,
+  .button,
+  .button span {
+    transition: none;
   }
 }

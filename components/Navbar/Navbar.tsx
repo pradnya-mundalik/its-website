@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import styles from "./Navbar.module.css";
 import Button from "../ui/Button/Button";
-import { useModal } from "@/context/ModalContext";
 import { useNavigation } from "@/context/NavigationContext";
 
 const eventsUrl = "https://www.manageengine.com/events.html";
@@ -42,6 +42,12 @@ export default function Navbar() {
     setMobileOpen(false);
   };
 
+  const handleTalkToUs = () => {
+    closeMobileMenu();
+    setScrollToConversation(true);
+    router.push("/contact-us");
+  };
+
   return (
     <header className={styles.header}>
       <div className={styles.container}>
@@ -52,8 +58,14 @@ export default function Navbar() {
           onClick={closeMobileMenu}
           aria-label="ITS Home"
         >
-          <span className={styles.logoMark}>I</span>
-          <span className={styles.logoText}>TS</span>
+          <Image
+            src="/logo/CompanyLogo.jpg"
+            alt="ITS"
+            width={120}
+            height={40}
+            priority
+            className={styles.logoImage}
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -93,10 +105,8 @@ export default function Navbar() {
         <div className={styles.desktopCta}>
           <Button
             text="Talk to us"
-            onClick={() => {
-              setScrollToConversation(true);
-              router.push("/contact-us");
-            }}
+            className={styles.navbarCta}
+            onClick={handleTalkToUs}
           />
         </div>
 
@@ -157,11 +167,8 @@ export default function Navbar() {
           <div className={styles.mobileCta}>
             <Button
               text="Talk to us"
-              onClick={() => {
-                closeMobileMenu();
-                setScrollToConversation(true);
-                router.push("/contact-us");
-              }}
+              className={styles.navbarCta}
+              onClick={handleTalkToUs}
             />
           </div>
         </nav>

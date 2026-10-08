@@ -8,7 +8,6 @@ import {
 } from "react";
 import Modal from "@/components/ui/Modal/Modal";
 import BookDemoForm from "@/components/forms/BookDemoForm";
-import QuoteForm from "@/components/QuoteForm/QuoteForm";
 
 type ModalContextType = {
   openBookDemo: () => void;
@@ -43,14 +42,7 @@ export function ModalProvider({
         <BookDemoForm />
       </Modal>
 
-      {/* Quote Modal */}
-      <Modal
-        isOpen={quoteOpen}
-        title="Request Quote"
-        onClose={() => setQuoteOpen(false)}
-      >
-        <QuoteForm />
-      </Modal>
+    
     </ModalContext.Provider>
   );
 }

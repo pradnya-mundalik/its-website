@@ -113,7 +113,7 @@ export default function Solutions() {
 
           <Link href="/solutions" className={styles.viewAll}>
             View all solutions
-            <span>↗</span>
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
@@ -125,11 +125,11 @@ export default function Solutions() {
               className={`${styles.card} ${styles[solution.className]}`}
             >
               <div className={styles.cardTop}>
-                <div className={styles.icon}>
-                  {solution.icon}
-                </div>
+                <div className={styles.icon}>{solution.icon}</div>
 
-                <span className={styles.arrow}>↗</span>
+                <span className={styles.arrow} aria-hidden="true">
+                  ↗
+                </span>
               </div>
 
               <div className={styles.cardContent}>
@@ -139,7 +139,7 @@ export default function Solutions() {
 
               <div className={styles.learnMore}>
                 Explore
-                <span>→</span>
+                <span aria-hidden="true">→</span>
               </div>
             </Link>
           ))}

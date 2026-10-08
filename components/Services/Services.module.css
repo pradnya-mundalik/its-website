@@ -1,8 +1,9 @@
 .section {
   position: relative;
   overflow: hidden;
-  padding: 92px 0 100px;
+  padding: 60px 0 62px;
   background: #ffffff;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 .container {
@@ -22,7 +23,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 50px;
-  margin-bottom: 48px;
+  margin-bottom: 34px;
 }
 
 .headingContent {
@@ -34,7 +35,6 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 15px;
-
   color: var(--color-accent);
   font-size: 11px;
   font-weight: 800;
@@ -52,7 +52,6 @@
 
 .title {
   margin: 0;
-
   color: var(--color-primary);
   font-size: clamp(38px, 4.3vw, 55px);
   font-weight: 750;
@@ -67,22 +66,23 @@
 .description {
   max-width: 670px;
   margin: 19px 0 0;
-
   color: var(--color-text-muted);
   font-size: 16px;
+  font-weight: 450;
   line-height: 1.75;
+  letter-spacing: -0.01em;
 }
 
-/* HEADER HINT */
+/* =========================
+   HEADER HINT
+========================= */
 
 .headerHint {
   display: flex;
   align-items: center;
   gap: 9px;
-
   flex-shrink: 0;
   padding-bottom: 7px;
-
   color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 650;
@@ -91,10 +91,8 @@
 .hintDot {
   width: 7px;
   height: 7px;
-
   border-radius: 50%;
   background: var(--color-accent);
-
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -105,7 +103,6 @@
 .services {
   display: flex;
   gap: 10px;
-
   width: 100%;
   min-height: 420px;
 }
@@ -116,17 +113,12 @@
 
 .service {
   position: relative;
-
   flex: 1;
   min-width: 0;
-
   overflow: hidden;
-
   border: 1px solid rgba(18, 59, 93, 0.08);
   border-radius: 18px;
-
   cursor: pointer;
-
   transition:
     flex 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.4s ease,
@@ -134,39 +126,30 @@
     border-color 0.4s ease;
 }
 
-/*
-  The active panel becomes substantially wider.
-*/
+/* The active panel becomes substantially wider */
 
 .service.active {
   flex: 2.25;
-
   transform: translateY(-5px);
-
   border-color: rgba(47, 143, 189, 0.2);
-
   box-shadow:
     0 20px 42px rgba(18, 59, 93, 0.11),
     0 4px 10px rgba(18, 59, 93, 0.04);
 }
 
-/* Background glow */
+/* =========================
+   BACKGROUND GLOW
+========================= */
 
 .service::before {
   content: "";
-
   position: absolute;
-
   width: 260px;
   height: 260px;
-
   right: -120px;
   bottom: -130px;
-
   border-radius: 50%;
-
   background: rgba(255, 255, 255, 0.48);
-
   transition:
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.4s ease;
@@ -176,23 +159,19 @@
   transform: scale(1.35);
 }
 
-/* Top decorative circle */
+/* =========================
+   TOP DECORATIVE CIRCLE
+========================= */
 
 .service::after {
   content: "";
-
   position: absolute;
-
   width: 100px;
   height: 100px;
-
   top: -45px;
   right: -35px;
-
   border-radius: 50%;
-
   background: rgba(255, 255, 255, 0.4);
-
   transition:
     transform 0.6s ease,
     opacity 0.4s ease;
@@ -210,12 +189,9 @@
 .serviceInner {
   position: relative;
   z-index: 2;
-
   height: 100%;
-
   display: flex;
   flex-direction: column;
-
   padding: 25px;
 }
 
@@ -236,13 +212,10 @@
 .iconBox {
   width: 58px;
   height: 58px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 15px;
-
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.4s ease;
@@ -251,19 +224,16 @@
 .iconBox svg {
   width: 30px;
   height: 30px;
-
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-
   transition: transform 0.45s ease;
 }
 
 .service.active .iconBox {
   transform: scale(1.08);
-
   box-shadow: 0 10px 25px rgba(18, 59, 93, 0.1);
 }
 
@@ -278,22 +248,16 @@
 .arrow {
   width: 35px;
   height: 35px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: 1px solid rgba(18, 59, 93, 0.1);
   border-radius: 50%;
-
   background: rgba(255, 255, 255, 0.55);
-
   color: var(--color-primary);
   font-size: 17px;
-
   opacity: 0;
   transform: translate(-5px, 5px);
-
   transition:
     opacity 0.3s ease,
     transform 0.4s ease,
@@ -312,7 +276,6 @@
 
 .titleArea {
   margin-top: auto;
-
   transition:
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -322,17 +285,13 @@
 }
 
 .titleArea h3 {
+  max-width: 250px;
   margin: 0;
-
   color: var(--color-primary);
-
   font-size: 23px;
   font-weight: 750;
   line-height: 1.16;
-
   letter-spacing: -0.035em;
-
-  max-width: 250px;
 }
 
 /* =========================
@@ -341,14 +300,10 @@
 
 .details {
   max-width: 500px;
-
   margin-top: 15px;
-
   opacity: 0;
   transform: translateY(18px);
-
   pointer-events: none;
-
   transition:
     opacity 0.3s ease,
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -357,18 +312,15 @@
 .service.active .details {
   opacity: 1;
   transform: translateY(0);
-
   pointer-events: auto;
-
   transition-delay: 0.15s;
 }
 
 .details p {
   margin: 0;
-
   color: var(--color-text-secondary);
-
   font-size: 14px;
+  font-weight: 450;
   line-height: 1.68;
 }
 
@@ -380,23 +332,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-
   margin-top: 17px;
 }
 
 .tags span {
   padding: 6px 9px;
-
   border: 1px solid rgba(18, 59, 93, 0.08);
   border-radius: 999px;
-
   background: rgba(255, 255, 255, 0.58);
-
   color: var(--color-primary);
-
   font-size: 10px;
   font-weight: 700;
-
   white-space: nowrap;
 }
 
@@ -408,20 +354,15 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-
   margin-top: 20px;
-
   color: var(--color-primary);
-
   font-size: 12px;
   font-weight: 750;
 }
 
 .learnMore span {
   color: var(--color-accent);
-
   font-size: 17px;
-
   transition: transform 0.25s ease;
 }
 
@@ -519,6 +460,59 @@
 }
 
 /* =========================
+   SERVICES CTA
+========================= */
+
+.servicesCta {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.servicesCtaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 1px solid #123b5d;
+  border-radius: 999px;
+  background: #123b5d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(18, 59, 93, 0.16);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    gap 0.25s ease;
+}
+
+.servicesCtaButton span {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.servicesCtaButton:hover {
+  border-color: #0d2d47;
+  background: #0d2d47;
+  color: #ffffff;
+  transform: translateY(-2px);
+  gap: 15px;
+  box-shadow: 0 10px 24px rgba(18, 59, 93, 0.2);
+}
+
+.servicesCtaButton:hover span {
+  transform: translate(2px, -2px);
+}
+
+.servicesCtaButton:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* =========================
    TABLET
 ========================= */
 
@@ -546,7 +540,7 @@
 
 @media (max-width: 760px) {
   .section {
-    padding: 70px 0;
+    padding: 56px 0;
   }
 
   .container {
@@ -565,7 +559,6 @@
   .services {
     display: grid;
     grid-template-columns: 1fr;
-
     min-height: auto;
     gap: 12px;
   }
@@ -573,9 +566,7 @@
   .service,
   .service.active {
     min-height: 170px;
-
     transform: none;
-
     flex: none;
   }
 
@@ -610,7 +601,7 @@
 
 @media (max-width: 450px) {
   .section {
-    padding: 60px 0;
+    padding: 48px 0;
   }
 
   .title {
@@ -676,66 +667,4 @@
   .service.active {
     transform: none;
   }
-}
-
-.servicesCta {
-  display: flex;
-  justify-content: center;
-  margin-top: 28px;
-}
-
-.servicesCtaButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 22px;
-  border: 1px solid #2f8fbd;
-  border-radius: 999px;
-  background: #2f8fbd;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(47, 143, 189, 0.16);
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    gap 0.25s ease;
-}
-
-.servicesCtaButton span {
-  font-size: 17px;
-  transition: transform 0.25s ease;
-}
-
-.servicesCtaButton:hover {
-  background: #123b5d;
-  border-color: #123b5d;
-  transform: translateY(-2px);
-  gap: 13px;
-  box-shadow: 0 10px 24px rgba(18, 59, 93, 0.18);
-}
-
-.servicesCtaButton:hover span {
-  transform: translate(2px, -2px);
-}
-
-.servicesCtaButton span {
-  font-size: 17px;
-  transition: transform 0.25s ease;
-}
-
-.servicesCtaButton:hover {
-  border-color: #123b5d;
-  background: #123b5d;
-  color: #ffffff;
-  transform: translateY(-2px);
-  gap: 15px;
-}
-
-.servicesCtaButton:hover span {
-  transform: translate(2px, -2px);
 }

@@ -1,0 +1,158 @@
+.page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #123b5d;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 55px 24px 90px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 42px;
+  color: #6b7f8c;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: #2f8fbd;
+}
+
+.header {
+  padding-bottom: 32px;
+  border-bottom: 1px solid #e7edf1;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #2f8fbd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.header h1 {
+  margin: 0;
+  color: #123b5d;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.updated {
+  margin: 12px 0 0;
+  color: #8999a3;
+  font-size: 12px;
+}
+
+.content {
+  padding-top: 38px;
+}
+
+.content p {
+  margin: 0 0 18px;
+  color: #566b78;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.content > p {
+  margin-bottom: 34px;
+}
+
+.content section {
+  padding: 28px 0;
+  border-bottom: 1px solid #edf1f3;
+}
+
+.content section:first-of-type {
+  padding-top: 0;
+}
+
+.content h2 {
+  margin: 0 0 12px;
+  color: #123b5d;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.content ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: #566b78;
+}
+
+.content li {
+  margin-bottom: 7px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.content a {
+  color: #2f8fbd;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.content a:hover {
+  text-decoration: underline;
+}
+
+.notice {
+  margin-top: 32px;
+  padding: 17px 19px;
+  border: 1px solid #e1eaee;
+  border-left: 3px solid #2f8fbd;
+  background: #f8fafb;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #123b5d;
+  font-size: 12px;
+}
+
+.notice p {
+  margin: 0;
+  color: #71818a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 38px 20px 65px;
+  }
+
+  .backLink {
+    margin-bottom: 30px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+
+  .content {
+    padding-top: 30px;
+  }
+
+  .content p {
+    font-size: 14px;
+  }
+
+  .content h2 {
+    font-size: 18px;
+  }
+}

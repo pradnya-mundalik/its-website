@@ -1,63 +1,69 @@
 import Link from "next/link";
 import styles from "./Footer.module.css";
 
-
 export default function Footer() {
   return (
     <footer className={styles.footer}>
+      <div className={styles.accentLine} />
+
       <div className={styles.container}>
-        <div className={styles.brand}>
-          <Link href="/" className={styles.logo} aria-label="ITS home">
-            <span className={styles.logoMark}>I</span>
-            <span>TS</span>
+        {/* Main Footer Row */}
+        <div className={styles.mainRow}>
+          <Link href="/" className={styles.brand} aria-label="ITS home">
+            <span className={styles.logo}>
+              <span className={styles.logoMark}>I</span>
+              <span>TS</span>
+            </span>
+
+            <span className={styles.tagline}>
+              Enterprise IT Solutions
+            </span>
           </Link>
 
-          <p>
-            Enterprise IT solutions designed to help organizations manage,
-            secure, monitor, and optimize their technology environment.
-          </p>
+          <div className={styles.statement}>
+            <span className={styles.statementTitle}>
+              CONNECTED. SECURE. SCALABLE.
+            </span>
+
+            <span className={styles.statementText}>
+              Enterprise technology built for what&apos;s next.
+            </span>
+          </div>
         </div>
 
-        <div className={styles.column}>
-          <h3>Company</h3>
+        {/* Divider */}
+        <div className={styles.divider} />
 
-          <Link href="/about-us">About Us</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/solutions">Products</Link>
-          <Link href="/contact-us">Contact Us</Link>
-        </div>
+        {/* Bottom Footer Row */}
+        <div className={styles.bottomRow}>
+          <span className={styles.copyright}>
+            © 2026 ITS. All Rights Reserved.
+          </span>
 
-        <div className={styles.column}>
-          <h3>Solutions</h3>
+          <nav className={styles.links} aria-label="Footer navigation">
+            <Link href="/privacy-policy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/contact-us">Contact Us</Link>
 
-          <Link href="/solutions">Identity & Access</Link>
-          <Link href="/solutions">Service Management</Link>
-          <Link href="/solutions">Endpoint Management</Link>
-          <Link href="/solutions">IT Operations</Link>
-        </div>
-
-        <div className={styles.column}>
-          <h3>Explore</h3>
-
-          <Link href="/solutions">View All Solutions</Link>
-
-          <a
-            href="https://www.manageengine.com/events.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Upcoming Events ↗
-          </a>
-
-          <Link href="/contact-us">Talk to us ↗</Link>
-        </div>
-      </div>
-
-      <div className={styles.bottom}>
-        <span>© 2026 ITS. All Rights Reserved.</span>
-
-        <div className={styles.legal}>
-          <span>Enterprise IT Management</span>
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ITS on LinkedIn"
+              className={styles.linkedin}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className={styles.linkedinIcon}
+              >
+                <path
+                  d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2.02 2.02 0 1 0 5.25 7.04 2.02 2.02 0 0 0 5.25 3ZM20.44 13.4c0-3.46-1.85-5.07-4.32-5.07-1.99 0-2.88 1.09-3.38 1.85V8.5H9.36V20h3.38v-6.39c0-1.68.32-3.3 2.4-3.3 2.05 0 2.08 1.91 2.08 3.41V20h3.38l-.16-6.6Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

@@ -1,11 +1,11 @@
 .strip {
   width: 100%;
   padding: 62px 0;
-  background: #f6f9fb;
-  border-top: 1px solid #e7eef2;
-  border-bottom: 1px solid #e7eef2;
+  background: #f1f6f8;
+  border-top: 1px solid #e4edf1;
+  border-bottom: 1px solid #e4edf1;
+  font-family: var(--font-manrope), sans-serif;
 }
-
 .container {
   width: min(
     calc(100% - (var(--page-padding-desktop) * 2)),
@@ -48,13 +48,22 @@
 
 .intro h2 {
   margin: 0;
-
   color: var(--color-primary);
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(34px, 3.4vw, 46px);
   font-weight: 750;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.045em;
 }
+
+.content h3 {
+  margin: 2px 0 6px;
+  color: var(--color-primary);
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
 
 /* ITEMS */
 
@@ -141,7 +150,7 @@
   margin: 2px 0 6px;
 
   color: var(--color-primary);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 750;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -149,9 +158,8 @@
 
 .content p {
   margin: 0;
-
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.55;
 }
 
