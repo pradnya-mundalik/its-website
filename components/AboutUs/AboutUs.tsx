@@ -118,7 +118,7 @@ const team = [
     role: "Technology",
     description:
       "Focused on turning technology requirements into solutions that are clear, useful, and manageable.",
-    imimage: "/logo/person.jpg",
+    image: "/logo/person.jpg",
   },
   {
     name: "Mrs P",
@@ -493,10 +493,12 @@ export default function AboutUs() {
                 <p>We work out the next step.</p>
               </div>
 
-               <Button
-            text="Talk to us"
-            onClick={handleTalkToUs}
-          />
+               <div className={styles.ctaButtonWrap}>
+    <Button
+      text="Talk to us"
+      onClick={handleTalkToUs}
+    />
+  </div>
             </div>
           </div>
         </div>
