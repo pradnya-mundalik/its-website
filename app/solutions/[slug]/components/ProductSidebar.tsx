@@ -1,6 +1,6 @@
 import styles from "../SolutionProductsPage.module.css";
 
-import type { Product } from "../data/solutionData";
+import type { Product } from "../../../../data/solutionData";
 
 type ProductSidebarProps = {
   products: Product[];

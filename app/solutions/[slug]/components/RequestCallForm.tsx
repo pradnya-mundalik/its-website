@@ -10,7 +10,7 @@ import {
 
 import styles from "../SolutionProductsPage.module.css";
 
-import type { Product } from "../data/solutionData";
+import type { Product } from "../../../../data/solutionData";
 import { countries } from "../constants/countries";
 
 type RequestStatus =

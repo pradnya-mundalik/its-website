@@ -1,10 +1,11 @@
 import styles from "./PartnerStrip.module.css";
 
+
 const expertiseItems = [
   {
-    title: "Strategic consultation",
+    title: "Discover & Assess",
     description:
-      "Understand your goals and identify the right IT direction.",
+      "Understand your business goals, assess your IT environment, and identify the priorities that matter most.",
     icon: (
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="24" r="15" />
@@ -17,9 +18,9 @@ const expertiseItems = [
     ),
   },
   {
-    title: "Implementation",
+    title: "Plan & Implement",
     description:
-      "Deploy and configure solutions with minimal disruption.",
+      "Build a practical technology roadmap and deploy the right solutions with minimal disruption.",
     icon: (
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <rect x="9" y="10" width="30" height="22" rx="4" />
@@ -31,9 +32,9 @@ const expertiseItems = [
     ),
   },
   {
-    title: "Training & enablement",
+    title: "Enable Your Team",
     description:
-      "Help teams confidently use and manage their technology.",
+      "Share knowledge, provide practical training, and help your team confidently manage its technology.",
     icon: (
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="16" r="6" />
@@ -44,19 +45,19 @@ const expertiseItems = [
     ),
   },
   {
-    title: "Continuous support",
+    title: "Optimize & Improve",
     description:
-      "Keep systems reliable, secure, and optimized over time.",
+      "Review performance, refine workflows, and identify opportunities to improve efficiency as your business evolves.",
     icon: (
       <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M10 25a14 14 0 0 1 28 0" />
-        <path d="M10 25v7a4 4 0 0 0 4 4h3v-11h-7z" />
-        <path d="M38 25v7a4 4 0 0 1-4 4h-3v-11h7z" />
-        <path d="M31 39h-7" />
+        <path d="M8 35l10-11 7 6 15-18" />
+        <path d="M31 12h9v9" />
+        <path d="M8 40h32" />
       </svg>
     ),
   },
 ];
+
 
 export default function PartnerStrip() {
   return (

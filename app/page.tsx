@@ -1,5 +1,3 @@
-"use client";
-
 import ScrollToTop from "@/utils/ScrollToTop";
 import Navbar from "@/components/Navbar/Navbar";
 import Hero from "@/components/Hero/Hero";
@@ -12,31 +10,31 @@ import Footer from "@/components/Footer/Footer";
 import FadeIn from "@/components/FadeIn/FadeIn";
 
 export default function Home() {
-  return (
-    <>
-      <ScrollToTop />
+return (
+<> <ScrollToTop />
 
-      <Navbar />
+  <Navbar />
 
-      <Hero />
+  <Hero />
 
-      <PartnerStrip />
+  <PartnerStrip />
 
-      <FadeIn>
-        <Solutions />
-      </FadeIn>
+  <FadeIn>
+    <Solutions />
+  </FadeIn>
 
-      <FadeIn>
-        <Services />
-      </FadeIn>
+  <FadeIn>
+    <Services />
+  </FadeIn>
 
-      <FadeIn>
-         <TechnologyEcosystem />
-      </FadeIn>
+  <FadeIn>
+    <TechnologyEcosystem />
+  </FadeIn>
 
-      <Footer />
+  <Footer />
 
-      <AIAssistant />
-    </>
-  );
+  <AIAssistant />
+</>
+
+);
 }

@@ -1,4 +1,5 @@
-import Link from "next/link";
+"use client";
+
 import styles from "./TechnologyEcosystem.module.css";
 import { useNavigation } from "@/context/NavigationContext";
 import { useRouter } from "next/navigation";

@@ -24,9 +24,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={manrope.variable}>
-        <ModalProvider>
+        {/* <ModalProvider> */}
           <NavigationProvider>{children}</NavigationProvider>
-        </ModalProvider>
+        {/* </ModalProvider> */}
       </body>
     </html>
   );

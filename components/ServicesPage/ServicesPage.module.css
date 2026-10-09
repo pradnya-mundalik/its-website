@@ -739,6 +739,76 @@
   font-size: 15px;
   line-height: 1.8;
 }
+/* =========================
+   SERVICES FLIP CARD BACK
+========================= */
+
+.serviceBackTitle {
+  display: block;
+  margin: 10px 0 12px;
+  color: #252c31;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.serviceBackContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.serviceBackContent > small {
+  color: var(--blue);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.serviceBackPoints {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+
+.serviceBackPoints > span {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  color: #405965;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.servicePointNumber {
+  display: inline-block;
+  flex-shrink: 0;
+  min-width: 18px;
+  color: var(--blue);
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+
+
+@media (max-width: 700px) {
+  .serviceBackTitle {
+    font-size: 15px;
+    margin: 8px 0 10px;
+  }
+
+  .serviceBackPoints > span {
+    font-size: 10px;
+  }
+}
+
 
 /* =========================
    SERVICE WORKSPACE

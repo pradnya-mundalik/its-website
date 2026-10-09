@@ -1,17 +1,3 @@
-export type Service = {
-  number: string;
-  title: string;
-  description: string;
-  points: string[];
-  keywords: string[];
-};
-
-export type MethodologyStep = {
-  number: string;
-  title: string;
-  description: string;
-};
-
 export type MethodologyDetail = {
   details: string;
   outcome: string;
@@ -23,12 +9,21 @@ export type ApproachStep = {
   description: string;
 };
 
+
+export type Service = {
+  number: string;
+  title: string;
+  description: string;
+  points: string[];
+  keywords: string[];
+};
+
 export const services: Service[] = [
   {
     number: "01",
-    title: "IT Advisory",
+    title: "Strategic Consultation",
     description:
-      "We help you understand your technology environment, identify priorities, and create a practical path forward.",
+      "We assess your IT environment, understand your priorities, and create a practical technology roadmap aligned with your business goals.",
     points: [
       "IT environment assessment",
       "Requirements discovery",
@@ -39,9 +34,9 @@ export const services: Service[] = [
   },
   {
     number: "02",
-    title: "Solution Delivery",
+    title: "Tailored Implementation",
     description:
-      "We turn technology plans into working solutions through structured configuration, deployment, integration, and migration.",
+      "We turn your technology strategy into working solutions through thoughtful configuration, deployment, integration, and migration.",
     points: [
       "Solution configuration",
       "Deployment planning",
@@ -65,76 +60,92 @@ export const services: Service[] = [
   },
   {
     number: "04",
-    title: "Technology Optimization",
+    title: "Solution Optimization",
     description:
-      "We improve existing environments through better configuration, streamlined workflows, stronger visibility, and continuous refinement.",
+      "We continuously improve your technology environment to increase efficiency, automation, visibility, and overall performance.",
     points: [
       "Configuration review",
       "Workflow optimization",
-      "Performance improvements",
-      "Environment health checks",
+      "Automation improvements",
+      "Performance tuning",
     ],
     keywords: ["REVIEW", "REFINE", "IMPROVE"],
   },
   {
     number: "05",
-    title: "Technology Care",
+    title: "Continuous Support",
     description:
-      "We continue supporting your environment with practical assistance, troubleshooting, guidance, and ongoing improvements.",
+      "Our support continues beyond deployment with troubleshooting, practical guidance, and ongoing improvements as your environment evolves.",
     points: [
-      "Technical assistance",
+      "Ongoing technical assistance",
       "Issue resolution",
-      "Ongoing guidance",
+      "Practical guidance",
       "Continuous improvement",
     ],
     keywords: ["SUPPORT", "RESPOND", "EVOLVE"],
   },
 ];
 
+
+export type MethodologyStep = {
+number: string;
+title: string;
+description: string;
+color: "yellow" | "blue";
+};
+
 export const methodology: MethodologyStep[] = [
-  {
-    number: "01",
-    title: "Discovery",
-    description:
-      "Uncover opportunities and challenges for strategic planning.",
-  },
-  {
-    number: "02",
-    title: "Analysis",
-    description:
-      "Thoroughly examine data and market trends for informed decision-making.",
-  },
-  {
-    number: "03",
-    title: "Strategy",
-    description:
-      "Craft tailored strategies aligned with your business objectives.",
-  },
-  {
-    number: "04",
-    title: "Implementation",
-    description:
-      "Execute plans with precision, integrating technology for optimal results.",
-  },
-  {
-    number: "05",
-    title: "Optimization",
-    description:
-      "Continuously refine strategies for ongoing business efficiency and growth.",
-  },
-  {
-    number: "06",
-    title: "Evaluation",
-    description:
-      "Assess performance metrics to ensure goals are being met effectively.",
-  },
-  {
-    number: "07",
-    title: "Advisory",
-    description:
-      "Receive ongoing expert consultation for sustained success.",
-  },
+{
+number: "01",
+title: "Discovery",
+description:
+"We begin by understanding your technology environment, business priorities, challenges, and opportunities.",
+color: "yellow",
+},
+{
+number: "02",
+title: "Assessment",
+description:
+"We examine your existing systems, workflows, infrastructure, and technology requirements to identify areas for improvement.",
+color: "blue",
+},
+{
+number: "03",
+title: "Strategy",
+description:
+"We create a practical technology strategy aligned with your business objectives, priorities, and long-term direction.",
+color: "yellow",
+},
+{
+number: "04",
+title: "Implementation",
+description:
+"We turn the strategy into reality through careful deployment, configuration, integration, and solution delivery.",
+color: "blue",
+},
+{
+number: "05",
+title: "Optimization",
+description:
+"We continuously refine your technology environment to improve efficiency, automation, visibility, and performance.",
+color: "yellow",
+},
+{
+number: "06",
+title: "Evaluation",
+description:
+"We monitor results and evaluate performance to ensure your technology continues to support your business goals.",
+color: "blue",
+},
+{
+number: "07",
+title: "Continuous Support",
+description:
+"We remain alongside your team with ongoing guidance, troubleshooting, improvements, and technology support.",
+color: "yellow",
+},
 ];
+
 
 export const methodologyDetails: Record<
   string,
@@ -142,7 +153,7 @@ export const methodologyDetails: Record<
 > = {
   "01": {
     details:
-      "We begin by understanding your technology environment, business priorities, challenges, and opportunities.",
+      "We assess your IT environment, understand your priorities, and create a practical technology roadmap aligned with your business goals.",
     outcome:
       "A clear view of your current environment and priorities.",
   },

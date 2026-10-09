@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -5,20 +6,11 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react";
-
-import {
-  useParams,
-} from "next/navigation";
-
 import Link from "next/link";
-
 import emailjs from "@emailjs/browser";
-
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
-
 import styles from "./SolutionProductsPage.module.css";
-
 import {
   getCountryCallingCode,
   isValidPhoneNumber,
@@ -26,17 +18,11 @@ import {
   type CountryCode,
 } from "libphonenumber-js";
 
-import {
-  solutionData,
-} from "./data/solutionData";
-
-import {
-  getCountryName,
-} from "./constants/countries";
-
+import { getCountryName } from "./constants/countries";
 import ProductSidebar from "./components/ProductSidebar";
 import ProductDetails from "./components/ProductDetails";
 import RequestCallForm from "./components/RequestCallForm";
+import type { Solution } from "@/data/solutionData";
 
 type RequestStatus =
   | "idle"
@@ -44,39 +30,29 @@ type RequestStatus =
   | "success"
   | "error";
 
-export default function SolutionProductsPage() {
-  const params = useParams();
+type SolutionProductsPageProps = {
+  solution: Solution;
+};
 
-  const slug =
-    typeof params.slug === "string"
-      ? params.slug
-      : Array.isArray(params.slug)
-        ? params.slug[0]
-        : "";
+export default function SolutionProductsPage({
+  solution,
+}: SolutionProductsPageProps) {
+  return (
+    <>
+      <Navbar />
 
-  const solution = solutionData[slug];
-
-  if (!solution) {
-    return (
-      <>
-        <Navbar />
-
+      {!solution ? (
         <main className={styles.notFound}>
           <div>
-            <span
-              className={styles.eyebrow}
-            >
+            <span className={styles.eyebrow}>
               SOLUTION
             </span>
 
-            <h1>
-              Solution not found
-            </h1>
+            <h1>Solution not found</h1>
 
             <p>
-              The solution you are
-              looking for could not be
-              found.
+              The solution you are looking for could not
+              be found.
             </p>
 
             <Link
@@ -87,19 +63,9 @@ export default function SolutionProductsPage() {
             </Link>
           </div>
         </main>
-
-        <Footer />
-      </>
-    );
-  }
-
-  return (
-    <>
-      <Navbar />
-
-      <SolutionProductsContent
-        solution={solution}
-      />
+      ) : (
+        <SolutionProductsContent solution={solution} />
+      )}
 
       <Footer />
     </>
@@ -109,76 +75,35 @@ export default function SolutionProductsPage() {
 function SolutionProductsContent({
   solution,
 }: {
-  solution: (typeof solutionData)[string];
+  solution: Solution;
 }) {
-  const [
-    selectedProductId,
-    setSelectedProductId,
-  ] = useState(
-    solution.products[0]?.id ?? ""
-  );
+  const [selectedProductId, setSelectedProductId] =
+    useState(solution.products[0]?.id ?? "");
 
-  const [
-    showRequestForm,
-    setShowRequestForm,
-  ] = useState(false);
+  const [showRequestForm, setShowRequestForm] =
+    useState(false);
 
-  const [
-    requestStatus,
-    setRequestStatus,
-  ] = useState<RequestStatus>("idle");
+  const [requestStatus, setRequestStatus] =
+    useState<RequestStatus>("idle");
 
-  const [
-    countryCode,
-    setCountryCode,
-  ] = useState<CountryCode>("US");
+  const [countryCode, setCountryCode] =
+    useState<CountryCode>("US");
 
-  const [formValues, setFormValues] =
-    useState({
-      name: "",
-      email: "",
-      phone: "",
-    });
+  const [formValues, setFormValues] = useState({
+    name: "",
+    email: "",
+    phone: "",
+  });
 
-  const [
-    emailError,
-    setEmailError,
-  ] = useState("");
-
-  const [
-    phoneError,
-    setPhoneError,
-  ] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
   const selectedProduct =
     solution.products.find(
-      (product) =>
-        product.id ===
-        selectedProductId
+      (product) => product.id === selectedProductId
     ) ?? solution.products[0];
 
-  if (!selectedProduct) {
-    return (
-      <main className={styles.notFound}>
-        <div>
-          <h1>
-            No products available
-          </h1>
-
-          <Link
-            href="/solutions"
-            className={styles.backButton}
-          >
-            ← Back to Solutions
-          </Link>
-        </div>
-      </main>
-    );
-  }
-
-  const validateEmail = (
-    email: string
-  ) => {
+  const validateEmail = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(
       email.trim()
     );
@@ -193,10 +118,7 @@ function SolutionProductsContent({
     }
 
     try {
-      return isValidPhoneNumber(
-        phone,
-        country
-      );
+      return isValidPhoneNumber(phone, country);
     } catch {
       return false;
     }
@@ -214,29 +136,22 @@ function SolutionProductsContent({
     setCountryCode("US");
   };
 
-  const handleProductChange = (
-    productId: string
-  ) => {
+  const handleProductChange = (productId: string) => {
     setSelectedProductId(productId);
-
     setShowRequestForm(false);
     setRequestStatus("idle");
-
     resetForm();
   };
 
   const handleRequestCall = () => {
     setRequestStatus("idle");
-
     resetForm();
-
     setShowRequestForm(true);
   };
 
   const handleCloseRequest = () => {
     setShowRequestForm(false);
     setRequestStatus("idle");
-
     resetForm();
   };
 
@@ -266,23 +181,17 @@ function SolutionProductsContent({
       return;
     }
 
-    if (!validateEmail(value)) {
-      setEmailError(
-        "Please enter a valid email address."
-      );
-    } else {
-      setEmailError("");
-    }
+    setEmailError(
+      validateEmail(value)
+        ? ""
+        : "Please enter a valid email address."
+    );
   };
 
   const handlePhoneChange = (
     event: ChangeEvent<HTMLInputElement>
   ) => {
-    const value =
-      event.target.value.replace(
-        /\D/g,
-        ""
-      );
+    const value = event.target.value.replace(/\D/g, "");
 
     setFormValues((prev) => ({
       ...prev,
@@ -294,12 +203,7 @@ function SolutionProductsContent({
       return;
     }
 
-    if (
-      !validatePhone(
-        value,
-        countryCode
-      )
-    ) {
+    if (!validatePhone(value, countryCode)) {
       setPhoneError(
         `Please enter a valid ${getCountryName(
           countryCode
@@ -313,8 +217,7 @@ function SolutionProductsContent({
   const handleCountryChange = (
     event: ChangeEvent<HTMLSelectElement>
   ) => {
-    const newCountry =
-      event.target.value as CountryCode;
+    const newCountry = event.target.value as CountryCode;
 
     setCountryCode(newCountry);
 
@@ -327,15 +230,9 @@ function SolutionProductsContent({
   };
 
   const isFormValid =
-    formValues.name.trim().length >
-      0 &&
-    validateEmail(
-      formValues.email
-    ) &&
-    validatePhone(
-      formValues.phone,
-      countryCode
-    );
+    formValues.name.trim().length > 0 &&
+    validateEmail(formValues.email) &&
+    validatePhone(formValues.phone, countryCode);
 
   const handleSubmitRequest = async (
     event: FormEvent<HTMLFormElement>
@@ -349,94 +246,62 @@ function SolutionProductsContent({
 
     setRequestStatus("submitting");
 
-    const name =
-      formValues.name.trim();
-
-    const email =
-      formValues.email.trim();
-
-    const phone =
-      formValues.phone.trim();
+    const name = formValues.name.trim();
+    const email = formValues.email.trim();
+    const phone = formValues.phone.trim();
 
     if (!validateEmail(email)) {
       setEmailError(
         "Please enter a valid email address."
       );
-
       setRequestStatus("error");
       return;
     }
 
-    if (
-      !validatePhone(
-        phone,
-        countryCode
-      )
-    ) {
+    if (!validatePhone(phone, countryCode)) {
       setPhoneError(
         `Please enter a valid ${getCountryName(
           countryCode
         )} phone number.`
       );
-
       setRequestStatus("error");
       return;
     }
 
-    const phoneNumber =
-      parsePhoneNumberFromString(
-        phone,
-        countryCode
-      );
+    const phoneNumber = parsePhoneNumberFromString(
+      phone,
+      countryCode
+    );
 
-    if (
-      !phoneNumber ||
-      !phoneNumber.isValid()
-    ) {
+    if (!phoneNumber || !phoneNumber.isValid()) {
       setPhoneError(
         `Please enter a valid ${getCountryName(
           countryCode
         )} phone number.`
       );
-
       setRequestStatus("error");
       return;
     }
 
     try {
       await emailjs.send(
-        process.env
-          .NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env
           .NEXT_PUBLIC_EMAILJS_REQUESTPRODUCTCALL_TEMPLATE_ID!,
         {
-          request_type:
-            "Request a Call",
-
-          product:
-            selectedProduct.name,
-
+          request_type: "Request a Call",
+          product: selectedProduct?.name,
           name,
-
           email,
-
-          phone:
-            phoneNumber.number,
-
-          country:
-            getCountryName(
-              countryCode
-            ),
-
-          country_code:
-            `+${getCountryCallingCode(
-              countryCode
-            )}`,
+          phone: phoneNumber.number,
+          country: getCountryName(countryCode),
+          country_code: `+${getCountryCallingCode(
+            countryCode
+          )}`,
         },
         {
           publicKey:
-            process.env
-              .NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
+            process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
         }
       );
 
@@ -445,7 +310,6 @@ function SolutionProductsContent({
       setTimeout(() => {
         setShowRequestForm(false);
         setRequestStatus("idle");
-
         resetForm();
       }, 2500);
     } catch (error) {
@@ -458,15 +322,28 @@ function SolutionProductsContent({
     }
   };
 
+  if (!selectedProduct) {
+    return (
+      <main className={styles.notFound}>
+        <div>
+          <h1>No products available</h1>
+
+          <Link
+            href="/solutions"
+            className={styles.backButton}
+          >
+            ← Back to Solutions
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className={styles.page}>
       {/* HEADER */}
       <section className={styles.header}>
-        <div
-          className={
-            styles.headerInner
-          }
-        >
+        <div className={styles.headerInner}>
           <Link
             href="/solutions"
             className={styles.backButton}
@@ -474,97 +351,47 @@ function SolutionProductsContent({
             ← Back to Solutions
           </Link>
 
-          <span
-            className={styles.eyebrow}
-          >
+          <span className={styles.eyebrow}>
             SOLUTIONS
           </span>
 
           <h1>{solution.title}</h1>
 
-          <p>
-            {solution.description}
-          </p>
+          <p>{solution.description}</p>
         </div>
       </section>
 
       {/* PRODUCTS */}
-      <section
-        className={
-          styles.productsSection
-        }
-      >
-        <div
-          className={
-            styles.productsLayout
-          }
-        >
+      <section className={styles.productsSection}>
+        <div className={styles.productsLayout}>
           <ProductSidebar
             products={solution.products}
-            selectedProductId={
-              selectedProduct.id
-            }
-            onProductChange={
-              handleProductChange
-            }
+            selectedProductId={selectedProduct.id}
+            onProductChange={handleProductChange}
           />
 
-          <div
-            className={
-              styles.productDetails
-            }
-          >
+          <div className={styles.productDetails}>
             <ProductDetails
               product={selectedProduct}
-              blurred={
-                showRequestForm
-              }
-              onRequestCall={
-                handleRequestCall
-              }
+              blurred={showRequestForm}
+              onRequestCall={handleRequestCall}
             />
 
             {showRequestForm && (
               <RequestCallForm
-                product={
-                  selectedProduct
-                }
-                status={
-                  requestStatus
-                }
-                countryCode={
-                  countryCode
-                }
-                formValues={
-                  formValues
-                }
-                emailError={
-                  emailError
-                }
-                phoneError={
-                  phoneError
-                }
-                isFormValid={
-                  isFormValid
-                }
-                onClose={
-                  handleCloseRequest
-                }
-                onSubmit={
-                  handleSubmitRequest
-                }
-                onNameChange={
-                  handleNameChange
-                }
-                onEmailChange={
-                  handleEmailChange
-                }
-                onPhoneChange={
-                  handlePhoneChange
-                }
-                onCountryChange={
-                  handleCountryChange
-                }
+                product={selectedProduct}
+                status={requestStatus}
+                countryCode={countryCode}
+                formValues={formValues}
+                emailError={emailError}
+                phoneError={phoneError}
+                isFormValid={isFormValid}
+                onClose={handleCloseRequest}
+                onSubmit={handleSubmitRequest}
+                onNameChange={handleNameChange}
+                onEmailChange={handleEmailChange}
+                onPhoneChange={handlePhoneChange}
+                onCountryChange={handleCountryChange}
               />
             )}
           </div>

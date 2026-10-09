@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useModal } from "@/context/ModalContext";
 import styles from "./ServicesPage.module.css";
+import { usePathname, useRouter } from "next/navigation";
+import { useNavigation } from "@/context/NavigationContext";
+
 
 import {
   services,
@@ -130,7 +132,17 @@ function HeroIllustration() {
 }
 
 export default function ServicesPage() {
-  const { openBookDemo } = useModal();
+  // const { openBookDemo } = useModal();
+  const pathname = usePathname();
+    const router = useRouter();
+  
+    const { setScrollToConversation } = useNavigation();
+  
+    const [mobileOpen, setMobileOpen] = useState(false);
+  
+    const closeMobileMenu = () => {
+      setMobileOpen(false);
+    };
 
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -143,6 +155,12 @@ export default function ServicesPage() {
     setFlippedMethodology((current) =>
       current === index ? null : index
     );
+  };
+
+  const handleTalkToUs = () => {
+    closeMobileMenu();
+    setScrollToConversation(true);
+    router.push("/contact-us");
   };
 
   return (
@@ -172,9 +190,9 @@ export default function ServicesPage() {
             <button
               type="button"
               className={styles.heroButton}
-              onClick={openBookDemo}
+               onClick={handleTalkToUs}
             >
-              Talk to an Expert <span>↗</span>
+              Talk to us <span>↗</span>
             </button>
           </div>
 
@@ -182,264 +200,115 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* SEVEN-STEP METHODOLOGY */}
-      <section className={styles.methodology}>
-        <div className={styles.methodologyShape} />
-
-        <div className={styles.methodologyCard}>
-          <div className={styles.methodologyHeader}>
-            <div>
-              <span className={styles.eyebrow}>
-                OUR PROVEN METHODOLOGY
-              </span>
-
-              <h2>
-                Our Proven Methodology
-                <br />
-                for Success
-              </h2>
-            </div>
-
-            <p>
-              Navigate the path to prosperity with a comprehensive and
-              effective technology consulting process.
-            </p>
-          </div>
-
-          <div className={styles.methodologyGrid}>
-            {methodology.map((step, index) => {
-              const isFlipped = flippedMethodology === index;
-              const details = methodologyDetails[step.number];
-
-              return (
-              <button
-  key={step.number}
-  type="button"
-  className={`${styles.methodologyFlipCard} ${
-    isFlipped ? styles.methodologyFlipCardActive : ""
-  }`}
-  onClick={() => toggleMethodologyCard(index)}
-  aria-pressed={isFlipped}
->
-                  <span className={styles.methodologyCardInner}>
-                    {/* FRONT */}
-                    <span className={styles.methodologyCardFront}>
-                      <span className={styles.methodologyCardTop}>
-                        <span
-                          className={`${styles.stepNumber} ${
-                            index % 2 === 0
-                              ? styles.stepYellow
-                              : styles.stepBlue
-                          }`}
-                        >
-                          {step.number}
-                        </span>
-
-                        <span className={styles.flipHint}>
-                          CLICK ↗
-                        </span>
-                      </span>
-
-                      <span className={styles.methodologyCardContent}>
-                        <strong>{step.title}</strong>
-
-                        <span>{step.description}</span>
-                      </span>
-
-                      <span
-                        className={styles.methodologyCardLine}
-                      />
-
-                      <span
-                        className={styles.methodologyCardFooter}
-                      >
-                        <span>EXPLORE STEP</span>
-                        <span>↗</span>
-                      </span>
-                    </span>
-
-                    {/* BACK */}
-                    <span className={styles.methodologyCardBack}>
-                      <span className={styles.methodologyBackTop}>
-                        <span>{step.number}</span>
-                        <span>METHODOLOGY</span>
-                      </span>
-
-                      <strong>{step.title}</strong>
-
-                      <span
-                        className={styles.methodologyBackDetails}
-                      >
-                        {details.details}
-                      </span>
-
-                      <span
-                        className={styles.methodologyOutcome}
-                      >
-                        <small>OUTCOME</small>
-                        <span>{details.outcome}</span>
-                      </span>
-
-                      <span
-                        className={styles.methodologyBackFooter}
-                      >
-                        CLICK TO FLIP BACK ↗
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* SERVICES */}
-      <section className={styles.services}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <span className={styles.eyebrow}>HOW WE HELP</span>
+      ```
+  {/* SERVICES — SAME DESIGN AS METHODOLOGY */}
+  <section className={styles.methodology}>
+    <div className={styles.methodologyShape} />
 
-              <h2>
-                Expertise that moves
-                <br />
-                <span>with your business.</span>
-              </h2>
-            </div>
+    <div className={styles.methodologyCard}>
+      <div className={styles.methodologyHeader}>
+        <div>
+          <span className={styles.eyebrow}>
+            HOW WE HELP
+          </span>
 
-            <p>
-              Whether you are planning a new initiative or improving an
-              existing environment, our services cover the complete journey.
-            </p>
-          </div>
+          <h2>
+            Our Technology Services
+            <br />
+            for Your Business
+          </h2>
+        </div>
 
-          <div className={styles.serviceWorkspace}>
-            <div className={styles.serviceNavigation}>
-              <div className={styles.navigationLabel}>
-                <span>SERVICES</span>
-                <span>05</span>
-              </div>
+        <p>
+          From IT advisory and solution delivery to team enablement
+          and ongoing technology care, we help you get more from
+          your technology.
+        </p>
+      </div>
 
-              {services.map((service, index) => {
-                const active = index === activeIndex;
+      <div className={styles.methodologyGrid}>
+        {services.map((service, index) => {
+          const isFlipped = flippedMethodology === index;
 
-                return (
-                  <button
-                    key={service.number}
-                    type="button"
-                    className={
-                      active
-                        ? `${styles.serviceNavItem} ${styles.serviceNavActive}`
-                        : styles.serviceNavItem
-                    }
-                    onClick={() => setActiveIndex(index)}
-                    aria-pressed={active}
-                  >
-                    <span className={styles.navNumber}>
+          return (
+            <button
+              key={service.number}
+              type="button"
+              className={`${styles.methodologyFlipCard} ${
+                isFlipped
+                  ? styles.methodologyFlipCardActive
+                  : ""
+              }`}
+              onClick={() => toggleMethodologyCard(index)}
+              aria-pressed={isFlipped}
+            >
+              <span className={styles.methodologyCardInner}>
+                {/* FRONT */}
+                <span className={styles.methodologyCardFront}>
+                  <span className={styles.methodologyCardTop}>
+                    <span
+                      className={`${styles.stepNumber} ${
+                        index % 2 === 0
+                          ? styles.stepYellow
+                          : styles.stepBlue
+                      }`}
+                    >
                       {service.number}
                     </span>
 
-                    <span className={styles.navTitle}>
-                      {service.title}
+                    <span className={styles.flipHint}>
+                      CLICK ↗
                     </span>
+                  </span>
 
-                    <span className={styles.navArrow}>↗</span>
-                  </button>
-                );
-              })}
-            </div>
+                  <span className={styles.methodologyCardContent}>
+                    <strong>{service.title}</strong>
 
-            <div className={styles.serviceVisual}>
-              <div className={styles.visualGrid} />
+                    <span>{service.description}</span>
+                  </span>
 
-              <div className={styles.visualTop}>
-                <span>ITS / {activeService.number}</span>
-                <span>{activeService.title}</span>
-              </div>
+                  <span className={styles.methodologyCardLine} />
 
-              <div className={styles.editorialVisual}>
-                <div className={styles.editorialNumber}>
-                  {activeService.number}
-                </div>
+                 
+                </span>
 
-                <div className={styles.editorialWord}>
-                  <span>{activeService.keywords[0]}</span>
-                  <span>{activeService.keywords[1]}</span>
-                </div>
+{/* BACK */}
+<span className={styles.methodologyCardBack}>
+  <span className={styles.methodologyBackTop}>
+    <span>{service.number}</span>
+    <span>We Provide</span>
+  </span>
 
-                <div className={styles.signalGroup}>
-                  <span
-                    className={`${styles.signal} ${styles.signalOne}`}
-                  />
-                  <span
-                    className={`${styles.signal} ${styles.signalTwo}`}
-                  />
-                  <span
-                    className={`${styles.signal} ${styles.signalThree}`}
-                  />
-                  <span
-                    className={`${styles.signal} ${styles.signalFour}`}
-                  />
-                  <span
-                    className={`${styles.signal} ${styles.signalFive}`}
-                  />
-                </div>
+  <strong className={styles.serviceBackTitle}>
+    {service.title}
+  </strong>
 
-                <div
-                  className={`${styles.flowLine} ${styles.flowLineOne}`}
-                />
+  <span className={styles.serviceBackContent}>
+    
+    <span className={styles.serviceBackPoints}>
+      {service.points.map((point, pointIndex) => (
+        <span key={point}>
+          <span className={styles.servicePointNumber}>
+            {String(pointIndex + 1).padStart(2, "0")}
+          </span>
+          <span>{point}</span>
+        </span>
+      ))}
+    </span>
+  </span>
+</span>
 
-                <div
-                  className={`${styles.flowLine} ${styles.flowLineTwo}`}
-                />
 
-                <div
-                  className={`${styles.flowLine} ${styles.flowLineThree}`}
-                />
-
-                <div
-                  className={`${styles.visualDot} ${styles.dotOne}`}
-                />
-
-                <div
-                  className={`${styles.visualDot} ${styles.dotTwo}`}
-                />
-
-                <div className={styles.editorialLabel}>
-                  <span>ITS</span>
-                  <span>TECHNOLOGY / SERVICES</span>
-                </div>
-              </div>
-
-              <div className={styles.visualBottom}>
-                {activeService.keywords.map((keyword) => (
-                  <span key={keyword}>{keyword}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.serviceDetails}>
-              <span className={styles.detailNumber}>
-                {activeService.number} / 05
               </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
 
-              <h3>{activeService.title}</h3>
 
-              <p>{activeService.description}</p>
-
-              <ul>
-                {activeService.points.map((point) => (
-                  <li key={point}>
-                    <span>+</span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* APPROACH */}
       <section className={styles.approach}>
@@ -501,9 +370,9 @@ export default function ServicesPage() {
           <button
             type="button"
             className={styles.ctaButton}
-            onClick={openBookDemo}
+            onClick={handleTalkToUs}
           >
-            Talk to an Expert <span>↗</span>
+            Talk to us <span>↗</span>
           </button>
         </div>
       </section>
