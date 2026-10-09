@@ -1,42 +1,45 @@
 "use client";
 
 import {
-  createContext,
-  useContext,
-  useState,
+createContext,
+useContext,
+useMemo,
+useState,
 } from "react";
 
 type NavigationContextType = {
-  scrollToConversation: boolean;
-  setScrollToConversation: (value: boolean) => void;
+scrollToConversation: boolean;
+setScrollToConversation: (value: boolean) => void;
 };
 
-const NavigationContext =
-  createContext<NavigationContextType>({
-    scrollToConversation: false,
-    setScrollToConversation: () => {},
-  });
+const NavigationContext = createContext<NavigationContextType>({
+scrollToConversation: false,
+setScrollToConversation: () => {},
+});
 
 export function NavigationProvider({
-  children,
+children,
 }: {
-  children: React.ReactNode;
+children: React.ReactNode;
 }) {
-  const [scrollToConversation, setScrollToConversation] =
-    useState(false);
+const [scrollToConversation, setScrollToConversation] =
+useState(false);
 
-  return (
-    <NavigationContext.Provider
-      value={{
-        scrollToConversation,
-        setScrollToConversation,
-      }}
-    >
-      {children}
-    </NavigationContext.Provider>
-  );
+const value = useMemo(
+() => ({
+scrollToConversation,
+setScrollToConversation,
+}),
+[scrollToConversation]
+);
+
+return (
+<NavigationContext.Provider value={value}>
+{children}
+</NavigationContext.Provider>
+);
 }
 
 export function useNavigation() {
-  return useContext(NavigationContext);
+return useContext(NavigationContext);
 }

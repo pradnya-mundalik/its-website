@@ -30,10 +30,13 @@ const navigation = [
   },
 ];
 
+function isActiveRoute(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-
   const { setScrollToConversation } = useNavigation();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -69,21 +72,16 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav
-          className={styles.navlinks}
-          aria-label="Main navigation"
-        >
+        <nav className={styles.navlinks} aria-label="Main navigation">
           {navigation.map((item) => {
-            const isActive =
-              pathname === item.href ||
-              pathname.startsWith(`${item.href}/`);
+            const active = isActiveRoute(pathname, item.href);
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={isActive ? styles.active : ""}
-                aria-current={isActive ? "page" : undefined}
+                className={active ? styles.active : ""}
+                aria-current={active ? "page" : undefined}
               >
                 {item.label}
               </Link>
@@ -115,10 +113,9 @@ export default function Navbar() {
           type="button"
           className={styles.menuButton}
           onClick={() => setMobileOpen((open) => !open)}
-          aria-label={
-            mobileOpen ? "Close menu" : "Open menu"
-          }
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
         >
           <span />
           <span />
@@ -128,26 +125,21 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       <div
+        id="mobile-navigation"
         className={`${styles.mobileMenu} ${
           mobileOpen ? styles.mobileMenuOpen : ""
         }`}
       >
         <nav aria-label="Mobile navigation">
           {navigation.map((item) => {
-            const isActive =
-              pathname === item.href ||
-              pathname.startsWith(`${item.href}/`);
+            const active = isActiveRoute(pathname, item.href);
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={
-                  isActive ? styles.mobileActive : ""
-                }
-                aria-current={
-                  isActive ? "page" : undefined
-                }
+                className={active ? styles.mobileActive : ""}
+                aria-current={active ? "page" : undefined}
                 onClick={closeMobileMenu}
               >
                 {item.label}

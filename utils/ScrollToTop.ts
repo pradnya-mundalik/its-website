@@ -3,10 +3,17 @@
 import { useEffect } from "react";
 
 export default function ScrollToTop() {
-  useEffect(() => {
-    window.history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
-  }, []);
+useEffect(() => {
+const previousRestoration = window.history.scrollRestoration;
 
-  return null;
+window.history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
+return () => {
+  window.history.scrollRestoration = previousRestoration;
+};
+
+}, []);
+
+return null;
 }

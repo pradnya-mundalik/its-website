@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function FadeIn({
   children,
@@ -9,13 +9,15 @@ export default function FadeIn({
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const [visible, setVisible] = useState(false);
-
   useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          element.classList.add("show");
+          observer.unobserve(element);
         }
       },
       {
@@ -23,17 +25,15 @@ export default function FadeIn({
       }
     );
 
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(element);
 
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div
-      ref={ref}
-      className={`fadeUp ${visible ? "show" : ""}`}
-    >
+    <div ref={ref} className="fadeUp">
       {children}
     </div>
   );
 }
+
