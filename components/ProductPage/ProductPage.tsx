@@ -9,7 +9,6 @@ import {
   Usb,
   BarChart3,
 } from "lucide-react";
-import { useModal } from "@/context/ModalContext";
 
 import styles from "./ProductPage.module.css";
 import { Product } from "@/data/products";
@@ -21,7 +20,6 @@ type Props = {
 };
 
 export default function ProductPage({ product }: Props) {
-  const { openBookDemo, openQuote } = useModal();
   const featureIcons = [
   ShieldCheck,
   Package,
@@ -53,18 +51,7 @@ export default function ProductPage({ product }: Props) {
 
             <p>{product.description}</p>
 
-            <div className={styles.buttons}>
-              <button onClick={openBookDemo}>
-                Book Demo
-              </button>
-
-              <button
-                className={styles.secondary}
-                onClick={openQuote}
-              >
-                Request Quote
-              </button>
-            </div>
+           
           </div>
 
           <div className={styles.right}>
