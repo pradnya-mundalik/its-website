@@ -1,145 +1,15 @@
 "use client";
 
-
+import { useState } from "react";
 import { useModal } from "@/context/ModalContext";
 import styles from "./ServicesPage.module.css";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 
-import { useNavigation } from "@/context/NavigationContext";
-import Button from "../ui/Button/Button";
-
-
-
-
-type MethodologyStep = {
-  number: string;
-  title: string;
-  description: string;
-  details: string;
-  points: string[];
-};
-
-const methodology: MethodologyStep[] = [
-  {
-    number: "01",
-    title: "Discovery",
-    description:
-      "Uncover opportunities and challenges for strategic planning.",
-    details:
-      "We begin by understanding your technology environment, business priorities, challenges, and future goals.",
-    points: [
-      "IT environment assessment",
-      "Requirements discovery",
-      "Business priority alignment",
-    ],
-  },
-  {
-    number: "02",
-    title: "Analysis",
-    description:
-      "Thoroughly examine data and market trends for informed decision-making.",
-    details:
-      "We examine your existing systems, processes, requirements, and technology landscape to identify gaps and opportunities.",
-    points: [
-      "Technology assessment",
-      "Gap identification",
-      "Requirements analysis",
-    ],
-  },
-  {
-    number: "03",
-    title: "Strategy",
-    description:
-      "Craft tailored strategies aligned with your business objectives.",
-    details:
-      "We turn our findings into a practical technology strategy aligned with your business objectives and long-term direction.",
-    points: [
-      "Solution recommendations",
-      "Technology roadmap",
-      "Strategic planning",
-    ],
-  },
-  {
-    number: "04",
-    title: "Implementation",
-    description:
-      "Execute plans with precision, integrating technology for optimal results.",
-    details:
-      "We turn strategy into action through structured configuration, deployment, integration, and migration.",
-    points: [
-      "Solution configuration",
-      "Deployment planning",
-      "System integration",
-    ],
-  },
-  {
-    number: "05",
-    title: "Optimization",
-    description:
-      "Continuously refine strategies for ongoing business efficiency and growth.",
-    details:
-      "We improve existing environments through better configuration, streamlined workflows, stronger visibility, and continuous refinement.",
-    points: [
-      "Configuration review",
-      "Workflow optimization",
-      "Performance improvements",
-    ],
-  },
-  {
-    number: "06",
-    title: "Evaluation",
-    description:
-      "Assess performance metrics to ensure goals are being met effectively.",
-    details:
-      "We review performance, adoption, and operational outcomes to understand what is working and where additional improvements can create value.",
-    points: [
-      "Performance assessment",
-      "Environment health checks",
-      "Continuous improvement",
-    ],
-  },
-  {
-    number: "07",
-    title: "Advisory",
-    description:
-      "Receive ongoing expert consultation for sustained success.",
-    details:
-      "We remain available to provide practical guidance, answer questions, support decisions, and help you plan what comes next.",
-    points: [
-      "Technical assistance",
-      "Best-practice guidance",
-      "Ongoing technology advisory",
-    ],
-  },
-];
-
-const approachSteps = [
-  {
-    number: "01",
-    title: "Understand",
-    description:
-      "We learn your environment, requirements, and business priorities.",
-  },
-  {
-    number: "02",
-    title: "Plan",
-    description:
-      "We define a practical solution and a clear path to delivery.",
-  },
-  {
-    number: "03",
-    title: "Deliver",
-    description:
-      "We implement the solution with structure, visibility, and care.",
-  },
-  {
-    number: "04",
-    title: "Support",
-    description:
-      "We remain available as your environment and requirements evolve.",
-  },
-];
+import {
+  services,
+  methodology,
+  methodologyDetails,
+  approachSteps,
+} from "./constants";
 
 function HeroIllustration() {
   return (
@@ -167,7 +37,14 @@ function HeroIllustration() {
 
       <div className={`${styles.floatIcon} ${styles.gearIcon}`}>
         <svg viewBox="0 0 48 48" fill="none">
-          <rect x="3" y="3" width="42" height="42" rx="10" fill="#4CA7D1" />
+          <rect
+            x="3"
+            y="3"
+            width="42"
+            height="42"
+            rx="10"
+            fill="#4CA7D1"
+          />
           <path
             d="m24 12 3 2 4-.5 2 3.5-1.5 3.5 1.5 3.5-2 3.5-4-.5-3 2-3-2-4 .5-2-3.5 1.5-3.5-1.5-3.5 2-3.5 4 .5 3-2Z"
             stroke="white"
@@ -186,7 +63,14 @@ function HeroIllustration() {
 
       <div className={`${styles.floatIcon} ${styles.peopleIcon}`}>
         <svg viewBox="0 0 48 48" fill="none">
-          <rect x="2" y="2" width="44" height="44" rx="10" fill="#fff" />
+          <rect
+            x="2"
+            y="2"
+            width="44"
+            height="44"
+            rx="10"
+            fill="#fff"
+          />
           <circle cx="19" cy="17" r="5" fill="#69B0D3" />
           <circle cx="31" cy="19" r="4" fill="#318FBD" />
           <path
@@ -246,25 +130,19 @@ function HeroIllustration() {
 }
 
 export default function ServicesPage() {
+  const { openBookDemo } = useModal();
 
-  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const handleFlip = (index: number) => {
-    setFlippedIndex((current) => (current === index ? null : index));
-  };
-   const router = useRouter();
-  
-    const { setScrollToConversation } = useNavigation();
-  
-    const [mobileOpen, setMobileOpen] = useState(false);
-  
-    const closeMobileMenu = () => {
-      setMobileOpen(false);
-    };
-   const handleTalkToUs = () => {
-    closeMobileMenu();
-    setScrollToConversation(true);
-    router.push("/contact-us");
+  const [flippedMethodology, setFlippedMethodology] =
+    useState<number | null>(null);
+
+  const activeService = services[activeIndex];
+
+  const toggleMethodologyCard = (index: number) => {
+    setFlippedMethodology((current) =>
+      current === index ? null : index
+    );
   };
 
   return (
@@ -291,17 +169,20 @@ export default function ServicesPage() {
               help organizations get more from their technology.
             </p>
 
-             <Button
-                 text="Talk to us"
-                 onClick={handleTalkToUs}
-               />
+            <button
+              type="button"
+              className={styles.heroButton}
+              onClick={openBookDemo}
+            >
+              Talk to an Expert <span>↗</span>
+            </button>
           </div>
 
           <HeroIllustration />
         </div>
       </section>
 
-      {/* OUR PROVEN METHODOLOGY */}
+      {/* SEVEN-STEP METHODOLOGY */}
       <section className={styles.methodology}>
         <div className={styles.methodologyShape} />
 
@@ -327,18 +208,19 @@ export default function ServicesPage() {
 
           <div className={styles.methodologyGrid}>
             {methodology.map((step, index) => {
-              const isFlipped = flippedIndex === index;
+              const isFlipped = flippedMethodology === index;
+              const details = methodologyDetails[step.number];
 
               return (
-                <button
-                  key={step.number}
-                  type="button"
-                  className={`${styles.methodologyFlipCard} ${
-                    isFlipped ? styles.methodologyFlipCardActive : ""
-                  }`}
-                  onClick={() => handleFlip(index)}
-                  aria-pressed={isFlipped}
-                >
+              <button
+  key={step.number}
+  type="button"
+  className={`${styles.methodologyFlipCard} ${
+    isFlipped ? styles.methodologyFlipCardActive : ""
+  }`}
+  onClick={() => toggleMethodologyCard(index)}
+  aria-pressed={isFlipped}
+>
                   <span className={styles.methodologyCardInner}>
                     {/* FRONT */}
                     <span className={styles.methodologyCardFront}>
@@ -364,10 +246,14 @@ export default function ServicesPage() {
                         <span>{step.description}</span>
                       </span>
 
-                      <span className={styles.methodologyCardLine} />
+                      <span
+                        className={styles.methodologyCardLine}
+                      />
 
-                      <span className={styles.methodologyCardFooter}>
-                        <span>HOW WE HELP</span>
+                      <span
+                        className={styles.methodologyCardFooter}
+                      >
+                        <span>EXPLORE STEP</span>
                         <span>↗</span>
                       </span>
                     </span>
@@ -376,24 +262,27 @@ export default function ServicesPage() {
                     <span className={styles.methodologyCardBack}>
                       <span className={styles.methodologyBackTop}>
                         <span>{step.number}</span>
-                        <span>HOW WE HELP</span>
+                        <span>METHODOLOGY</span>
                       </span>
 
                       <strong>{step.title}</strong>
 
-                      <span className={styles.methodologyBackDetails}>
-                        {step.details}
+                      <span
+                        className={styles.methodologyBackDetails}
+                      >
+                        {details.details}
                       </span>
 
-                      <span className={styles.methodologyOutcome}>
-                        <small>OUR SUPPORT</small>
-
-                        {step.points.map((point) => (
-                          <span key={point}>+ {point}</span>
-                        ))}
+                      <span
+                        className={styles.methodologyOutcome}
+                      >
+                        <small>OUTCOME</small>
+                        <span>{details.outcome}</span>
                       </span>
 
-                      <span className={styles.methodologyBackFooter}>
+                      <span
+                        className={styles.methodologyBackFooter}
+                      >
                         CLICK TO FLIP BACK ↗
                       </span>
                     </span>
@@ -401,6 +290,153 @@ export default function ServicesPage() {
                 </button>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className={styles.services}>
+        <div className={styles.container}>
+          <div className={styles.sectionHeader}>
+            <div>
+              <span className={styles.eyebrow}>HOW WE HELP</span>
+
+              <h2>
+                Expertise that moves
+                <br />
+                <span>with your business.</span>
+              </h2>
+            </div>
+
+            <p>
+              Whether you are planning a new initiative or improving an
+              existing environment, our services cover the complete journey.
+            </p>
+          </div>
+
+          <div className={styles.serviceWorkspace}>
+            <div className={styles.serviceNavigation}>
+              <div className={styles.navigationLabel}>
+                <span>SERVICES</span>
+                <span>05</span>
+              </div>
+
+              {services.map((service, index) => {
+                const active = index === activeIndex;
+
+                return (
+                  <button
+                    key={service.number}
+                    type="button"
+                    className={
+                      active
+                        ? `${styles.serviceNavItem} ${styles.serviceNavActive}`
+                        : styles.serviceNavItem
+                    }
+                    onClick={() => setActiveIndex(index)}
+                    aria-pressed={active}
+                  >
+                    <span className={styles.navNumber}>
+                      {service.number}
+                    </span>
+
+                    <span className={styles.navTitle}>
+                      {service.title}
+                    </span>
+
+                    <span className={styles.navArrow}>↗</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className={styles.serviceVisual}>
+              <div className={styles.visualGrid} />
+
+              <div className={styles.visualTop}>
+                <span>ITS / {activeService.number}</span>
+                <span>{activeService.title}</span>
+              </div>
+
+              <div className={styles.editorialVisual}>
+                <div className={styles.editorialNumber}>
+                  {activeService.number}
+                </div>
+
+                <div className={styles.editorialWord}>
+                  <span>{activeService.keywords[0]}</span>
+                  <span>{activeService.keywords[1]}</span>
+                </div>
+
+                <div className={styles.signalGroup}>
+                  <span
+                    className={`${styles.signal} ${styles.signalOne}`}
+                  />
+                  <span
+                    className={`${styles.signal} ${styles.signalTwo}`}
+                  />
+                  <span
+                    className={`${styles.signal} ${styles.signalThree}`}
+                  />
+                  <span
+                    className={`${styles.signal} ${styles.signalFour}`}
+                  />
+                  <span
+                    className={`${styles.signal} ${styles.signalFive}`}
+                  />
+                </div>
+
+                <div
+                  className={`${styles.flowLine} ${styles.flowLineOne}`}
+                />
+
+                <div
+                  className={`${styles.flowLine} ${styles.flowLineTwo}`}
+                />
+
+                <div
+                  className={`${styles.flowLine} ${styles.flowLineThree}`}
+                />
+
+                <div
+                  className={`${styles.visualDot} ${styles.dotOne}`}
+                />
+
+                <div
+                  className={`${styles.visualDot} ${styles.dotTwo}`}
+                />
+
+                <div className={styles.editorialLabel}>
+                  <span>ITS</span>
+                  <span>TECHNOLOGY / SERVICES</span>
+                </div>
+              </div>
+
+              <div className={styles.visualBottom}>
+                {activeService.keywords.map((keyword) => (
+                  <span key={keyword}>{keyword}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.serviceDetails}>
+              <span className={styles.detailNumber}>
+                {activeService.number} / 05
+              </span>
+
+              <h3>{activeService.title}</h3>
+
+              <p>{activeService.description}</p>
+
+              <ul>
+                {activeService.points.map((point) => (
+                  <li key={point}>
+                    <span>+</span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -426,7 +462,10 @@ export default function ServicesPage() {
 
             <div className={styles.approachGrid}>
               {approachSteps.map((step) => (
-                <article className={styles.approachItem} key={step.number}>
+                <article
+                  className={styles.approachItem}
+                  key={step.number}
+                >
                   <span className={styles.approachNumber}>
                     {step.number}
                   </span>
@@ -441,13 +480,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* CTA — LIGHT BLUE TO CONTRAST WITH THE NAVY FOOTER */}
+      {/* CTA */}
       <section className={styles.cta}>
         <div className={styles.ctaPattern} />
 
         <div className={styles.ctaContainer}>
           <div className={styles.ctaHeading}>
-            <span className={styles.ctaEyebrow}>LET&apos;S TALK</span>
+            <span className={styles.ctaEyebrow}>
+              LET&apos;S TALK
+            </span>
 
             <h2>Have a technology challenge?</h2>
           </div>
@@ -457,10 +498,13 @@ export default function ServicesPage() {
             way forward.
           </p>
 
-          <Button
-                 text="Talk to us"
-                 onClick={handleTalkToUs}
-               />
+          <button
+            type="button"
+            className={styles.ctaButton}
+            onClick={openBookDemo}
+          >
+            Talk to an Expert <span>↗</span>
+          </button>
         </div>
       </section>
     </main>
