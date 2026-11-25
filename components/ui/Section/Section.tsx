@@ -1,10 +1,12 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { motion } from "framer-motion";
 import styles from "./Section.module.css";
 
 type Props = {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   id?: string;
 };

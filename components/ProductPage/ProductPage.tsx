@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import {
   ShieldCheck,
@@ -8,12 +6,12 @@ import {
   MonitorSmartphone,
   Usb,
   BarChart3,
+  ArrowLeft
 } from "lucide-react";
 
 import styles from "./ProductPage.module.css";
-import { Product } from "@/data/products";
+import type { Product } from "@/data/products";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 type Props = {
   product: Product;

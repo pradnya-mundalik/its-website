@@ -1,7 +1,9 @@
+
 import "./globals.css";
 import { Manrope } from "next/font/google";
 import type { Metadata } from "next";
-import { ModalProvider } from "@/context/ModalContext";
+import type { ReactNode } from "react";
+
 import { NavigationProvider } from "@/context/NavigationContext";
 
 const manrope = Manrope({
@@ -11,22 +13,39 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "ITS | Enterprise IT Management",
+  title: {
+    default: "ITS | Enterprise IT Management Solutions",
+    template: "%s | ITS",
+  },
   description:
-    "Enterprise IT management solutions, implementation and support for modern organizations.",
+    "ITS delivers enterprise IT management solutions, implementation and support to help organizations simplify IT operations, strengthen security and improve performance.",
+  openGraph: {
+    title: "ITS | Enterprise IT Management Solutions",
+    description:
+      "Enterprise IT management solutions, implementation and support for modern organizations.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ITS | Enterprise IT Management Solutions",
+    description:
+      "Enterprise IT management solutions, implementation and support for modern organizations.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en">
       <body className={manrope.variable}>
-        {/* <ModalProvider> */}
-          <NavigationProvider>{children}</NavigationProvider>
-        {/* </ModalProvider> */}
+        <NavigationProvider>{children}</NavigationProvider>
       </body>
     </html>
   );

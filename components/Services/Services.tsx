@@ -106,6 +106,11 @@ export default function Services() {
         <div
           className={styles.services}
           onMouseLeave={() => setActiveService("consultation")}
+          onBlur={(event) => {
+  if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+    setActiveService("consultation");
+  }
+}}
         >
           {services.map((service) => {
             const isActive = activeService === service.id;

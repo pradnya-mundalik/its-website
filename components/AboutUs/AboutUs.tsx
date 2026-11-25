@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import styles from "./AboutUs.module.css";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import Image from "next/image";
 
 import { useNavigation } from "@/context/NavigationContext";
 
@@ -134,13 +133,7 @@ export default function AboutUs() {
   
     const { setScrollToConversation } = useNavigation();
   
-    const [mobileOpen, setMobileOpen] = useState(false);
-  
-    const closeMobileMenu = () => {
-      setMobileOpen(false);
-    };
    const handleTalkToUs = () => {
-    closeMobileMenu();
     setScrollToConversation(true);
     router.push("/contact-us");
   };
@@ -395,16 +388,18 @@ export default function AboutUs() {
             {team.map((person) => (
               <article className={styles.teamCard} key={person.name}>
                 <div className={styles.teamPhoto}>
-                  {person.image ? (
-                    <img
-                      src={person.image}
-                      alt={`${person.name}, ${person.role}`}
-                    />
-                  ) : (
-                    <div className={styles.photoPlaceholder}>
-                      <span>{person.name}</span>
-                    </div>
-                  )}
+              {person.image ? (
+  <Image
+    src={person.image}
+    alt={`${person.name}, ${person.role}`}
+    width={500}
+    height={500}
+  />
+) : (
+  <div className={styles.photoPlaceholder}>
+    <span>{person.name}</span>
+  </div>
+)}
                 </div>
 
                 <div className={styles.teamInfo}>
