@@ -143,7 +143,7 @@ export default function AboutUs() {
         <div className={styles.container}>
           <div className={styles.heroInner}>
             <div className={styles.heroContent}>
-              <p className={styles.eyebrow}>ABOUT ITS</p>
+              <p className={styles.eyebrow}>ABOUT IT Anomalies</p>
 
               <h1>
                 Built for
@@ -173,7 +173,7 @@ export default function AboutUs() {
               <div className={styles.visualFrame}>
                 <Image
                   src="/images/aboutus/aboutus.png"
-                  alt="Modern IT workspace representing technology and innovation at ITS"
+                  alt="Modern IT workspace representing technology and innovation at IT Anomalies"
                   width={1200}
                   height={800}
                   priority
@@ -208,7 +208,7 @@ export default function AboutUs() {
               </p>
 
               <p>
-                That is how we think about our work at ITS. We focus on the
+                That is how we think about our work at IT Anomalies. We focus on the
                 practical details while keeping sight of the bigger business
                 picture.
               </p>
@@ -300,11 +300,11 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* 4. WHY ITS */}
+      {/* 4. WHY IT Anomalies */}
       <section className={styles.whySection}>
         <div className={styles.container}>
           <div className={styles.whyIntro}>
-            <p className={styles.sectionLabel}>WHY ITS</p>
+            <p className={styles.sectionLabel}>WHY IT Anomalies</p>
 
             <h2>
               New in age.
@@ -313,7 +313,7 @@ export default function AboutUs() {
             </h2>
 
             <p>
-              We are building ITS with the mindset that trust is earned
+              We are building IT Anomalies with the mindset that trust is earned
               through every conversation, every decision, and every piece of
               work we deliver. We believe credibility comes from showing up
               prepared, communicating clearly, and delivering work that

@@ -3,27 +3,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import emailjs from "@emailjs/browser";
 
 import styles from "./AIAssistant.module.css";
 
-type Message = {
-  id: number;
-  sender: "assistant" | "visitor";
-  text: string;
-};
-
 const questions = [
   {
-    question: "What does ITS do?",
+    question: "What does IT Anomalies do?",
     answer:
-      "ITS helps organizations make better use of technology through IT advisory, solution delivery, implementation, team enablement, and ongoing technology services. Our focus is on practical solutions that support your business.",
+      "IT Anomalies helps organizations make better use of technology through IT advisory, solution delivery, implementation, team enablement, and ongoing technology services. Our focus is on practical solutions that support your business.",
   },
   {
     question: "What is ManageEngine?",
     answer:
-      "ManageEngine offers a broad range of IT management software. Its solutions help organizations manage IT services, endpoints, networks, identities, security, and IT operations. ITS is an Official ManageEngine Partner and Authorized Reseller.",
+      "ManageEngine offers a broad range of IT management software. Its solutions help organizations manage IT services, endpoints, networks, identities, security, and IT operations. IT Anomalies is an Official ManageEngine Partner and Authorized Reseller.",
   },
   {
     question: "Which products do you offer?",
@@ -31,7 +26,7 @@ const questions = [
       "We work with ManageEngine solutions across several areas, including ServiceDesk Plus for IT service management, Endpoint Central for endpoint management, OpManager for network monitoring, ADManager Plus for identity administration, Log360 for security information and event management, and PAM360 for privileged access management.",
   },
   {
-    question: "What services does ITS provide?",
+    question: "What services does IT Anomalies provide?",
     answer:
       "Our services include IT advisory, solution planning, implementation and delivery, team enablement, and ongoing technology care. We can discuss your requirements and help identify a suitable approach.",
   },
@@ -86,7 +81,9 @@ export default function AIAssistant() {
     router.push("/contact-us");
   };
 
-  const handleEmailSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleEmailSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ) => {
     event.preventDefault();
 
     setFormError("");
@@ -128,7 +125,7 @@ export default function AIAssistant() {
           phone: "Not provided",
           interest: "Website Assistant Enquiry",
           message: [
-            "New enquiry submitted through the ITS website assistant.",
+            "New enquiry submitted through the IT Anomalies website assistant.",
             "",
             "Visitor message:",
             trimmedMessage || "No additional message provided.",
@@ -173,33 +170,23 @@ export default function AIAssistant() {
       {isOpen && (
         <section
           className={styles.chatWindow}
-          aria-label="ITS website assistant"
+          aria-label="IT Anomalies website assistant"
         >
           {/* HEADER */}
           <header className={styles.chatHeader}>
             <div className={styles.headerIdentity}>
               <div className={styles.botAvatar} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 3v2M5 9h14v9H5z"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <circle cx="9" cy="13" r="1" fill="currentColor" />
-                  <circle cx="15" cy="13" r="1" fill="currentColor" />
-                  <path
-                    d="M9 16h6"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <Image
+                  src="/images/assistant-icon.png"
+                  alt=""
+                  width={42}
+                  height={42}
+                  className={styles.assistantLogo}
+                />
               </div>
 
               <div>
-                <strong>ITS Assistant</strong>
+                <strong>IT Anomalies Assistant</strong>
                 <span>Here to help</span>
               </div>
             </div>
@@ -229,8 +216,8 @@ export default function AIAssistant() {
           <div className={styles.chatBody}>
             <div className={styles.messageList}>
               <div className={styles.assistantMessage}>
-                Hi! Welcome to ITS. I'm here to help you learn about our
-                services and ManageEngine solutions. Choose a question
+                Hi! Welcome to IT Anomalies. I'm here to help you learn about
+                our services and ManageEngine solutions. Choose a question
                 below to get started.
               </div>
             </div>
@@ -372,7 +359,7 @@ export default function AIAssistant() {
 
           {/* FOOTER */}
           <footer className={styles.chatFooter}>
-            <span>ITS · Enterprise IT Solutions</span>
+            <span>IT Anomalies · Enterprise IT Solutions</span>
           </footer>
         </section>
       )}
@@ -382,26 +369,23 @@ export default function AIAssistant() {
         type="button"
         className={styles.launcher}
         onClick={() => setIsOpen((current) => !current)}
-        aria-label={isOpen ? "Close ITS Assistant" : "Open ITS Assistant"}
+        aria-label={
+          isOpen
+            ? "Close IT Anomalies Assistant"
+            : "Open IT Anomalies Assistant"
+        }
         aria-expanded={isOpen}
       >
         {isOpen ? (
           <span className={styles.closeIcon}>×</span>
         ) : (
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5a2.5 2.5 0 0 1-1-2V5.5Z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M8 8h8M8 11.5h5"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
+          <Image
+            src="/images/assistant-icon.png"
+            alt=""
+            width={48}
+            height={48}
+            className={styles.launcherLogo}
+          />
         )}
       </button>
     </div>

@@ -24,7 +24,7 @@ export default function TermsPage() {
           <div className={styles.content}>
             <p>
               These Terms of Use describe the general terms and conditions
-              governing access to and use of the ITS website. This page
+              governing access to and use of the IT Anomalies website. This page
               currently contains placeholder content and will be replaced
               with the organization&apos;s finalized legal terms.
             </p>
@@ -56,7 +56,7 @@ export default function TermsPage() {
               <p>
                 Unless otherwise stated, the content, branding, graphics,
                 designs, text, logos, and other materials displayed on this
-                website are owned by or licensed to ITS.
+                website are owned by or licensed to IT Anomalies.
               </p>
 
               <p>
@@ -81,7 +81,7 @@ export default function TermsPage() {
 
               <p>
                 Our website may contain links to third-party websites or
-                services. These links are provided for convenience, and ITS
+                services. These links are provided for convenience, and IT Anomalies
                 is not responsible for the content, availability, or practices
                 of third-party websites.
               </p>
@@ -102,7 +102,7 @@ export default function TermsPage() {
               <h2>7. Limitation of Liability</h2>
 
               <p>
-                To the extent permitted by applicable law, ITS will not be
+                To the extent permitted by applicable law, IT Anomalies will not be
                 responsible for indirect, incidental, consequential, or other
                 damages arising from the use of or inability to use this
                 website.

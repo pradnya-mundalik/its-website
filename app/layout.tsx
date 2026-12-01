@@ -16,20 +16,20 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: "ITS | Enterprise IT Management Solutions",
-    template: "%s | ITS",
+    default: "IT Anomalies | Enterprise IT Management Solutions",
+    template: "%s | IT Anomalies",
   },
   description:
-    "ITS delivers enterprise IT management solutions, implementation and support to help organizations simplify IT operations, strengthen security and improve performance.",
+    "IT Anomalies delivers enterprise IT management solutions, implementation and support to help organizations simplify IT operations, strengthen security and improve performance.",
   openGraph: {
-    title: "ITS | Enterprise IT Management Solutions",
+    title: "IT Anomalies | Enterprise IT Management Solutions",
     description:
       "Enterprise IT management solutions, implementation and support for modern organizations.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ITS | Enterprise IT Management Solutions",
+    title: "IT Anomalies | Enterprise IT Management Solutions",
     description:
       "Enterprise IT management solutions, implementation and support for modern organizations.",
   },

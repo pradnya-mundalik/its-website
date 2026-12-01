@@ -1,3 +1,4 @@
+
 .header {
   position: sticky;
   top: 0;
@@ -31,10 +32,7 @@
 .logo {
   display: inline-flex;
   align-items: center;
-
   flex-shrink: 0;
-
-  color: #ffffff;
 
   text-decoration: none;
 }
@@ -43,8 +41,8 @@
   display: block;
 
   width: auto;
-  height: 65px;
-  max-width: 140px;
+  height: 58px;
+  max-width: 190px;
 
   object-fit: contain;
 }
@@ -64,7 +62,6 @@
 
 .navlinks a {
   position: relative;
-
   padding: 4px 0;
 
   color: rgba(255, 255, 255, 0.82);
@@ -206,8 +203,8 @@
   }
 
   .logoImage {
-    height: 34px;
-    max-width: 135px;
+    height: 48px;
+    max-width: 175px;
   }
 }
 
@@ -222,8 +219,8 @@
   }
 
   .logoImage {
-    height: 32px;
-    max-width: 125px;
+    height: 46px;
+    max-width: 165px;
   }
 
   .navlinks,
@@ -258,7 +255,6 @@
 
   .mobileMenu > nav {
     min-height: 0;
-
     overflow: hidden;
 
     padding: 0 16px;
@@ -311,8 +307,8 @@
   }
 
   .logoImage {
-    height: 30px;
-    max-width: 115px;
+    height: 42px;
+    max-width: 150px;
   }
 
   .menuButton {

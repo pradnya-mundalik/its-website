@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -10,11 +11,14 @@ export default function Footer() {
       <div className={styles.container}>
         {/* Main Footer Row */}
         <div className={styles.mainRow}>
-          <Link href="/" className={styles.brand} aria-label="ITS home">
-            <span className={styles.logo}>
-              <span className={styles.logoMark}>I</span>
-              <span>TS</span>
-            </span>
+          <Link href="/" className={styles.brand} aria-label="IT Anomalies home">
+            <Image
+              src="/images/logo.png"
+              alt="IT Anomalies"
+              width={190}
+              height={65}
+              className={styles.logoImage}
+            />
 
             <span className={styles.tagline}>
               Enterprise IT Solutions
@@ -38,7 +42,7 @@ export default function Footer() {
         {/* Bottom Footer Row */}
         <div className={styles.bottomRow}>
           <span className={styles.copyright}>
-            © 2026 ITS. All Rights Reserved.
+            © 2026 IT Anomalies. All Rights Reserved.
           </span>
 
           <nav className={styles.links} aria-label="Footer navigation">
@@ -50,7 +54,7 @@ export default function Footer() {
               href="https://www.linkedin.com/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="ITS on LinkedIn"
+              aria-label="IT Anomalies on LinkedIn"
               className={styles.linkedin}
             >
               <svg

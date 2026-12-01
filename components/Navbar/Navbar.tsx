@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -59,13 +60,13 @@ export default function Navbar() {
           href="/"
           className={styles.logo}
           onClick={closeMobileMenu}
-          aria-label="ITS Home"
+          aria-label="IT Anomalies Home"
         >
           <Image
-            src="/logo/CompanyLogo.jpg"
-            alt="ITS"
-            width={120}
-            height={40}
+            src="/images/logo.png"
+            alt="IT Anomalies"
+            width={180}
+            height={65}
             priority
             className={styles.logoImage}
           />

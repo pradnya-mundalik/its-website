@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
 
           <div className={styles.content}>
             <p>
-              This Privacy Policy explains how ITS collects, uses, and
+              This Privacy Policy explains how IT Anomalies collects, uses, and
               protects information provided through our website and services.
               This page currently contains placeholder content and will be
               updated with our finalized privacy policy.
