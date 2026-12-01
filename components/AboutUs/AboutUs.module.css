@@ -1,289 +1,284 @@
+
+/* =========================================================
+   ABOUT US — BASE
+========================================================= */
+
 .aboutPage {
   width: 100%;
   overflow: hidden;
-  background: var(--color-background, #ffffff);
-  color: var(--color-text);
+  background: #ffffff;
+  color: #173449;
 }
 
 .container {
-  width: min(100% - 48px, 1080px);
+  width: min(calc(100% - 48px), 1080px);
   margin: 0 auto;
 }
 
+/* Shared content widths */
+
+.perspectiveGrid,
+.perspectivePoints,
+.sectionHeading,
+.capabilityGrid,
+.teamHeading,
+.teamGrid,
+.whyIntro,
+.principlesGrid,
+.credibilityList {
+  width: 100%;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* =========================================================
-   HERO
+   1. HERO — WHITE
 ========================================================= */
 
 .hero {
-  padding: 42px 0 46px;
-  background: #fff;
-  border-bottom: 1px solid var(--color-border-light);
+  padding: 54px 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e5edf2;
 }
 
 .heroInner {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
+  min-height: 350px;
   margin: 0 auto;
-  min-height: 340px;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr 0.95fr;
   align-items: center;
-  gap: 32px;
+  gap: 55px;
 }
 
 .heroContent {
-  max-width: 590px;
+  max-width: 560px;
 }
 
-.eyebrow,
-.sectionLabel,
-.ctaLabel {
-  margin: 0 0 13px;
+/* About ITS with blue circle */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 17px;
   font-size: 11px;
-  line-height: 1.2;
+  line-height: 1.3;
   font-weight: 750;
-  letter-spacing: 0.12em;
-  color: var(--color-accent);
+  letter-spacing: 0.13em;
+  color: #2f8fbd;
+}
+
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #2f8fbd;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(42px, 4.6vw, 58px);
-  line-height: 1.01;
+  font-size: clamp(46px, 5vw, 62px);
+  line-height: 1.03;
   letter-spacing: -0.055em;
   font-weight: 760;
-  color: var(--color-text);
+  color: #123b5d;
 }
 
 .heroText {
-  max-width: 540px;
-  margin: 19px 0 0;
+  max-width: 500px;
+  margin: 21px 0 0;
   font-size: 15px;
-  line-height: 1.68;
-  color: var(--color-text-secondary);
+  line-height: 1.75;
+  color: #536b7c;
 }
 
 .heroActions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 23px;
-}
-
-.primaryButton,
-.secondaryButton,
-.ctaButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 0 19px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    transform 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
-}
-
-.primaryButton {
-  color: #fff;
-  background: var(--color-primary);
-  border: 1px solid var(--color-primary);
-}
-
-.primaryButton:hover {
-  transform: translateY(-2px);
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
 }
 
 .secondaryButton {
-  color: var(--color-text);
-  background: #fff;
-  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 20px;
+  border: 1px solid #d4e1e9;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #123b5d;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 180ms ease;
 }
 
 .secondaryButton:hover {
   transform: translateY(-2px);
-  border-color: var(--color-text);
+  border-color: #2f8fbd;
+  color: #2f8fbd;
 }
-
-/* Hero visual */
 
 .heroVisual {
   width: 100%;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
 }
 
 .visualFrame {
-  width: min(100%, 430px);
-  border: 1px solid var(--color-border);
-  background: #f7f9fc;
-  border-radius: 10px;
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  height: 350px;
   overflow: hidden;
+  border: 1px solid #dce7ed;
+  border-radius: 12px;
+  background: #f0f6fa;
 }
 
-.visualTop,
-.visualBottom {
-  min-height: 36px;
-  padding: 0 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  color: var(--color-text-muted);
-}
-
-.visualTop {
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.visualTop span:first-child {
-  color: var(--color-text);
-  font-weight: 800;
-}
-
-.visualBottom {
-  border-top: 1px solid var(--color-border-light);
-  justify-content: flex-start;
-  gap: 20px;
-}
-
-.aboutVisual {
+.aboutHeroImage {
   display: block;
   width: 100%;
-  height: auto;
-  padding: 7px 12px;
-  color: var(--color-primary);
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
 }
 
 /* =========================================================
-   PERSPECTIVE
+   SHARED TYPOGRAPHY
 ========================================================= */
 
-.perspective {
-  padding: 58px 0 54px;
-  background: var(--color-background-blue);
-  border-bottom: 1px solid var(--color-border-light);
+.sectionLabel {
+  display: inline-block;
+  margin: 0 0 14px;
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  color: #2f8fbd;
+}
+
+.perspectiveGrid h2,
+.sectionHeading h2,
+.whyIntro h2,
+.teamHeading h2 {
+  margin: 0;
+  font-size: clamp(35px, 3.8vw, 47px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  font-weight: 750;
+  color: #123b5d;
+}
+
+/* =========================================================
+   2. WHAT WE DO — SOFT BLUE
+========================================================= */
+
+.capabilities {
+  padding: 70px 0 76px;
+  background: #eaf4fa;
+  border-bottom: 1px solid #dce9f0;
 }
 
 .perspectiveGrid {
-  max-width: 1010px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 38px;
-  align-items: start;
-}
-
-.perspective h2,
-.sectionHeading h2,
-.whyIntro h2,
-.processHeader h2,
-.teamHeading h2,
-.credibilityGrid h2 {
-  margin: 0;
-  font-size: clamp(34px, 3.8vw, 46px);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  font-weight: 750;
-  color: var(--color-text);
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 65px;
 }
 
 .perspectiveCopy {
-  max-width: 500px;
-  padding-top: 22px;
+  max-width: 510px;
 }
 
 .perspectiveCopy p {
-  margin: 0 0 17px;
+  margin: 0 0 16px;
   font-size: 14px;
-  line-height: 1.72;
-  color: var(--color-text-secondary);
+  line-height: 1.8;
+  color: #536b7c;
 }
 
 .perspectiveCopy p:last-child {
   margin-bottom: 0;
 }
 
+/* Perspective points */
+
 .perspectivePoints {
-  max-width: 1010px;
-  margin: 38px auto 0;
+  margin-top: 40px;
+  margin-bottom: 58px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  border-top: 1px solid #cfdee8;
+  border-bottom: 1px solid #cfdee8;
 }
 
 .perspectivePoints > div {
-  padding: 17px 20px 16px 0;
+  padding: 20px 22px 20px 0;
 }
 
 .perspectivePoints > div + div {
-  padding-left: 20px;
-  border-left: 1px solid var(--color-border);
+  padding-left: 22px;
+  border-left: 1px solid #cfdee8;
 }
 
 .perspectivePoints strong {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 7px;
   font-size: 14px;
   font-weight: 750;
+  color: #123b5d;
 }
 
 .perspectivePoints span {
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
+  line-height: 1.6;
+  color: #536b7c;
 }
 
-/* =========================================================
-   CAPABILITIES
-========================================================= */
-
-.capabilities {
-  padding: 58px 0;
-  background: #fff;
-}
+/* What we do heading */
 
 .sectionHeading {
-  max-width: 1010px;
-  margin: 0 auto 30px;
+  margin-bottom: 30px;
   display: grid;
-  grid-template-columns: 1fr 0.8fr;
-  gap: 38px;
+  grid-template-columns: 1fr 0.9fr;
   align-items: end;
+  gap: 65px;
 }
 
 .sectionHeading > p {
-  max-width: 470px;
-  margin: 0 0 1px;
+  max-width: 490px;
+  margin: 0 0 3px;
   font-size: 14px;
-  line-height: 1.68;
-  color: var(--color-text-secondary);
+  line-height: 1.8;
+  color: #536b7c;
 }
 
+/* Capability cards */
+
 .capabilityGrid {
-  max-width: 1010px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
 }
 
 .capabilityCard {
-  min-height: 215px;
-  padding: 19px 18px 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: #fff;
+  min-height: 220px;
+  padding: 22px 20px;
+  border: 1px solid #d8e5ed;
+  border-radius: 9px;
+  background: #ffffff;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -291,224 +286,111 @@
 }
 
 .capabilityCard:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-text-muted);
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  transform: translateY(-4px);
+  border-color: #2f8fbd;
+  box-shadow: 0 12px 28px rgba(18, 59, 93, 0.08);
 }
 
 .iconBox {
-  width: 37px;
-  height: 37px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  color: var(--color-primary);
+  border: 1px solid #d8e5ed;
+  border-radius: 7px;
+  background: #f0f6fa;
+  color: #2f8fbd;
 }
 
 .iconBox svg {
   width: 21px;
   height: 21px;
+  fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  fill: none;
 }
 
 .capabilityCard h3,
 .principle h3,
-.processItem h3,
 .teamInfo h3 {
   margin: 0;
   font-size: 15px;
-  line-height: 1.25;
+  line-height: 1.3;
   font-weight: 750;
   letter-spacing: -0.02em;
+  color: #123b5d;
 }
 
 .capabilityCard p {
-  margin: 10px 0 0;
+  margin: 11px 0 0;
   font-size: 12px;
-  line-height: 1.62;
-  color: var(--color-text-secondary);
+  line-height: 1.7;
+  color: #536b7c;
 }
 
 /* =========================================================
-   WHY ITS
-========================================================= */
-
-.whySection {
-  padding: 58px 0;
- background: var(--color-background-blue);
-  border-top: 1px solid var(--color-border-light);
-}
-
-.whyIntro {
-  max-width: 1010px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 38px;
-  align-items: end;
-}
-
-.whyIntro > p:last-child {
-  max-width: 470px;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.68;
-  color: var(--color-text-secondary);
-}
-
-.principlesGrid {
-  max-width: 1010px;
-  margin: 38px auto 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-border);
-}
-
-.principle {
-  position: relative;
-}
-
-.principleLine {
-  display: block;
-  width: 23px;
-  height: 2px;
-  margin-bottom: 16px;
-  background: var(--color-accent);
-}
-
-.principle p {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.62;
-  color: var(--color-text-secondary);
-}
-
-/* =========================================================
-   PROCESS
-========================================================= */
-
-.processSection {
-  padding: 58px 0;
-  background: #fff;
-  border-top: 1px solid var(--color-border-light);
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.processHeader {
-  max-width: 680px;
-  margin: 0 auto 0 0;
-}
-
-.processHeader > p:last-child {
-  max-width: 540px;
-  margin: 14px 0 0;
-  font-size: 14px;
-  line-height: 1.68;
-  color: var(--color-text-secondary);
-}
-
-.processGrid {
-  max-width: 1010px;
-  margin: 36px auto 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.processItem {
-  min-height: 175px;
-  padding: 20px 20px 20px 0;
-}
-
-.processItem + .processItem {
-  padding-left: 20px;
-  border-left: 1px solid var(--color-border);
-}
-
-.processMarker {
-  width: 7px;
-  height: 7px;
-  margin-bottom: 25px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
-
-.processItem p {
-  margin: 10px 0 0;
-  font-size: 12px;
-  line-height: 1.62;
-  color: var(--color-text-secondary);
-}
-
-/* =========================================================
-   TEAM
+   3. OUR TEAM — WHITE
 ========================================================= */
 
 .teamSection {
-  padding: 58px 0;
-  background: var(--color-background-blue);
+  padding: 70px 0 76px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5edf2;
 }
 
 .teamHeading {
-  max-width: 1010px;
-  margin: 0 auto 30px;
+  margin-bottom: 34px;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 38px;
+  grid-template-columns: 1fr 0.9fr;
   align-items: end;
+  gap: 65px;
 }
 
 .teamHeading > p {
-  max-width: 470px;
+  max-width: 490px;
   margin: 0;
   font-size: 14px;
-  line-height: 1.68;
-  color: var(--color-text-secondary);
+  line-height: 1.8;
+  color: #536b7c;
 }
 
 .teamGrid {
-  max-width: 1010px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .teamCard {
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 1px solid #dce6ed;
   border-radius: 9px;
-  background: #fff;
+  background: #ffffff;
   transition:
     transform 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 
 .teamCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  transform: translateY(-4px);
+  border-color: #2f8fbd;
+  box-shadow: 0 12px 28px rgba(18, 59, 93, 0.08);
 }
 
 .teamPhoto {
-  aspect-ratio: 1.38 / 1;
+  aspect-ratio: 1.5 / 1;
   overflow: hidden;
-  background: #edf1f5;
+  background: #eaf1f5;
 }
 
 .teamPhoto img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
 }
 
@@ -518,27 +400,27 @@
   display: flex;
   align-items: flex-end;
   padding: 18px;
-  background: #eef2f6;
+  background: #eaf1f5;
 }
 
 .photoPlaceholder span {
   font-size: 11px;
   font-weight: 750;
-  color: var(--color-text-muted);
+  color: #536b7c;
 }
 
 .teamInfo {
-  padding: 17px 18px 19px;
+  padding: 19px 20px 21px;
 }
 
 .teamInfo > p {
-  margin: 0 0 6px;
-  font-size: 9px;
-  line-height: 1.2;
+  margin: 0 0 8px;
+  font-size: 10px;
+  line-height: 1.3;
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-accent);
+  color: #2f8fbd;
 }
 
 .teamInfo h3 {
@@ -547,286 +429,168 @@
 
 .teamInfo > span {
   display: block;
-  margin-top: 8px;
-  font-size: 11.5px;
-  line-height: 1.58;
-  color: var(--color-text-secondary);
-}
-
-/* =========================================================
-   LEADERSHIP
-========================================================= */
-
-.leadershipSection {
-  padding: 54px 0;
-  background: var(--color-background-blue);
-  border-top: 1px solid var(--color-border-light);
-}
-
-.leadershipBox {
-  max-width: 1010px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 38px;
-  padding: 32px 34px;
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
-  background: #fff;
-}
-
-.leadershipLabel {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding-top: 4px;
-  font-size: 9px;
-  line-height: 1.4;
-  font-weight: 750;
-  letter-spacing: 0.09em;
-  color: var(--color-text-muted);
-}
-
-.leadershipLabel span {
-  width: 18px;
-  height: 2px;
-  margin-top: 4px;
-  flex: 0 0 auto;
-  background: var(--color-accent);
-}
-
-.leadershipContent h2 {
-  margin: 0;
-  font-size: clamp(29px, 3.3vw, 40px);
-  line-height: 1.07;
-  letter-spacing: -0.045em;
-  font-weight: 750;
-}
-
-.leadershipContent p {
-  max-width: 650px;
-  margin: 15px 0 0;
-  font-size: 13px;
-  line-height: 1.68;
-  color: var(--color-text-secondary);
-}
-
-/* =========================================================
-   CREDIBILITY
-========================================================= */
-
-.credibilitySection {
-  padding: 58px 0;
-  background: #fff;
-}
-
-.credibilityGrid {
-  max-width: 1010px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: start;
-}
-
-.credibilityIntro {
-  max-width: 470px;
-  margin: 17px 0 0;
-  font-size: 14px;
+  margin-top: 9px;
+  font-size: 12px;
   line-height: 1.7;
-  color: var(--color-text-secondary);
+  color: #536b7c;
 }
+
+/* =========================================================
+   4. WHY ITS — SOFT BLUE
+========================================================= */
+
+.whySection {
+  padding: 70px 0 76px;
+  background: #eaf4fa;
+}
+
+/* Three direct children in the TSX:
+   label, heading, description */
+
+.whyIntro {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  grid-template-areas:
+    "label label"
+    "heading description";
+  align-items: end;
+  column-gap: 65px;
+  row-gap: 0;
+}
+
+.whyIntro > .sectionLabel {
+  grid-area: label;
+  margin-bottom: 14px;
+}
+
+.whyIntro h2 {
+  grid-area: heading;
+}
+
+.whyIntro > p:last-child {
+  grid-area: description;
+  max-width: 490px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #536b7c;
+}
+
+/* Principles */
+
+.principlesGrid {
+  margin-top: 42px;
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  border-top: 1px solid #cfdee8;
+}
+
+.principle {
+  position: relative;
+}
+
+.principleLine {
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin-bottom: 17px;
+  background: #2f8fbd;
+}
+
+.principle p {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #536b7c;
+}
+
+/* Credibility details */
 
 .credibilityList {
-  border-top: 1px solid var(--color-border);
+  margin-top: 42px;
+  border-top: 1px solid #cfdee8;
 }
 
 .credibilityList > div {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--color-border);
+  gap: 30px;
+  padding: 17px 0;
+  border-bottom: 1px solid #cfdee8;
 }
 
 .credibilityList strong {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 750;
+  color: #123b5d;
 }
 
 .credibilityList span {
-  font-size: 11.5px;
-  line-height: 1.58;
-  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  color: #536b7c;
 }
 
 /* =========================================================
-   CTA
-========================================================= */
-
-/* =========================================================
-   CTA / START A CONVERSATION
-========================================================= */
-
-.ctaSection {
-  padding: 0;
-  background: var(--color-background-blue);
-  color: var(--color-text);
-  border-top: 1px solid var(--color-border-light);
-}
-
-.ctaInner {
-  max-width: 1010px;
-  min-height: 275px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 42px;
-  align-items: center;
-  padding: 44px 0;
-}
-
-.ctaInner h2 {
-  max-width: 600px;
-  margin: 0;
-  font-size: clamp(34px, 3.8vw, 47px);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  font-weight: 750;
-  color: var(--color-text);
-}
-
-.ctaLabel {
-  color: var(--color-accent);
-}
-
-.ctaInner > div:first-child > p:last-child {
-  max-width: 540px;
-  margin: 15px 0 0;
-  font-size: 13px;
-  line-height: 1.68;
-  color: var(--color-text-secondary);
-}
-
-.ctaSide {
-  max-width: 350px;
-  margin-left: auto;
-}
-
-.ctaItem {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.ctaItem span {
-  width: 20px;
-  font-size: 8px;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-}
-
-.ctaItem p {
-  margin: 0;
-  font-size: 11.5px;
-  color: var(--color-text-secondary);
-}
-
-.ctaButton {
-  margin-top: 21px;
-  color: #fff;
-  background: var(--color-primary);
-  border: 1px solid var(--color-primary);
-}
-
-.ctaButton:hover {
-  transform: translateY(-2px);
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #fff;
-}
-.ctaSection .ctaButton {
-  display: inline-flex;
-  margin-top: 32px !important;
-}
-.ctaSection .ctaInner > div:first-child .ctaButton {
-  margin-top: 40px !important;
-}
-
-.ctaButtonWrap {
-  margin-top: 32px;
-}
-/* =========================================================
-   RESPONSIVE
+   TABLET
 ========================================================= */
 
 @media (max-width: 1000px) {
-  .container {
-    width: min(100% - 40px, 900px);
+  .heroInner {
+    gap: 35px;
   }
 
-  .heroInner {
-    max-width: 880px;
-    grid-template-columns: 1fr 0.9fr;
-    gap: 28px;
+  .visualFrame {
+    height: 310px;
   }
 
   .perspectiveGrid,
   .sectionHeading,
-  .whyIntro,
   .teamHeading {
-    gap: 30px;
+    gap: 35px;
   }
 
-  .capabilityGrid,
-  .principlesGrid {
-    max-width: 900px;
+  .whyIntro {
+    column-gap: 35px;
   }
 
   .capabilityGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capabilityCard {
+    min-height: 195px;
   }
 
   .principlesGrid {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
   }
 
   .teamGrid {
-    max-width: 900px;
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .credibilityGrid {
-    max-width: 900px;
-    gap: 40px;
-  }
-
-  .processGrid,
-  .perspectivePoints,
-  .leadershipBox,
-  .ctaInner {
-    max-width: 900px;
+    gap: 14px;
   }
 }
 
-@media (max-width: 760px) {
-  .container {
-    width: min(100% - 30px, 620px);
-  }
+/* =========================================================
+   MOBILE
+========================================================= */
 
+@media (max-width: 760px) {
   .hero {
-    padding: 38px 0 42px;
+    padding: 42px 0;
   }
 
   .heroInner {
-    max-width: 620px;
     min-height: auto;
     grid-template-columns: 1fr;
     gap: 30px;
+  }
+
+  .heroContent {
+    max-width: 100%;
   }
 
   .heroVisual {
@@ -835,119 +599,115 @@
 
   .visualFrame {
     width: 100%;
-    max-width: 500px;
+    max-width: 100%;
+    height: 300px;
+  }
+
+  .capabilities,
+  .teamSection,
+  .whySection {
+    padding: 55px 0;
   }
 
   .perspectiveGrid,
   .sectionHeading,
-  .whyIntro,
-  .teamHeading,
-  .credibilityGrid,
-  .ctaInner {
+  .teamHeading {
     grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .perspectiveGrid,
-  .sectionHeading,
-  .whyIntro,
-  .teamHeading,
-  .credibilityGrid,
-  .processGrid,
-  .teamGrid,
-  .leadershipBox,
-  .ctaInner {
-    max-width: 620px;
+    gap: 22px;
   }
 
   .perspectiveCopy {
-    padding-top: 0;
+    max-width: 100%;
   }
 
   .perspectivePoints {
-    max-width: 620px;
     grid-template-columns: 1fr;
+    margin-top: 30px;
+    margin-bottom: 42px;
   }
 
   .perspectivePoints > div,
   .perspectivePoints > div + div {
-    padding: 15px 0;
+    padding: 16px 0;
     border-left: 0;
   }
 
   .perspectivePoints > div + div {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid #cfdee8;
   }
 
-  .processGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .sectionHeading {
+    margin-bottom: 25px;
   }
 
-  .processItem:nth-child(2n) {
-    padding-left: 20px;
-    border-left: 1px solid var(--color-border);
+  .teamHeading {
+    margin-bottom: 25px;
   }
 
-  .processItem:nth-child(n + 3) {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .leadershipBox {
+  .whyIntro {
     grid-template-columns: 1fr;
-    gap: 22px;
-    padding: 28px;
+    grid-template-areas:
+      "label"
+      "heading"
+      "description";
+    gap: 18px;
   }
 
-  .ctaSide {
-    margin-left: 0;
+  .whyIntro > .sectionLabel {
+    margin-bottom: 0;
+  }
+
+  .teamGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .credibilityList > div {
+    grid-template-columns: 1fr;
+    gap: 7px;
   }
 }
 
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
 @media (max-width: 560px) {
   .container {
-    width: min(100% - 26px, 520px);
+    width: calc(100% - 32px);
+  }
+
+  .heroInner {
+    width: 100%;
   }
 
   .hero h1 {
-    font-size: 42px;
+    font-size: 43px;
   }
 
   .heroText {
     font-size: 13.5px;
   }
 
-  .heroActions {
-    flex-wrap: wrap;
+  .visualFrame {
+    height: 240px;
   }
 
-  .perspective,
-  .capabilities,
-  .whySection,
-  .processSection,
-  .teamSection,
-  .leadershipSection,
-  .credibilitySection {
-    padding: 50px 0;
-  }
-
-  .perspective h2,
+  .perspectiveGrid h2,
   .sectionHeading h2,
   .whyIntro h2,
-  .processHeader h2,
-  .teamHeading h2,
-  .credibilityGrid h2 {
-    font-size: 32px;
+  .teamHeading h2 {
+    font-size: 34px;
   }
 
   .capabilityGrid,
   .principlesGrid,
-  .processGrid,
   .teamGrid {
     grid-template-columns: 1fr;
   }
 
   .capabilityCard {
     min-height: auto;
+    padding: 20px;
   }
 
   .principlesGrid {
@@ -955,56 +715,24 @@
   }
 
   .principle {
-    padding: 19px 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .processGrid {
-    display: block;
-  }
-
-  .processItem,
-  .processItem + .processItem,
-  .processItem:nth-child(2n) {
-    min-height: auto;
-    padding: 19px 0;
-    border-left: 0;
-    border-top: 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .processItem:last-child {
-    border-bottom: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #cfdee8;
   }
 
   .teamGrid {
-    gap: 12px;
+    gap: 15px;
   }
 
   .teamPhoto {
-    aspect-ratio: 1.5 / 1;
+    aspect-ratio: 1.7 / 1;
   }
 
-  .leadershipBox {
-    padding: 24px 20px;
+  .teamInfo {
+    padding: 17px 18px 19px;
   }
 
-  .leadershipContent h2 {
-    font-size: 29px;
-  }
-
-  .credibilityList > div {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .ctaInner {
-    min-height: auto;
-    padding: 48px 0;
-  }
-
-  .ctaInner h2 {
-    font-size: 33px;
+  .credibilityList {
+    margin-top: 30px;
   }
 }
 
@@ -1013,19 +741,15 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .primaryButton,
   .secondaryButton,
   .capabilityCard,
-  .teamCard,
-  .ctaButton {
+  .teamCard {
     transition: none;
   }
 
-  .primaryButton:hover,
   .secondaryButton:hover,
   .capabilityCard:hover,
-  .teamCard:hover,
-  .ctaButton:hover {
+  .teamCard:hover {
     transform: none;
   }
 }

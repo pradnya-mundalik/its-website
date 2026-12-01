@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { NavigationProvider } from "@/context/NavigationContext";
+import PageLoader from "@/components/PageLoader/PageLoader";
+import AIAssistant from "@/components/AIAssistant/AIAssistant";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -45,7 +47,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={manrope.variable}>
-        <NavigationProvider>{children}</NavigationProvider>
+<NavigationProvider>
+  <PageLoader />
+  {children}
+    <AIAssistant />
+
+</NavigationProvider>
       </body>
     </html>
   );

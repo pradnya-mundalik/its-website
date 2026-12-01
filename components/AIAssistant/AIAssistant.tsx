@@ -1,319 +1,409 @@
+
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import styles from "./AIAssistant.module.css";
-import { knowledgeBase } from "@/data/knowledgeBase";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import emailjs from "@emailjs/browser";
 
-type Product = {
-  title: string;
-  description: string;
-  features: string[];
-};
+import styles from "./AIAssistant.module.css";
 
 type Message = {
-  sender: "user" | "bot";
-  text?: string;
-  product?: Product;
+  id: number;
+  sender: "assistant" | "visitor";
+  text: string;
 };
 
+const questions = [
+  {
+    question: "What does ITS do?",
+    answer:
+      "ITS helps organizations make better use of technology through IT advisory, solution delivery, implementation, team enablement, and ongoing technology services. Our focus is on practical solutions that support your business.",
+  },
+  {
+    question: "What is ManageEngine?",
+    answer:
+      "ManageEngine offers a broad range of IT management software. Its solutions help organizations manage IT services, endpoints, networks, identities, security, and IT operations. ITS is an Official ManageEngine Partner and Authorized Reseller.",
+  },
+  {
+    question: "Which products do you offer?",
+    answer:
+      "We work with ManageEngine solutions across several areas, including ServiceDesk Plus for IT service management, Endpoint Central for endpoint management, OpManager for network monitoring, ADManager Plus for identity administration, Log360 for security information and event management, and PAM360 for privileged access management.",
+  },
+  {
+    question: "What services does ITS provide?",
+    answer:
+      "Our services include IT advisory, solution planning, implementation and delivery, team enablement, and ongoing technology care. We can discuss your requirements and help identify a suitable approach.",
+  },
+  {
+    question: "Can I request a product demo?",
+    answer:
+      "Yes! You can contact our team to discuss the ManageEngine product you're interested in and request a product demonstration.",
+  },
+  {
+    question: "How can I get a quotation?",
+    answer:
+      "Quotation requirements depend on the product, licensing, and your organization's needs. Contact our team with the products you're considering, and we'll help with the next steps.",
+  },
+  {
+    question: "I need technical support",
+    answer:
+      "We can help you discuss your IT management or technology requirements. Share a short description of what you need help with, or contact our team through the Contact Us page.",
+  },
+];
+
 export default function AIAssistant() {
-  const [open, setOpen] = useState(false);
-  const [input, setInput] = useState("");
-  const [typing, setTyping] = useState(false);
-
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      sender: "bot",
-      text: "👋 Welcome to ITS! I'm your AI Assistant. Ask me about ManageEngine products, pricing, demos or services.",
-    },
-  ]);
-
+  const router = useRouter();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeQuestion, setActiveQuestion] = useState<string | null>(null);
+
+  const [showEmailForm, setShowEmailForm] = useState(false);
+  const [email, setEmail] = useState("");
+  const [visitorMessage, setVisitorMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
-    });
-  }, [messages, typing]);
-
-  const getReply = (question: string): Message => {
-    const q = question.toLowerCase();
-
-    // Greeting
-    if (["hi", "hello", "hey"].some(word => q.includes(word))) {
-      return {
-        sender: "bot",
-        text: "Hello! 👋 How can I help you today?",
-      };
+    if (activeQuestion) {
+      messagesEndRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
     }
+  }, [activeQuestion]);
 
-    // Thanks
-    if (q.includes("thanks") || q.includes("thank")) {
-      return {
-        sender: "bot",
-        text: "You're welcome! Feel free to ask about any ManageEngine solution.",
-      };
-    }
-
-    // Recommendation
-    if (
-      q.includes("recommend") ||
-      q.includes("which product")
-    ) {
-      return {
-        sender: "bot",
-        text:
-          "For ITSM → ServiceDesk Plus\nFor Endpoint Management → Endpoint Central\nFor Network Monitoring → OpManager\nFor SIEM → Log360",
-      };
-    }
-
-    // Product Search
-    for (const item of knowledgeBase) {
-      if (
-        item.keywords.some(keyword =>
-          q.includes(keyword)
-        )
-      ) {
-        return {
-          sender: "bot",
-          product: {
-            title: item.title,
-            description: item.description,
-            features: item.features,
-          },
-        };
-      }
-    }
-
-    // Pricing
-    if (
-      q.includes("price") ||
-      q.includes("pricing") ||
-      q.includes("quote")
-    ) {
-      return {
-        sender: "bot",
-        text:
-          "Pricing depends on product edition and license count. Please request a quote and our team will contact you.",
-      };
-    }
-
-    // Demo
-    if (
-      q.includes("demo")
-    ) {
-      return {
-        sender: "bot",
-        text:
-          "We provide FREE live demonstrations for all ManageEngine products.",
-      };
-    }
-
-    // Services
-    if (
-      q.includes("service") ||
-      q.includes("implementation") ||
-      q.includes("migration")
-    ) {
-      return {
-        sender: "bot",
-        text:
-          "ITS provides Consultation, Licensing, Implementation, Migration, Training and Managed Support.",
-      };
-    }
-
-    return {
-      sender: "bot",
-      text:
-        "I couldn't identify your request.\n\nTry asking about:\n• Endpoint Central\n• ServiceDesk Plus\n• OpManager\n• Log360\n• Pricing\n• Demo\n• Implementation",
-    };
+  const handleQuestionClick = (question: string) => {
+    setActiveQuestion((current) =>
+      current === question ? null : question
+    );
   };
 
-  const sendMessage = () => {
-    if (!input.trim()) return;
+  const handleContactUs = () => {
+    setIsOpen(false);
+    router.push("/contact-us");
+  };
 
-    const question = input;
+  const handleEmailSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-    setMessages(prev => [
-      ...prev,
-      {
-        sender: "user",
-        text: question,
-      },
-    ]);
+    setFormError("");
+    setSuccessMessage("");
 
-    setInput("");
+    const trimmedEmail = email.trim();
+    const trimmedMessage = visitorMessage.trim();
 
-    setTyping(true);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
+      setFormError("Please enter a valid email address.");
+      return;
+    }
 
-    setTimeout(() => {
-      setTyping(false);
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 
-      const response = getReply(question);
+    const templateId =
+      process.env.NEXT_PUBLIC_EMAILJS_CONTACTUS_TEMPLATE_ID ||
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 
-      setMessages(prev => [
-        ...prev,
-        response,
-      ]);
-    }, 1000);
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setFormError(
+        "The email service is temporarily unavailable. Please use our Contact Us page."
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: "Website Assistant Visitor",
+          email: trimmedEmail,
+          company: "Not provided",
+          phone: "Not provided",
+          interest: "Website Assistant Enquiry",
+          message: [
+            "New enquiry submitted through the ITS website assistant.",
+            "",
+            "Visitor message:",
+            trimmedMessage || "No additional message provided.",
+            "",
+            "Selected question:",
+            activeQuestion || "No question selected.",
+          ].join("\n"),
+        },
+        {
+          publicKey,
+        }
+      );
+
+      setSuccessMessage(
+        "Thank you! Your details have been sent to our team. We'll get in touch."
+      );
+
+      setEmail("");
+      setVisitorMessage("");
+    } catch (error) {
+      console.error("Assistant email submission failed:", error);
+
+      setFormError(
+        "We couldn't send your enquiry. Please try again or use the Contact Us page."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleReset = () => {
+    setActiveQuestion(null);
+    setShowEmailForm(false);
+    setEmail("");
+    setVisitorMessage("");
+    setFormError("");
+    setSuccessMessage("");
   };
 
   return (
-    <>
-      <button
-        className={styles.floatingButton}
-        onClick={() => setOpen(!open)}
-      >
-        💬
-      </button>
+    <div className={styles.assistant}>
+      {isOpen && (
+        <section
+          className={styles.chatWindow}
+          aria-label="ITS website assistant"
+        >
+          {/* HEADER */}
+          <header className={styles.chatHeader}>
+            <div className={styles.headerIdentity}>
+              <div className={styles.botAvatar} aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 3v2M5 9h14v9H5z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="9" cy="13" r="1" fill="currentColor" />
+                  <circle cx="15" cy="13" r="1" fill="currentColor" />
+                  <path
+                    d="M9 16h6"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
 
-      {open && (
-        <div className={styles.chatBox}>
+              <div>
+                <strong>ITS Assistant</strong>
+                <span>Here to help</span>
+              </div>
+            </div>
 
-          <div className={styles.header}>
-            <div>🤖 ITS AI Assistant</div>
-
-            <span className={styles.online}>
-              ● Online
-            </span>
-          </div>
-
-          <div className={styles.messages}>
-
-            {messages.map((msg, index) => (
-              <div
-                key={index}
-                className={
-                  msg.sender === "user"
-                    ? styles.user
-                    : styles.bot
-                }
+            <div className={styles.headerActions}>
+              <button
+                type="button"
+                onClick={handleReset}
+                aria-label="Restart conversation"
+                title="Restart conversation"
               >
+                ↻
+              </button>
 
-                {msg.text && (
-                  <p style={{ whiteSpace: "pre-line" }}>
-                    {msg.text}
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close assistant"
+                title="Close"
+              >
+                ×
+              </button>
+            </div>
+          </header>
+
+          {/* CHAT BODY */}
+          <div className={styles.chatBody}>
+            <div className={styles.messageList}>
+              <div className={styles.assistantMessage}>
+                Hi! Welcome to ITS. I'm here to help you learn about our
+                services and ManageEngine solutions. Choose a question
+                below to get started.
+              </div>
+            </div>
+
+            {/* QUESTIONS WITH EXPANDABLE ANSWERS */}
+            <div className={styles.questionSection}>
+              <p className={styles.sectionLabel}>
+                EXPLORE COMMON QUESTIONS
+              </p>
+
+              <div className={styles.questionList}>
+                {questions.map((item) => {
+                  const isActive = activeQuestion === item.question;
+
+                  return (
+                    <div
+                      key={item.question}
+                      className={`${styles.questionItem} ${
+                        isActive ? styles.questionItemActive : ""
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        className={styles.questionButton}
+                        onClick={() =>
+                          handleQuestionClick(item.question)
+                        }
+                        aria-expanded={isActive}
+                      >
+                        <span>{item.question}</span>
+
+                        <span className={styles.questionArrow}>
+                          {isActive ? "−" : "+"}
+                        </span>
+                      </button>
+
+                      <div
+                        className={`${styles.answerDrawer} ${
+                          isActive ? styles.answerDrawerOpen : ""
+                        }`}
+                      >
+                        <div className={styles.answerContent}>
+                          {item.answer}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* CONTACT OPTIONS */}
+            <div className={styles.contactSection}>
+              <p>Need help with something specific?</p>
+
+              <button
+                type="button"
+                className={styles.contactButton}
+                onClick={handleContactUs}
+              >
+                Go to Contact Us <span aria-hidden="true">→</span>
+              </button>
+
+              <button
+                type="button"
+                className={styles.emailToggle}
+                onClick={() => {
+                  setShowEmailForm((current) => !current);
+                  setFormError("");
+                  setSuccessMessage("");
+                }}
+              >
+                {showEmailForm
+                  ? "Hide email form"
+                  : "Leave your email instead"}
+              </button>
+            </div>
+
+            {/* EMAIL FORM */}
+            {showEmailForm && (
+              <form
+                className={styles.emailForm}
+                onSubmit={handleEmailSubmit}
+              >
+                <label htmlFor="assistant-email">
+                  Your email address
+                </label>
+
+                <input
+                  id="assistant-email"
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                />
+
+                <label htmlFor="assistant-message">
+                  How can we help? <span>(optional)</span>
+                </label>
+
+                <textarea
+                  id="assistant-message"
+                  value={visitorMessage}
+                  onChange={(event) =>
+                    setVisitorMessage(event.target.value)
+                  }
+                  placeholder="Tell us briefly what you need..."
+                  rows={3}
+                  maxLength={1000}
+                />
+
+                {formError && (
+                  <p className={styles.errorMessage} role="alert">
+                    {formError}
                   </p>
                 )}
 
-                {msg.product && (
-
-                  <div className={styles.productCard}>
-
-                    <h3>{msg.product.title}</h3>
-
-                    <p>{msg.product.description}</p>
-
-                    <ul>
-
-                      {msg.product.features.map(feature => (
-
-                        <li key={feature}>
-                          ✓ {feature}
-                        </li>
-
-                      ))}
-
-                    </ul>
-
-                    <div className={styles.cardButtons}>
-
-                      <button
-  onClick={() =>
-    document.getElementById("demo")?.scrollIntoView({
-      behavior: "smooth",
-    })
-  }
->
-  Request Demo
-</button>
-
-<button
-  onClick={() =>
-    document.getElementById("quote")?.scrollIntoView({
-      behavior: "smooth",
-    })
-  }
->
-  Get Quote
-</button>
-
-                    </div>
-
-                  </div>
-
+                {successMessage && (
+                  <p className={styles.successMessage} role="status">
+                    {successMessage}
+                  </p>
                 )}
 
-              </div>
-            ))}
-
-            {typing && (
-              <div className={styles.bot}>
-                Typing...
-              </div>
+                <button
+                  type="submit"
+                  className={styles.submitButton}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending..." : "Send enquiry"}
+                </button>
+              </form>
             )}
-
-            <div ref={messagesEndRef}></div>
-
           </div>
 
-          <div className={styles.suggestions}>
-
-            <button
-              onClick={() =>
-                setInput("Endpoint Central")
-              }
-            >
-              Endpoint
-            </button>
-
-            <button
-              onClick={() =>
-                setInput("ServiceDesk Plus")
-              }
-            >
-              ServiceDesk
-            </button>
-
-            <button
-              onClick={() =>
-                setInput("Pricing")
-              }
-            >
-              Pricing
-            </button>
-
-            <button
-              onClick={() =>
-                setInput("Need Demo")
-              }
-            >
-              Demo
-            </button>
-
-          </div>
-
-          <div className={styles.inputArea}>
-
-            <input
-              value={input}
-              placeholder="Ask about ManageEngine..."
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  sendMessage();
-                }
-              }}
-            />
-
-            <button onClick={sendMessage}>
-              Send
-            </button>
-
-          </div>
-
-        </div>
+          {/* FOOTER */}
+          <footer className={styles.chatFooter}>
+            <span>ITS · Enterprise IT Solutions</span>
+          </footer>
+        </section>
       )}
-    </>
+
+      {/* FLOATING LAUNCHER */}
+      <button
+        type="button"
+        className={styles.launcher}
+        onClick={() => setIsOpen((current) => !current)}
+        aria-label={isOpen ? "Close ITS Assistant" : "Open ITS Assistant"}
+        aria-expanded={isOpen}
+      >
+        {isOpen ? (
+          <span className={styles.closeIcon}>×</span>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5a2.5 2.5 0 0 1-1-2V5.5Z"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M8 8h8M8 11.5h5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+        )}
+      </button>
+    </div>
   );
 }

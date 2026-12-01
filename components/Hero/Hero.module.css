@@ -1,18 +1,15 @@
+
 .hero {
   position: relative;
   overflow: hidden;
   background:
     radial-gradient(
-      circle at 78% 42%,
-      rgba(47, 143, 189, 0.075),
-      transparent 30%
+      circle at 78% 48%,
+      rgba(47, 143, 189, 0.09),
+      transparent 35%
     ),
-    linear-gradient(
-      180deg,
-      #f9fcfd 0%,
-      #f4f9fb 100%
-    );
-  padding: 22px 0 24px;
+    linear-gradient(180deg, #f9fcfd 0%, #f4f9fb 100%);
+  padding: 30px 0;
 }
 
 .container {
@@ -20,17 +17,13 @@
     calc(100% - (var(--page-padding-desktop) * 2)),
     var(--container-width)
   );
-
-  min-height: 485px;
+  min-height: 500px;
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns:
-    minmax(0, 0.88fr)
-    minmax(0, 1.12fr);
-
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 4px;
+  gap: 20px;
 }
 
 /* =========================================
@@ -39,7 +32,7 @@
 
 .content {
   position: relative;
-  z-index: 5;
+  z-index: 2;
   max-width: 570px;
 }
 
@@ -47,15 +40,10 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-
   margin-bottom: 17px;
 
   color: var(--color-accent);
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
+  font-family: var(--font-manrope), sans-serif;
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.13em;
@@ -65,26 +53,17 @@
 .eyebrowDot {
   width: 7px;
   height: 7px;
-
   flex-shrink: 0;
-
   border-radius: 50%;
-
   background: var(--color-accent);
-
-  box-shadow:
-    0 0 0 5px rgba(47, 143, 189, 0.09);
+  box-shadow: 0 0 0 5px rgba(47, 143, 189, 0.09);
 }
 
 .title {
   margin: 0;
 
   color: var(--color-text);
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
+  font-family: var(--font-manrope), sans-serif;
   font-size: clamp(43px, 4.35vw, 60px);
   font-weight: 650;
   line-height: 1.02;
@@ -92,13 +71,12 @@
 }
 
 .title span {
-  background:
-    linear-gradient(
-      105deg,
-      #2f8fbd 0%,
-      #26799f 46%,
-      #123b5d 100%
-    );
+  background: linear-gradient(
+    105deg,
+    #2f8fbd 0%,
+    #26799f 46%,
+    #123b5d 100%
+  );
 
   -webkit-background-clip: text;
   background-clip: text;
@@ -107,15 +85,10 @@
 
 .description {
   max-width: 505px;
-
   margin: 20px 0 0;
 
   color: var(--color-text-secondary);
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
+  font-family: var(--font-manrope), sans-serif;
   font-size: 14px;
   font-weight: 450;
   line-height: 1.72;
@@ -127,7 +100,6 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-
   margin-top: 25px;
 }
 
@@ -137,25 +109,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   gap: 17px;
 
   padding: 0 18px;
 
   border: 1px solid #d5e3ea;
   border-radius: 7px;
-
   background: rgba(255, 255, 255, 0.8);
 
   color: var(--color-primary);
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
+  font-family: var(--font-manrope), sans-serif;
   font-size: 11px;
   font-weight: 700;
-
   text-decoration: none;
 
   transition:
@@ -172,29 +137,22 @@
 
 .secondaryButton:hover {
   transform: translateY(-2px);
-
   border-color: var(--color-accent);
-
   background: #ffffff;
-
-  box-shadow:
-    0 8px 20px rgba(18, 59, 93, 0.08);
+  box-shadow: 0 8px 20px rgba(18, 59, 93, 0.08);
 }
 
 .heroNote {
   display: flex;
   align-items: center;
   gap: 10px;
-
   margin-top: 27px;
 }
 
 .noteLine {
   width: 28px;
   height: 1px;
-
   flex-shrink: 0;
-
   background: var(--color-accent);
 }
 
@@ -202,24 +160,19 @@
   margin: 0;
 
   color: var(--color-text-muted);
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
+  font-family: var(--font-manrope), sans-serif;
   font-size: 10px;
   line-height: 1.5;
 }
 
 /* =========================================
-   3D VISUAL
+   IMAGE SECTION
 ========================================= */
 
 .visual {
   position: relative;
-
   min-width: 0;
-  min-height: 485px;
+  min-height: 480px;
 
   display: flex;
   align-items: center;
@@ -228,654 +181,55 @@
   isolation: isolate;
 }
 
-/* =========================================
-   3D ILLUSTRATION WRAPPER
-========================================= */
+/* Soft background glow */
 
-.techIllustrationWrap {
+.visualGlow {
+  position: absolute;
+  z-index: 0;
+
+  width: 85%;
+  height: 85%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(47, 143, 189, 0.16) 0%,
+    rgba(47, 143, 189, 0.06) 45%,
+    transparent 75%
+  );
+
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+/* Image wrapper */
+
+.imageWrap {
   position: relative;
-
-  z-index: 2;
+  z-index: 1;
 
   width: 100%;
-  max-width: 620px;
+  max-width: 650px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* =========================================
-   ATMOSPHERIC GLOW
-========================================= */
+/* Main image */
 
-.visualGlow {
-  position: absolute;
-
-  z-index: 0;
-
-  width: 510px;
-  height: 430px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      ellipse,
-      rgba(47, 143, 189, 0.14) 0%,
-      rgba(47, 143, 189, 0.055) 45%,
-      transparent 73%
-    );
-
-  filter: blur(24px);
-
-  pointer-events: none;
-}
-
-/* =========================================
-   TECHNICAL GRID
-========================================= */
-
-.visualGrid {
-  position: absolute;
-
-  z-index: 0;
-
-  width: 470px;
-  height: 300px;
-
-  left: 50%;
-  bottom: 43px;
-
-  transform:
-    translateX(-50%)
-    perspective(500px)
-    rotateX(62deg);
-
-  opacity: 0.22;
-
-  background:
-    linear-gradient(
-      rgba(47, 143, 189, 0.22) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(47, 143, 189, 0.22) 1px,
-      transparent 1px
-    );
-
-  background-size: 34px 34px;
-
-  mask-image:
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 35%,
-      transparent 100%
-    );
-
-  -webkit-mask-image:
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 35%,
-      transparent 100%
-    );
-
-  pointer-events: none;
-}
-
-/* =========================================
-   SVG / MAIN ILLUSTRATION
-========================================= */
-
-.techIllustration {
-  position: relative;
-
-  z-index: 2;
-
+.heroImage {
   display: block;
 
   width: 100%;
-  max-width: 620px;
-
   height: auto;
 
-  overflow: visible;
-
-  transform:
-    translateY(-2px)
-    perspective(900px);
-
-  filter:
-    drop-shadow(
-      0 25px 35px rgba(18, 59, 93, 0.08)
-    );
-}
-
-/* =========================================
-   TEXT ON IMAGE
-========================================= */
-
-.imageText {
-  position: absolute;
-
-  z-index: 8;
-
-  display: flex;
-  align-items: center;
-
-  gap: 9px;
-
-  pointer-events: none;
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
-  white-space: nowrap;
-
-  text-shadow:
-    0 1px 2px rgba(255, 255, 255, 0.8);
-}
-
-.imageText > div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.imageText strong {
-  display: block;
-
-  color: #123b5d;
-
-  font-size: 9px;
-  font-weight: 800;
-
-  line-height: 1;
-
-  letter-spacing: 0.13em;
-}
-
-.imageText small {
-  display: block;
-
-  color: #6d899a;
-
-  font-size: 6.5px;
-  font-weight: 700;
-
-  line-height: 1.2;
-
-  letter-spacing: 0.11em;
-}
-
-/* =========================================
-   IMAGE TEXT LINE
-========================================= */
-
-.imageTextLine {
-  width: 30px;
-  height: 1px;
-
-  flex-shrink: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(47, 143, 189, 0),
-      rgba(47, 143, 189, 0.65)
-    );
-}
-
-.imageTextMiddle .imageTextLine {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(47, 143, 189, 0.65),
-      rgba(47, 143, 189, 0)
-    );
-}
-
-/* =========================================
-   TOP IMAGE TEXT
-========================================= */
-
-.imageTextTop {
-  top: 18%;
-  right: 4%;
-
-  transform: translateY(-50%);
-}
-
-/* =========================================
-   MIDDLE IMAGE TEXT
-========================================= */
-
-.imageTextMiddle {
-  top: 50%;
-  left: 2%;
-
-  transform: translateY(-50%);
-}
-
-/* =========================================
-   BOTTOM IMAGE TEXT
-========================================= */
-
-.imageTextBottom {
-  right: 7%;
-  bottom: 15%;
-}
-
-/* =========================================
-   IMAGE TEXT DOT
-========================================= */
-
-.imageTextDot {
-  width: 6px;
-  height: 6px;
-
-  flex-shrink: 0;
-
-  border-radius: 50%;
-
-  background: #2f8fbd;
-
-  box-shadow:
-    0 0 0 4px rgba(47, 143, 189, 0.09);
-}
-
-/* =========================================
-   CENTER IMAGE TEXT
-========================================= */
-
-.imageCenterText {
-  position: absolute;
-
-  z-index: 7;
-
-  left: 50%;
-  top: 45%;
-
-  transform: translate(-50%, -50%);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  pointer-events: none;
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
-  text-align: center;
-
-  opacity: 0.78;
-}
-
-.imageCenterText span {
-  color: rgba(18, 59, 93, 0.48);
-
-  font-size: 6px;
-  font-weight: 750;
-
-  line-height: 1;
-
-  letter-spacing: 0.22em;
-}
-
-.imageCenterText strong {
-  margin-top: 4px;
-
-  color: rgba(18, 59, 93, 0.62);
-
-  font-size: 10px;
-  font-weight: 800;
-
-  line-height: 1;
-
-  letter-spacing: 0.13em;
-}
-
-/* =========================================
-   FLOATING SYSTEM LABELS
-========================================= */
-
-.visualLabel {
-  position: absolute;
-
-  z-index: 6;
-
-  display: flex;
-  align-items: center;
-
-  gap: 9px;
-
-  padding: 8px 11px;
-
-  border: 1px solid rgba(47, 143, 189, 0.16);
-  border-radius: 7px;
-
-  background: rgba(255, 255, 255, 0.78);
-
-  box-shadow:
-    0 12px 30px rgba(18, 59, 93, 0.07);
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  color: #31546b;
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
-  font-size: 9px;
-  font-weight: 700;
-
-  letter-spacing: 0.04em;
-
-  white-space: nowrap;
-
-  pointer-events: none;
-}
-
-.visualLabel::before {
-  content: "";
-
-  width: 6px;
-  height: 6px;
-
-  border-radius: 50%;
-
-  background: #2f8fbd;
-
-  box-shadow:
-    0 0 0 4px rgba(47, 143, 189, 0.08);
-}
-
-.visualLabelTop {
-  top: 82px;
-  right: 8%;
-}
-
-.visualLabelLeft {
-  top: 205px;
-  left: 1%;
-}
-
-.visualLabelBottom {
-  right: 5%;
-  bottom: 91px;
-}
-
-/* =========================================
-   FLOATING DATA CARD
-========================================= */
-
-.visualData {
-  position: absolute;
-
-  z-index: 6;
-
-  left: 7%;
-  bottom: 82px;
-
-  width: 145px;
-
-  padding: 12px 13px;
-
-  border: 1px solid rgba(47, 143, 189, 0.13);
-  border-radius: 9px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.92),
-      rgba(244, 250, 252, 0.76)
-    );
-
-  box-shadow:
-    0 18px 38px rgba(18, 59, 93, 0.08);
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-
-  pointer-events: none;
-}
-
-.visualDataHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-bottom: 8px;
-
-  color: #7993a3;
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
-  font-size: 7px;
-  font-weight: 750;
-
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.visualDataStatus {
-  display: flex;
-  align-items: center;
-
-  gap: 4px;
-
-  color: #2f8fbd;
-}
-
-.visualDataStatus::before {
-  content: "";
-
-  width: 5px;
-  height: 5px;
-
-  border-radius: 50%;
-
-  background: #2f8fbd;
-}
-
-.visualDataValue {
-  color: #123b5d;
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
-  font-size: 18px;
-  font-weight: 700;
-
-  letter-spacing: -0.04em;
-}
-
-.visualDataText {
-  margin-top: 2px;
-
-  color: #8298a6;
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
-  font-size: 7.5px;
-}
-
-/* =========================================
-   MINI DATA BARS
-========================================= */
-
-.dataBars {
-  display: flex;
-  align-items: flex-end;
-
-  gap: 4px;
-
-  height: 20px;
-
-  margin-top: 8px;
-}
-
-.dataBars span {
-  display: block;
-
-  width: 9px;
-
-  border-radius: 2px 2px 0 0;
-
-  background:
-    linear-gradient(
-      to top,
-      #2f8fbd,
-      rgba(47, 143, 189, 0.28)
-    );
-}
-
-.dataBars span:nth-child(1) {
-  height: 7px;
-}
-
-.dataBars span:nth-child(2) {
-  height: 12px;
-}
-
-.dataBars span:nth-child(3) {
-  height: 9px;
-}
-
-.dataBars span:nth-child(4) {
-  height: 16px;
-}
-
-.dataBars span:nth-child(5) {
-  height: 13px;
-}
-
-.dataBars span:nth-child(6) {
-  height: 19px;
-}
-
-/* =========================================
-   CONNECTING LINES
-========================================= */
-
-.visualConnector {
-  position: absolute;
-
-  z-index: 3;
-
-  height: 1px;
-
-  transform-origin: left center;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(47, 143, 189, 0.5),
-      rgba(47, 143, 189, 0)
-    );
-
-  pointer-events: none;
-}
-
-.visualConnectorOne {
-  width: 100px;
-
-  top: 142px;
-  right: 16%;
-
-  transform: rotate(18deg);
-}
-
-.visualConnectorTwo {
-  width: 82px;
-
-  left: 17%;
-  bottom: 176px;
-
-  transform: rotate(-18deg);
-}
-
-/* =========================================
-   SMALL TECHNICAL CAPTION
-========================================= */
-
-.visualCaption {
-  position: absolute;
-
-  z-index: 5;
-
-  right: 10%;
-  bottom: 42px;
-
-  color: rgba(18, 59, 93, 0.42);
-
-  font-family:
-    var(--font-manrope),
-    sans-serif;
-
-  font-size: 7px;
-  font-weight: 700;
-
-  letter-spacing: 0.14em;
-
-  text-transform: uppercase;
-
-  white-space: nowrap;
-}
-
-/* =========================================
-   FLOATING ANIMATION
-========================================= */
-
-.visualLabelTop,
-.visualData,
-.imageTextTop,
-.imageTextBottom {
-  animation:
-    heroFloat 5s ease-in-out infinite;
-}
-
-.visualLabelLeft,
-.imageTextMiddle {
-  animation:
-    heroFloat 6s ease-in-out infinite 0.8s;
-}
-
-.visualLabelBottom {
-  animation:
-    heroFloat 5.5s ease-in-out infinite 1.2s;
-}
-
-@keyframes heroFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.imageTextTop {
-  transform: translateY(-50%);
-}
-
-.imageTextMiddle {
-  transform: translateY(-50%);
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 22px 35px rgba(18, 59, 93, 0.06)
+  );
 }
 
 /* =========================================
@@ -884,7 +238,7 @@
 
 @media (max-width: 1000px) {
   .hero {
-    padding: 24px 0;
+    padding: 26px 0;
   }
 
   .container {
@@ -894,7 +248,7 @@
       minmax(0, 1fr)
       minmax(0, 0.95fr);
 
-    gap: 8px;
+    gap: 12px;
   }
 
   .content {
@@ -914,70 +268,8 @@
     min-height: 420px;
   }
 
-  .techIllustrationWrap {
+  .imageWrap {
     max-width: 520px;
-  }
-
-  .techIllustration {
-    max-width: 520px;
-  }
-
-  .visualGlow {
-    width: 370px;
-    height: 330px;
-  }
-
-  .visualGrid {
-    width: 380px;
-    height: 250px;
-    bottom: 35px;
-  }
-
-  .visualLabel {
-    font-size: 8px;
-    padding: 7px 9px;
-  }
-
-  .visualData {
-    left: 2%;
-    bottom: 70px;
-    transform: scale(0.9);
-    transform-origin: left bottom;
-  }
-
-  .visualLabelTop {
-    right: 2%;
-    top: 70px;
-  }
-
-  .visualLabelLeft {
-    left: -2%;
-    top: 185px;
-  }
-
-  .visualLabelBottom {
-    right: 0;
-    bottom: 75px;
-  }
-
-  .imageText strong {
-    font-size: 8px;
-  }
-
-  .imageText small {
-    font-size: 6px;
-  }
-
-  .imageTextTop {
-    right: 3%;
-  }
-
-  .imageTextMiddle {
-    left: 0;
-  }
-
-  .imageTextBottom {
-    right: 4%;
   }
 }
 
@@ -987,17 +279,15 @@
 
 @media (max-width: 760px) {
   .hero {
-    padding: 34px 0 24px;
+    padding: 34px 0 20px;
   }
 
   .container {
     width: calc(100% - 40px);
-
     min-height: auto;
 
     grid-template-columns: 1fr;
-
-    gap: 10px;
+    gap: 5px;
   }
 
   .content {
@@ -1011,19 +301,14 @@
 
   .title {
     font-size: clamp(40px, 10.5vw, 56px);
-
     line-height: 1.045;
-
     letter-spacing: -0.048em;
   }
 
   .description {
     max-width: 600px;
-
     margin-top: 17px;
-
     font-size: 13.5px;
-
     line-height: 1.65;
   }
 
@@ -1036,118 +321,22 @@
   }
 
   .visual {
-    min-height: 350px;
-
+    min-height: auto;
     margin-top: 0;
   }
 
-  .techIllustrationWrap {
+  .imageWrap {
     width: 100%;
     max-width: 600px;
   }
 
-  .techIllustration {
-    width: 112%;
-
-    max-width: 600px;
-
-    margin-left: -6%;
+  .heroImage {
+    width: 100%;
   }
 
   .visualGlow {
-    width: 340px;
-    height: 280px;
-  }
-
-  .visualGrid {
-    width: 330px;
-    height: 190px;
-    bottom: 20px;
-  }
-
-  .visualLabelTop {
-    top: 45px;
-    right: 0;
-  }
-
-  .visualLabelLeft {
-    top: 165px;
-    left: -8px;
-  }
-
-  .visualLabelBottom {
-    right: -4px;
-    bottom: 60px;
-  }
-
-  .visualData {
-    left: -5px;
-    bottom: 55px;
-
-    width: 125px;
-
-    padding: 10px;
-
-    transform: scale(0.82);
-
-    transform-origin: left bottom;
-  }
-
-  .visualConnectorOne {
-    right: 12%;
-    top: 110px;
-    width: 65px;
-  }
-
-  .visualConnectorTwo {
-    left: 18%;
-    bottom: 145px;
-    width: 55px;
-  }
-
-  .visualCaption {
-    display: none;
-  }
-
-  /* IMAGE TEXT */
-
-  .imageText {
-    gap: 6px;
-  }
-
-  .imageText strong {
-    font-size: 7px;
-  }
-
-  .imageText small {
-    font-size: 5px;
-  }
-
-  .imageTextLine {
-    width: 20px;
-  }
-
-  .imageTextTop {
-    top: 20%;
-    right: 0;
-  }
-
-  .imageTextMiddle {
-    top: 49%;
-    left: -2px;
-  }
-
-  .imageTextBottom {
-    right: 1%;
-    bottom: 14%;
-  }
-
-  .imageCenterText span {
-    font-size: 5px;
-  }
-
-  .imageCenterText strong {
-    font-size: 8px;
+    width: 90%;
+    height: 85%;
   }
 }
 
@@ -1158,12 +347,12 @@
 @media (max-width: 480px) {
   .hero {
     padding-top: 26px;
-    padding-bottom: 18px;
+    padding-bottom: 12px;
   }
 
   .container {
     width: calc(100% - 32px);
-    gap: 6px;
+    gap: 4px;
   }
 
   .eyebrow {
@@ -1172,9 +361,7 @@
 
   .title {
     font-size: 41px;
-
     line-height: 1.045;
-
     letter-spacing: -0.045em;
   }
 
@@ -1185,9 +372,7 @@
 
   .actions {
     align-items: stretch;
-
     flex-direction: column;
-
     margin-top: 20px;
   }
 
@@ -1204,118 +389,35 @@
   }
 
   .visual {
-    min-height: 300px;
-
+    min-height: auto;
     margin-top: 0;
   }
 
-  .techIllustrationWrap {
+  .imageWrap {
     width: 100%;
   }
 
-  .techIllustration {
-    width: 125%;
-
-    max-width: 540px;
-
-    margin-left: -12.5%;
+  .heroImage {
+    width: 100%;
   }
 
   .visualGlow {
-    width: 280px;
-    height: 230px;
+    width: 100%;
+    height: 75%;
+    filter: blur(25px);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .secondaryButton {
+    transition: none;
   }
 
-  .visualGrid {
-    display: none;
-  }
-
-  .visualLabel {
-    font-size: 7px;
-
-    padding: 6px 8px;
-
-    gap: 6px;
-  }
-
-  .visualLabel::before {
-    width: 5px;
-    height: 5px;
-  }
-
-  .visualLabelTop {
-    top: 28px;
-    right: -4px;
-  }
-
-  .visualLabelLeft {
-    top: 130px;
-    left: -8px;
-  }
-
-  .visualLabelBottom {
-    right: -6px;
-    bottom: 42px;
-  }
-
-  .visualData {
-    display: none;
-  }
-
-  .visualConnectorOne,
-  .visualConnectorTwo {
-    display: none;
-  }
-
-  /* IMAGE TEXT */
-
-  .imageText {
-    gap: 5px;
-  }
-
-  .imageText strong {
-    font-size: 6.5px;
-  }
-
-  .imageText small {
-    font-size: 4.5px;
-    letter-spacing: 0.08em;
-  }
-
-  .imageTextLine {
-    width: 14px;
-  }
-
-  .imageTextTop {
-    top: 19%;
-    right: -3px;
-  }
-
-  .imageTextMiddle {
-    top: 48%;
-    left: -4px;
-  }
-
-  .imageTextBottom {
-    right: -2px;
-    bottom: 13%;
-  }
-
-  .imageTextDot {
-    width: 5px;
-    height: 5px;
-  }
-
-  .imageCenterText {
-    top: 45%;
-  }
-
-  .imageCenterText span {
-    font-size: 4px;
-  }
-
-  .imageCenterText strong {
-    margin-top: 3px;
-    font-size: 6.5px;
+  .secondaryButton:hover {
+    transform: none;
   }
 }

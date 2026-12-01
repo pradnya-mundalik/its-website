@@ -5,7 +5,6 @@ import PartnerStrip from "@/components/PartnerStrip/PartnerStrip";
 import Solutions from "@/components/Solutions/Solutions";
 import Services from "@/components/Services/Services";
 import TechnologyEcosystem from "@/components/TechnologyEcosystem/TechnologyEcosystem";
-import AIAssistant from "@/components/AIAssistant/AIAssistant";
 import Footer from "@/components/Footer/Footer";
 import FadeIn from "@/components/FadeIn/FadeIn";
 
@@ -33,7 +32,6 @@ return (
 
   <Footer />
 
-  <AIAssistant />
 </>
 
 );
