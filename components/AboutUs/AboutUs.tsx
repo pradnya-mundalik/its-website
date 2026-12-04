@@ -188,50 +188,7 @@ export default function AboutUs() {
       {/* 2. WHAT WE DO */}
       <section className={styles.capabilities}>
         <div className={styles.container}>
-          {/* <div className={styles.perspectiveGrid}>
-            <div>
-              <p className={styles.sectionLabel}>OUR PERSPECTIVE</p>
-
-              <h2>
-                Technology should
-                <br />
-                make business easier.
-              </h2>
-            </div>
-
-            <div className={styles.perspectiveCopy}>
-              <p>
-                Businesses do not need more technology for the sake of
-                technology. They need systems that work together, people who
-                understand the problem, and decisions that make sense beyond
-                the next project.
-              </p>
-
-              <p>
-                That is how we think about our work at IT Anomalies. We focus on the
-                practical details while keeping sight of the bigger business
-                picture.
-              </p>
-            </div>
-          </div>
-
-          <div className={styles.perspectivePoints}>
-            <div>
-              <strong>Clarity</strong>
-              <span>Less complexity. Better decisions.</span>
-            </div>
-
-            <div>
-              <strong>Practicality</strong>
-              <span>Technology that fits the real environment.</span>
-            </div>
-
-            <div>
-              <strong>Partnership</strong>
-              <span>People who stay engaged beyond delivery.</span>
-            </div>
-          </div> */}
-
+         
           <div className={styles.sectionHeading}>
             <div>
               <p className={styles.sectionLabel}>WHAT WE DO</p>
@@ -257,7 +214,7 @@ export default function AboutUs() {
       </section>
 
       {/* 3. OUR TEAM */}
-      <section className={styles.teamSection} id="team">
+      {/* <section className={styles.teamSection} id="team">
         <div className={styles.container}>
           <div className={styles.teamHeading}>
             <div>
@@ -298,13 +255,69 @@ export default function AboutUs() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+    {/* 3. OUR TEAM */}
+<section className={styles.teamSection} id="team">
+  <div className={styles.container}>
+
+    <div className={styles.teamHeading}>
+      <div>
+        <p className={styles.sectionLabel}>THE PEOPLE</p>
+        <h2>The people behind what's next.</h2>
+      </div>
+
+      <p>
+        Good technology starts with people who listen,
+        think clearly, and care about the outcome.
+      </p>
+    </div>
+
+    <div className={styles.teamComingSoon}>
+
+      <div className={styles.teamMessage}>
+        <span className={styles.teamTag}>
+          IT ANOMALIES
+        </span>
+
+        <h3>
+          A little more about us,
+          <br />
+          coming soon.
+        </h3>
+
+        <p>
+          We're shaping a team of people who bring fresh
+          perspectives, thoughtful expertise, and a shared
+          commitment to making technology work better.
+        </p>
+
+        <div className={styles.teamStatus}>
+          <span className={styles.statusDot}></span>
+          GOOD THINGS ARE IN THE MAKING
+        </div>
+      </div>
+
+      <div className={styles.teamVisual}>
+        <div className={styles.teamCircle}>
+          <span>ITS</span>
+          <strong>PEOPLE</strong>
+          <span>IDEAS</span>
+        </div>
+        <div className={styles.teamVisualText}>
+          Building meaningful connections.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
       {/* 4. WHY IT Anomalies */}
       <section className={styles.whySection}>
         <div className={styles.container}>
           <div className={styles.whyIntro}>
-            <p className={styles.sectionLabel}>WHY IT Anomalies</p>
+            <p className={styles.sectionLabel}>WHY WE</p>
 
             <h2>
               New in age.

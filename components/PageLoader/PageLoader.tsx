@@ -89,8 +89,8 @@ export default function PageLoader() {
     >
       <div className={styles.loaderContent}>
         <div className={styles.logo}>
-          <span className={styles.logoMark}>I</span>
-          <span>TS</span>
+          <span className={styles.logoMark}>IT</span>
+          <span>A</span>
         </div>
 
         <div className={styles.spinner} />

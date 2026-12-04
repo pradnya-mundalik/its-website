@@ -753,3 +753,155 @@
     transform: none;
   }
 }
+/* =========================================================
+   OUR TEAM
+========================================================= */
+
+.teamSection {
+  padding: 65px 0;
+  background: #ffffff;
+}
+
+.teamHeading {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  align-items: end;
+  gap: 45px;
+  margin-bottom: 32px;
+}
+
+.teamHeading h2 {
+  margin: 10px 0 0;
+  color: #153b55;
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.2;
+}
+
+.teamHeading > p {
+  max-width: 430px;
+  margin: 0 0 5px;
+  color: #718391;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.teamComingSoon {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  min-height: 270px;
+  padding: 38px 48px;
+  overflow: hidden;
+  border: 1px solid #dceaf1;
+  border-radius: 14px;
+  background: linear-gradient(
+    110deg,
+    #eef7fb,
+    #e5f2f8
+  );
+}
+
+.teamTag {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: #398db8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.teamMessage h3 {
+  margin: 0 0 14px;
+  color: #173d57;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.teamMessage > p {
+  max-width: 540px;
+  margin: 0;
+  color: #657e8e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.teamStatus {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  color: #3986a9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #43b99a;
+}
+
+.teamVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.teamCircle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 145px;
+  height: 145px;
+  border: 1px solid #b9d8e7;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 35px rgba(45, 112, 148, 0.08);
+}
+
+.teamCircle span {
+  color: #76a4bc;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.teamCircle strong {
+  margin: 5px 0;
+  color: #246b91;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.teamVisualText {
+  color: #7893a3;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .teamSection {
+    padding: 45px 0;
+  }
+
+  .teamHeading {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .teamComingSoon {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+    gap: 30px;
+  }
+
+  .teamVisual {
+    padding-top: 10px;
+  }
+}

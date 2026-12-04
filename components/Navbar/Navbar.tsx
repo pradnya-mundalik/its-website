@@ -56,21 +56,21 @@ export default function Navbar() {
     <header className={styles.header}>
       <div className={styles.container}>
         {/* Logo */}
-        <Link
-          href="/"
-          className={styles.logo}
-          onClick={closeMobileMenu}
-          aria-label="IT Anomalies Home"
-        >
-          <Image
-            src="/images/logo.png"
-            alt="IT Anomalies"
-            width={180}
-            height={65}
-            priority
-            className={styles.logoImage}
-          />
-        </Link>
+       <Link
+  href="/"
+  className={styles.logo}
+  onClick={closeMobileMenu}
+  aria-label="IT Anomalies Home"
+>
+  <Image
+    src="/images/logo.png"
+    alt="IT Anomalies"
+    width={220}
+    height={70}
+    priority
+    className={styles.logoImage}
+  />
+</Link>
 
         {/* Desktop Navigation */}
         <nav className={styles.navlinks} aria-label="Main navigation">
